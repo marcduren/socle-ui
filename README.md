@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="96" height="96" alt=""></p>
+<p align="center"><img src="assets/logo-wordmark.svg" width="271" height="64" alt="socle-ui"></p>
 
 # Socle
 
@@ -148,7 +148,7 @@ table.ts              Types des colonnes et fonction de tri sortRows()
 socle.css             Styles globaux (animations, ancrage)
 classes.ts            Classes Tailwind partagées
 docs/                 Documentation : un fichier par composant
-assets/               Logo (logo.svg)
+assets/               Logo : seul (logo.svg), avec le nom (logo-wordmark.svg), icône d'application (logo-app.svg)
 demo/                 Application d'exemple (Vite + Vue 3 + Tailwind)
 ```
 
