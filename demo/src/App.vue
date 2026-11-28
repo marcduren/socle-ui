@@ -102,7 +102,14 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
       class="sticky top-0 z-10 border-b border-slate-200 bg-white md:h-screen md:w-60 md:shrink-0 md:border-e md:border-b-0"
     >
       <div class="px-5 pt-4 pb-2 md:pt-6 md:pb-5">
-        <a href="#/" class="text-lg font-semibold outline-none focus-visible:underline">Socle</a>
+        <a href="#/" class="flex items-center gap-2 text-lg font-semibold outline-none focus-visible:underline">
+          <svg class="size-7" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="22" y="8" width="20" height="13" rx="3" class="fill-teal-600" />
+            <rect x="14" y="25" width="36" height="13" rx="3" class="fill-slate-800" opacity=".55" />
+            <rect x="6" y="42" width="52" height="14" rx="3" class="fill-slate-800" />
+          </svg>
+          Socle
+        </a>
         <p class="hidden text-sm text-slate-500 md:block">Démo des composants</p>
       </div>
 

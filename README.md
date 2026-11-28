@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="96" height="96" alt=""></p>
+
 # Socle
 
 Composants Vue 3 accessibles, bâtis sur les éléments natifs du navigateur : `<dialog>`, l'API Popover et le CSS Anchor Positioning. Le style repose sur Tailwind CSS v4.
@@ -146,6 +148,7 @@ table.ts              Types des colonnes et fonction de tri sortRows()
 socle.css             Styles globaux (animations, ancrage)
 classes.ts            Classes Tailwind partagées
 docs/                 Documentation : un fichier par composant
+assets/               Logo (logo.svg)
 demo/                 Application d'exemple (Vite + Vue 3 + Tailwind)
 ```
 
