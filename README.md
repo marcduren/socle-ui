@@ -1,7 +1,5 @@
 <p align="center"><img src="assets/logo-wordmark.svg" width="271" height="64" alt="socle-ui"></p>
 
-# Socle
-
 Composants Vue 3 accessibles, bâtis sur les éléments natifs du navigateur : `<dialog>`, l'API Popover et le CSS Anchor Positioning. Le style repose sur Tailwind CSS v4.
 
 | Composant | Rôle |
