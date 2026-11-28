@@ -16,6 +16,8 @@ interface Page {
   label: string
   intro: string
   component: Component
+  /** Composants présentés : un lien vers la documentation de chacun. */
+  docs: string[]
   /** Tracé SVG de l'icône (viewBox 0 0 20 20). */
   icon: string
 }
@@ -23,6 +25,7 @@ interface Page {
 const pages: Page[] = [
   {
     path: 'formulaire',
+    docs: ['SocleInput', 'SocleSelect', 'SocleDatePicker', 'SocleField'],
     label: 'Formulaire',
     intro: 'SocleInput, SocleSelect, SocleDatePicker et SocleField : validation, affichage du v-model et des données envoyées.',
     component: FormPage,
@@ -30,6 +33,7 @@ const pages: Page[] = [
   },
   {
     path: 'popovers',
+    docs: ['SoclePopover'],
     label: 'Popovers',
     intro: 'API Popover et CSS Anchor Positioning : clic extérieur ou Échap pour fermer. Quand la place manque, le panneau se retourne et la flèche suit (requêtes de conteneur ancré).',
     component: PopoversPage,
@@ -37,6 +41,7 @@ const pages: Page[] = [
   },
   {
     path: 'onglets',
+    docs: ['SocleTabs'],
     label: 'Onglets',
     intro: "Flèches, Début / Fin pour changer d'onglet. Cherchez « Colissimo » avec Ctrl+F : l'onglet Livraison s'ouvre tout seul (hidden=\"until-found\").",
     component: TabsPage,
@@ -44,6 +49,7 @@ const pages: Page[] = [
   },
   {
     path: 'tableau',
+    docs: ['SocleTableHead'],
     label: 'Tableau',
     intro: "Cliquez sur un en-tête pour trier ; faites glisser le bord droit d'un en-tête pour redimensionner la colonne (double-clic : largeur initiale). Au clavier : Tab jusqu'à la poignée, puis ← / →.",
     component: TablePage,
@@ -51,12 +57,16 @@ const pages: Page[] = [
   },
   {
     path: 'dialogues',
+    docs: ['SocleDialog'],
     label: 'Boîtes de dialogue',
     intro: 'Faites glisser le titre pour déplacer la boîte ; double-cliquez dessus pour la recentrer.',
     component: DialogsPage,
     icon: 'M3.5 4.5h13v11h-13z M3.5 7.5h13 M12.5 11.5h2',
   },
 ]
+
+/** Documentation d'un composant sur GitHub. */
+const docUrl = (name: string) => `https://github.com/marcduren/socle-ui/blob/master/docs/${name}.md`
 
 /* ---------- Routage par l'ancre ---------- */
 const pathFromHash = () => location.hash.replace(/^#\/?/, '')
@@ -130,6 +140,23 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
         <header class="mb-6">
           <h1 ref="heading" tabindex="-1" class="text-2xl font-semibold outline-none">{{ current.label }}</h1>
           <p class="mt-1 max-w-3xl text-sm text-slate-600">{{ current.intro }}</p>
+          <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <span class="text-slate-500">Documentation :</span>
+            <a
+              v-for="name in current.docs"
+              :key="name"
+              :href="docUrl(name)"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-1 rounded font-medium text-teal-700 underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-teal-600/50"
+            >
+              {{ name }}
+              <svg class="size-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4.5h4.5V9 M15.5 4.5 9 11 M13.5 12v3.5h-9v-9H8" />
+              </svg>
+              <span class="sr-only">(GitHub, nouvel onglet)</span>
+            </a>
+          </p>
         </header>
 
         <!-- KeepAlive : chaque page garde son état (tri, onglet, popover…) quand on la quitte. -->
