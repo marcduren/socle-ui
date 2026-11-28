@@ -1,8 +1,8 @@
 <!--
   SocleDatePicker.vue
   Sélecteur de date : bouton déclencheur + calendrier en popover ancré (CSS Anchor Positioning).
-
   Prérequis : Vue >= 3.5 (useId, defineModel), Tailwind CSS v4.
+
   <SocleDatePicker
     v-model="date"
     label="Date de livraison"

@@ -2,6 +2,11 @@
   SocleField.vue
   Habillage commun d'un champ de formulaire : label (avec astérisque si requis),
   zone d'erreur annoncée poliment et texte d'aide. Le contrôle lui-même va dans le slot.
+  Prérequis : Vue >= 3.5 (useId), Tailwind CSS v4.
+
+  <SocleField control-id="pseudo" label="Pseudo" :error="err" v-slot="{ describedBy }">
+    <textarea id="pseudo" :aria-describedby="describedBy" :aria-invalid="err ? true : undefined" />
+  </SocleField>
 
   - controlId    : id du contrôle, cible du <label for>.
   - Slot défaut  : reçoit `labelId` (pour aria-labelledby) et `describedBy` (pour aria-describedby).
@@ -9,10 +14,6 @@
                    par ce clic (ex. un <button> : appeler preventDefault() puis donner le focus).
   - Attributs    : class, style et écouteurs non déclarés vont sur le conteneur.
 
-  Prérequis : Vue >= 3.5 (useId), Tailwind CSS v4.
-  <SocleField control-id="pseudo" label="Pseudo" :error="err" v-slot="{ describedBy }">
-    <textarea id="pseudo" :aria-describedby="describedBy" :aria-invalid="err ? true : undefined" />
-  </SocleField>
 -->
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'

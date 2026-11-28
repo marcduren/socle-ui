@@ -1,5 +1,6 @@
 <!--
   Prérequis : Vue >= 3.5 (useId, defineModel), Tailwind CSS v4.
+  
   <SocleInput
     v-model.trim="email"
     label="E-mail"

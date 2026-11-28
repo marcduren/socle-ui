@@ -1,7 +1,15 @@
 <!--
   SoclePopover.vue
   Panneau flottant ancré à un bouton : menu d'actions, aide contextuelle, petit formulaire…
-  Tout le comportement est natif, sans JavaScript de positionnement :
+  Prérequis : Vue >= 3.5 (useId), Tailwind CSS v4.
+
+    <SoclePopover placement="bottom" align="start" aria-label="Options d'affichage">
+    <template #trigger="{ props }">
+      <button v-bind="props" type="button">Options</button>
+    </template>
+    <p>Contenu du panneau…</p>
+  </SoclePopover>
+
   - API Popover (`popovertarget`) : ouverture / fermeture au clic, top layer, fermeture par Échap
     et par clic extérieur (light dismiss), retour du focus au bouton, aria-expanded implicite,
     ordre de tabulation bouton → panneau.
@@ -15,13 +23,7 @@
   - placement   : côté du bouton où s'ouvre le panneau ; align : alignement sur l'autre axe.
   - class/style : appliqués au panneau (ex. largeur `class="w-72"`).
 
-  Prérequis : Vue >= 3.5 (useId), Tailwind CSS v4.
-  <SoclePopover placement="bottom" align="start" aria-label="Options d'affichage">
-    <template #trigger="{ props }">
-      <button v-bind="props" type="button">Options</button>
-    </template>
-    <p>Contenu du panneau…</p>
-  </SoclePopover>
+  Tout le comportement est natif, sans JavaScript de positionnement :
 -->
 <script lang="ts">
 /*

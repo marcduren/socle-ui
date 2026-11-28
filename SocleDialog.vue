@@ -2,16 +2,8 @@
   SocleDialog.vue
   Boîte de dialogue déplaçable : on la déplace en faisant glisser son titre.
   Basée sur l'élément natif <dialog> (top layer, focus piégé en mode modal, Échap natif).
-  En mode non modal, la boîte n'est pas dans le top layer : elle est passée en position fixed
-  (centrée dans la fenêtre, z-50) pour garder le même comportement visuel qu'en modal.
-
-  - v-model     : ouvre / ferme la boîte.
-  - modal       : true (défaut) → showModal() avec fond assombri ; false → show(), la page reste utilisable.
-  - Déplacement : glisser le titre (souris, tactile, stylet). Double-clic sur le titre = recentrer.
-                  La boîte reste toujours entièrement dans la fenêtre.
-  - Slots       : défaut (contenu), `title` (titre riche), `footer` (boutons d'action).
-
   Prérequis : Vue >= 3.5 (useId), Tailwind CSS v4.
+
   <SocleDialog v-model="open" title="Modifier le profil" width="30rem">
     <p>Contenu de la boîte…</p>
     <template #footer>
@@ -19,6 +11,14 @@
       <button class="rounded-md bg-teal-600 px-3 py-1.5 text-sm text-white">Enregistrer</button>
     </template>
   </SocleDialog>
+
+  - v-model     : ouvre / ferme la boîte.
+  - modal       : true (défaut) → showModal() avec fond assombri ; false → show(), la page reste utilisable.
+  - Déplacement : glisser le titre (souris, tactile, stylet). Double-clic sur le titre = recentrer.
+                  La boîte reste toujours entièrement dans la fenêtre.
+  - Slots       : défaut (contenu), `title` (titre riche), `footer` (boutons d'action).
+  En mode non modal, la boîte n'est pas dans le top layer : elle est passée en position fixed (centrée dans la fenêtre, z-50) pour garder le même comportement visuel qu'en modal.
+
 -->
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'

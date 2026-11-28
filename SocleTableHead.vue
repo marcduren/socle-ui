@@ -1,11 +1,9 @@
 <!--
   SocleTableHead.vue
   Ligne d'en-têtes d'un tableau, à placer entre <thead> et </thead> : colonnes redimensionnables
-  (souris, tactile, clavier) et triables. Chaque colonne a un nom, un libellé, un type
-  (string, date, number) et une largeur.
+  (souris, tactile, clavier) et triables. Chaque colonne a un nom, un libellé, un type (string, date, number) et une largeur.
 
-  Le composant ne trie pas les lignes : il met à jour v-model:sort ({ name, direction }),
-  et l'appelant trie ses données, avec sortRows() (socle-ui/table) ou sa propre fonction.
+  Prérequis : Vue >= 3.5 (defineModel, generics), Tailwind CSS v4.
 
   <table>
     <thead>
@@ -23,7 +21,9 @@
                      au clavier, ← / → sur la poignée (Maj = pas ×5), Début / Fin = min / max.
   - Trier : clic sur l'en-tête d'une colonne `sortable` → croissant, décroissant, sans tri.
 
-  Prérequis : Vue >= 3.5 (defineModel, generics), Tailwind CSS v4.
+  Le composant ne trie pas les lignes : il met à jour v-model:sort ({ name, direction }),
+  et l'appelant trie ses données, avec sortRows() (socle-ui/table) ou sa propre fonction.
+
 -->
 <script setup lang="ts" generic="R">
 import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'

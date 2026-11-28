@@ -1,6 +1,5 @@
 <!--
   Prérequis : Vue >= 3.5 (useId, generics), Tailwind CSS v4.
-
   <SocleSelect
     v-model="country"
     label="Pays"

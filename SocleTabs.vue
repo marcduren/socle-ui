@@ -2,14 +2,8 @@
   SocleTabs.vue
   Onglets accessibles (motif WAI-ARIA « Tabs ») : role="tablist" / "tab" / "tabpanel",
   tabindex itinérant, navigation aux flèches, Début / Fin.
-  - Panneaux masqués par `hidden="until-found"` : la recherche du navigateur (Ctrl+F) trouve aussi
-    le texte des onglets masqués, et l'événement `beforematch` sélectionne l'onglet concerné.
-  - Contenu d'un panneau : slot nommé d'après la `value` de l'onglet, sinon slot par défaut ({ tab }).
-  - activation : `auto` (l'onglet est sélectionné dès qu'il reçoit le focus) ou `manual`
-                 (les flèches déplacent le focus, Entrée / Espace sélectionnent).
-  - lazy       : un panneau n'est rendu qu'à sa première sélection (puis conservé).
-
   Prérequis : Vue >= 3.5 (useId, generics), Tailwind CSS v4.
+
   <SocleTabs
     v-model="tab"
     aria-label="Fiche client"
@@ -22,6 +16,14 @@
     <template #general>…</template>
     <template #orders>…</template>
   </SocleTabs>
+
+  - Panneaux masqués par `hidden="until-found"` : la recherche du navigateur (Ctrl+F) trouve aussi
+    le texte des onglets masqués, et l'événement `beforematch` sélectionne l'onglet concerné.
+  - Contenu d'un panneau : slot nommé d'après la `value` de l'onglet, sinon slot par défaut ({ tab }).
+  - activation : `auto` (l'onglet est sélectionné dès qu'il reçoit le focus) ou `manual`
+                 (les flèches déplacent le focus, Entrée / Espace sélectionnent).
+  - lazy       : un panneau n'est rendu qu'à sa première sélection (puis conservé).
+
 -->
 <script setup lang="ts" generic="T extends string | number">
 import { computed, reactive, useId, watch } from 'vue'
