@@ -49,10 +49,10 @@ export const form = reactive(emptyForm())
 
 /* ---------- Boutons ---------- */
 export const btn =
-  'cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-teal-600/50'
-export const btnPrimary = `${btn} bg-teal-600 text-white hover:bg-teal-700`
-export const btnSecondary = `${btn} border border-slate-300 bg-white text-slate-700 hover:bg-slate-50`
-export const btnDanger = `${btn} bg-red-600 text-white hover:bg-red-700`
+  'cursor-pointer rounded-socle-sm px-3 py-1.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-socle-accent/50'
+export const btnPrimary = `${btn} bg-socle-accent text-socle-on-accent hover:bg-socle-accent/90`
+export const btnSecondary = `${btn} border border-socle-border bg-socle-surface text-socle-text-muted hover:bg-socle-surface-hover`
+export const btnDanger = `${btn} bg-socle-danger text-socle-on-accent hover:bg-socle-danger/90`
 
 /** Cadre commun des blocs de démo. */
-export const card = 'rounded-xl border border-slate-200 bg-white p-6 shadow-sm'
+export const card = 'rounded-socle-lg border border-socle-border-subtle bg-socle-surface p-6 shadow-sm'

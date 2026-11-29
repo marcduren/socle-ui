@@ -3,3 +3,66 @@
 /* Classes Tailwind utilisées par les composants Socle (alias `socle-ui` → dossier parent,
    voir vite.config.ts). */
 @import "socle-ui/tailwind.css";
+
+/*
+  Apparence de la démo : redéfinition des tokens sémantiques de Socle, selon les attributs
+  posés sur <html> par src/theme.ts. Rien d'autre ne change : les composants et les pages
+  n'utilisent que les tokens (bg-socle-surface, text-socle-text-muted, rounded-socle…).
+*/
+
+/* ---------- Accent : trois nuances par teinte, choisies ensuite selon le thème ---------- */
+:root {
+  --demo-accent-400: var(--color-teal-400);
+  --demo-accent-600: var(--color-teal-600);
+  --demo-accent-700: var(--color-teal-700);
+}
+[data-accent="indigo"] {
+  --demo-accent-400: var(--color-indigo-400);
+  --demo-accent-600: var(--color-indigo-600);
+  --demo-accent-700: var(--color-indigo-700);
+}
+[data-accent="rose"] {
+  --demo-accent-400: var(--color-rose-400);
+  --demo-accent-600: var(--color-rose-600);
+  --demo-accent-700: var(--color-rose-700);
+}
+[data-accent="amber"] {
+  /* L'ambre 600 est trop clair pour du texte blanc : on prend une nuance plus foncée. */
+  --demo-accent-400: var(--color-amber-400);
+  --demo-accent-600: var(--color-amber-700);
+  --demo-accent-700: var(--color-amber-800);
+}
+
+/* ---------- Thème clair (valeurs par défaut de Socle, sauf l'accent) ---------- */
+:root {
+  --socle-color-accent: var(--demo-accent-600);
+  --socle-color-accent-text: var(--demo-accent-700);
+}
+
+/* ---------- Thème sombre ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --socle-color-accent-text: var(--demo-accent-400);
+  /* red-500 : lisible en texte sur le fond sombre, et sous le texte blanc du bouton « Supprimer ». */
+  --socle-color-danger: var(--color-red-500);
+
+  --socle-color-border: var(--color-slate-600);
+  --socle-color-border-strong: var(--color-slate-500);
+  --socle-color-border-subtle: var(--color-slate-700);
+
+  --socle-color-surface: var(--color-slate-900);
+  --socle-color-surface-muted: var(--color-slate-950);
+  --socle-color-surface-hover: var(--color-slate-800);
+
+  --socle-color-text: var(--color-slate-100);
+  --socle-color-text-muted: var(--color-slate-300);
+  --socle-color-text-subtle: var(--color-slate-400);
+  --socle-color-placeholder: var(--color-slate-500);
+
+  --socle-color-backdrop: rgb(2 6 23 / 0.7);
+}
+
+/* ---------- Arrondi : un seul token, les petits et grands arrondis en dérivent ---------- */
+[data-radius="square"] { --socle-radius: 0.125rem; }
+[data-radius="round"] { --socle-radius: 0.875rem; }

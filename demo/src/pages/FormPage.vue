@@ -54,8 +54,8 @@ const model = computed(() => JSON.stringify(form, null, 2))
 <template>
   <section :class="card">
     <div class="mb-6 flex justify-end">
-      <label class="flex items-center gap-2 text-sm text-slate-600">
-        <input v-model="disabled" type="checkbox" class="size-4 accent-teal-600" />
+      <label class="flex items-center gap-2 text-sm text-socle-text-muted">
+        <input v-model="disabled" type="checkbox" class="size-4 accent-socle-accent" />
         Tout désactiver
       </label>
     </div>
@@ -129,7 +129,7 @@ const model = computed(() => JSON.stringify(form, null, 2))
         >
           <template #option="{ option, selected }">
             <span class="truncate">{{ option.label }}</span>
-            <span class="flex gap-0.5" :class="selected ? 'text-white' : 'text-amber-500'" aria-hidden="true">
+            <span class="flex gap-0.5" :class="selected ? 'text-socle-on-accent' : 'text-amber-500'" aria-hidden="true">
               <span v-for="n in option.value" :key="n">●</span>
             </span>
           </template>
@@ -170,7 +170,7 @@ const model = computed(() => JSON.stringify(form, null, 2))
             rows="3"
             :disabled="disabled"
             :aria-describedby="describedBy"
-            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 shadow-xs outline-none transition-colors hover:border-slate-400 focus-visible:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-600/30 disabled:cursor-not-allowed disabled:opacity-50"
+            class="socle-field-box block w-full bg-socle-surface py-2 outline-none disabled:cursor-not-allowed disabled:opacity-50"
           />
         </SocleField>
 
@@ -182,12 +182,12 @@ const model = computed(() => JSON.stringify(form, null, 2))
 
       <aside class="space-y-4 text-sm">
         <div>
-          <h2 class="mb-1.5 font-medium text-slate-700">v-model</h2>
-          <pre class="overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100">{{ model }}</pre>
+          <h2 class="mb-1.5 font-medium text-socle-text-muted">v-model</h2>
+          <pre class="overflow-x-auto rounded-socle bg-slate-900 p-3 text-xs text-slate-100 ring-1 ring-socle-border-subtle">{{ model }}</pre>
         </div>
         <div v-if="submitted">
-          <h2 class="mb-1.5 font-medium text-slate-700">Données envoyées (FormData)</h2>
-          <pre class="overflow-x-auto rounded-lg bg-teal-950 p-3 text-xs text-teal-50">{{ JSON.stringify(submitted, null, 2) }}</pre>
+          <h2 class="mb-1.5 font-medium text-socle-text-muted">Données envoyées (FormData)</h2>
+          <pre class="overflow-x-auto rounded-socle bg-[color-mix(in_oklab,var(--socle-color-accent)_30%,black)] p-3 text-xs text-white">{{ JSON.stringify(submitted, null, 2) }}</pre>
         </div>
       </aside>
     </div>

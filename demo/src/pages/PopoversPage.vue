@@ -20,7 +20,7 @@ const lastAction = ref('')
           <template #trigger="{ props }">
             <button v-bind="props" type="button" :class="btnPrimary">Placement : {{ placement }} / {{ align }}</button>
           </template>
-          <p class="w-56 text-slate-600">
+          <p class="w-56 text-socle-text-muted">
             Faites défiler la page pour voir le panneau se retourner quand il touche le bord de la fenêtre.
           </p>
         </SoclePopover>
@@ -35,7 +35,7 @@ const lastAction = ref('')
             <li v-for="a in ['Dupliquer', 'Archiver', 'Exporter en CSV']" :key="a">
               <button
                 type="button"
-                class="w-full cursor-pointer rounded-md px-2.5 py-1.5 text-left outline-none hover:bg-slate-100 focus-visible:bg-slate-100"
+                class="w-full cursor-pointer rounded-socle-sm px-2.5 py-1.5 text-left outline-none hover:bg-socle-surface-hover focus-visible:bg-socle-surface-hover"
                 @click="lastAction = a"
               >
                 {{ a }}
@@ -50,8 +50,8 @@ const lastAction = ref('')
           </template>
           <div class="grid gap-3">
             <SocleSelect v-model="filters.country" label="Pays" :options="countries" />
-            <label class="flex items-center gap-2 text-slate-600">
-              <input v-model="filters.onlyLate" type="checkbox" class="size-4 accent-teal-600" />
+            <label class="flex items-center gap-2 text-socle-text-muted">
+              <input v-model="filters.onlyLate" type="checkbox" class="size-4 accent-socle-accent" />
               En retard uniquement
             </label>
             <div class="flex justify-end">
@@ -60,7 +60,7 @@ const lastAction = ref('')
           </div>
         </SoclePopover>
 
-        <span v-if="lastAction" class="self-center text-sm text-slate-600">Dernière action : <strong>{{ lastAction }}</strong></span>
+        <span v-if="lastAction" class="self-center text-sm text-socle-text-muted">Dernière action : <strong>{{ lastAction }}</strong></span>
       </div>
 
       <div class="grid content-start gap-3 text-sm sm:w-56">

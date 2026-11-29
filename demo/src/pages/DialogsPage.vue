@@ -24,7 +24,7 @@ const model = computed(() => JSON.stringify({ name: form.name, country: form.cou
         {{ panelOpen ? 'Fermer' : 'Ouvrir' }} le panneau non modal
       </button>
       <button type="button" :class="btnSecondary" @click="confirmOpen = true">Confirmation</button>
-      <span v-if="lastAction" class="text-sm text-slate-600">Dernière réponse : <strong>{{ lastAction }}</strong></span>
+      <span v-if="lastAction" class="text-sm text-socle-text-muted">Dernière réponse : <strong>{{ lastAction }}</strong></span>
     </div>
 
     <div class="mt-6 max-w-sm">
@@ -38,7 +38,7 @@ const model = computed(() => JSON.stringify({ name: form.name, country: form.cou
 
   <SocleDialog v-model="modalOpen" title="Modifier le profil" width="32rem">
     <div class="grid gap-4">
-      <p class="text-sm text-slate-600">
+      <p class="text-sm text-socle-text-muted">
         Le focus reste dans la boîte ; Échap ou un clic sur le fond la ferment. Les listes et le calendrier
         s'ouvrent par-dessus, dans le top layer.
       </p>
@@ -55,18 +55,18 @@ const model = computed(() => JSON.stringify({ name: form.name, country: form.cou
   <SocleDialog v-model="panelOpen" :modal="false" width="20rem">
     <template #title>
       <span class="flex items-center gap-2">
-        <span class="size-2 rounded-full bg-teal-500" aria-hidden="true" />
+        <span class="size-2 rounded-full bg-socle-accent" aria-hidden="true" />
         Panneau non modal
       </span>
     </template>
-    <p class="text-sm text-slate-600">
+    <p class="text-sm text-socle-text-muted">
       La page reste utilisable : les valeurs ci-dessous suivent la saisie en direct.
     </p>
-    <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-100 p-2 text-xs">{{ model }}</pre>
+    <pre class="mt-3 overflow-x-auto rounded-socle bg-socle-surface-hover p-2 text-xs">{{ model }}</pre>
   </SocleDialog>
 
   <SocleDialog v-model="confirmOpen" title="Supprimer la commande ?" :close-on-backdrop="false" width="24rem">
-    <p class="text-sm text-slate-600">Cette action est définitive. Un clic sur le fond ne ferme pas cette boîte.</p>
+    <p class="text-sm text-socle-text-muted">Cette action est définitive. Un clic sur le fond ne ferme pas cette boîte.</p>
     <template #footer>
       <button type="button" :class="btnSecondary" @click="confirm('Annuler')">Annuler</button>
       <button type="button" :class="btnDanger" @click="confirm('Supprimer')">Supprimer</button>

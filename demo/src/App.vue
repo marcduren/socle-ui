@@ -10,6 +10,8 @@ import FormPage from './pages/FormPage.vue'
 import PopoversPage from './pages/PopoversPage.vue'
 import TablePage from './pages/TablePage.vue'
 import TabsPage from './pages/TabsPage.vue'
+import { SocleSelect } from 'socle-ui'
+import { accentOptions, appearance, radiusOptions, themeOptions } from './theme'
 
 interface Page {
   path: string
@@ -99,18 +101,18 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
   <div class="md:flex">
     <!-- ===================== Barre latérale ===================== -->
     <aside
-      class="sticky top-0 z-10 border-b border-slate-200 bg-white md:h-screen md:w-60 md:shrink-0 md:border-e md:border-b-0"
+      class="sticky top-0 z-10 border-b border-socle-border-subtle bg-socle-surface md:flex md:h-screen md:w-60 md:shrink-0 md:flex-col md:border-e md:border-b-0"
     >
       <div class="px-5 pt-4 pb-2 md:pt-6 md:pb-5">
         <a href="#/" class="flex items-center gap-2.5 font-[Space_Grotesk,sans-serif] text-xl font-semibold tracking-tight outline-none focus-visible:underline">
           <svg class="size-7" viewBox="0 0 64 64" aria-hidden="true">
             <rect x="22" y="8" width="20" height="13" rx="3" fill="#3b82f6" />
-            <rect x="14" y="25" width="36" height="13" rx="3" fill="#1e293b" opacity=".55" />
-            <rect x="6" y="42" width="52" height="14" rx="3" fill="#1e293b" />
+            <rect x="14" y="25" width="36" height="13" rx="3" fill="currentColor" opacity=".55" />
+            <rect x="6" y="42" width="52" height="14" rx="3" fill="currentColor" />
           </svg>
-          <span>socle<span class="text-slate-500">-ui</span></span>
+          <span>socle<span class="text-socle-text-subtle">-ui</span></span>
         </a>
-        <p class="hidden text-sm text-slate-500 md:block">Démo des composants</p>
+        <p class="hidden text-sm text-socle-text-subtle md:block">Démo des composants</p>
       </div>
 
       <nav aria-label="Pages de la démo">
@@ -119,8 +121,8 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
             <a
               :href="`#/${page.path}`"
               :aria-current="page === current ? 'page' : undefined"
-              class="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-teal-600/50"
-              :class="page === current ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'"
+              class="flex items-center gap-2.5 rounded-socle-sm px-2.5 py-2 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-socle-accent/50"
+              :class="page === current ? 'bg-socle-accent/10 text-socle-accent-text' : 'text-socle-text-muted hover:bg-socle-surface-hover hover:text-socle-text'"
             >
               <svg
                 class="size-4 shrink-0"
@@ -139,6 +141,14 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
           </li>
         </ul>
       </nav>
+
+      <!-- Apparence : chaque réglage redéfinit des tokens --socle-* (voir style.css). -->
+      <section aria-labelledby="appearance-title" class="hidden gap-3 border-t border-socle-border-subtle px-5 py-5 text-sm md:mt-auto md:grid">
+        <h2 id="appearance-title" class="font-medium text-socle-text-muted">Apparence</h2>
+        <SocleSelect v-model="appearance.theme" label="Thème" :options="themeOptions" />
+        <SocleSelect v-model="appearance.accent" label="Accent" :options="accentOptions" />
+        <SocleSelect v-model="appearance.radius" label="Arrondi" :options="radiusOptions" />
+      </section>
     </aside>
 
     <!-- ===================== Page ===================== -->
@@ -146,16 +156,16 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
       <div class="mx-auto max-w-5xl">
         <header class="mb-6">
           <h1 ref="heading" tabindex="-1" class="text-2xl font-semibold outline-none">{{ current.label }}</h1>
-          <p class="mt-1 max-w-3xl text-sm text-slate-600">{{ current.intro }}</p>
+          <p class="mt-1 max-w-3xl text-sm text-socle-text-muted">{{ current.intro }}</p>
           <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-            <span class="text-slate-500">Documentation :</span>
+            <span class="text-socle-text-subtle">Documentation :</span>
             <a
               v-for="name in current.docs"
               :key="name"
               :href="docUrl(name)"
               target="_blank"
               rel="noopener"
-              class="inline-flex items-center gap-1 rounded font-medium text-teal-700 underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-teal-600/50"
+              class="inline-flex items-center gap-1 rounded-socle-sm font-medium text-socle-accent-text underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-socle-accent/50"
             >
               {{ name }}
               <svg class="size-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

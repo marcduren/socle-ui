@@ -41,20 +41,20 @@ const formatDate = (iso: string) => {
 
 <template>
   <section :class="card">
-    <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <div class="overflow-x-auto rounded-socle border border-socle-border-subtle">
       <table class="border-collapse text-sm">
-        <thead class="border-b border-slate-200 bg-slate-50">
+        <thead class="border-b border-socle-border-subtle bg-socle-surface-muted">
           <SocleTableHead v-model:sort="sort" v-model:widths="widths" :columns="columns" />
         </thead>
         <tbody>
-          <tr v-for="o in sortedOrders" :key="o.id" class="border-b border-slate-100 last:border-0">
+          <tr v-for="o in sortedOrders" :key="o.id" class="border-b border-socle-border-subtle last:border-0">
             <td class="truncate px-3 py-2 font-mono text-xs">{{ o.ref }}</td>
             <td class="truncate px-3 py-2">{{ o.client }}</td>
             <td class="truncate px-3 py-2">{{ formatDate(o.date) }}</td>
             <td class="truncate px-3 py-2 text-right tabular-nums">
               {{ o.amount === null ? '—' : amountFormat.format(o.amount) }}
             </td>
-            <td class="truncate px-3 py-2 text-slate-500">Colonne non triable, largeur fixe</td>
+            <td class="truncate px-3 py-2 text-socle-text-subtle">Colonne non triable, largeur fixe</td>
           </tr>
         </tbody>
       </table>
@@ -62,12 +62,12 @@ const formatDate = (iso: string) => {
 
     <div class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
       <div>
-        <h2 class="mb-1.5 font-medium text-slate-700">v-model:sort</h2>
-        <pre class="overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100">{{ JSON.stringify(sort) }}</pre>
+        <h2 class="mb-1.5 font-medium text-socle-text-muted">v-model:sort</h2>
+        <pre class="overflow-x-auto rounded-socle bg-slate-900 p-3 text-xs text-slate-100 ring-1 ring-socle-border-subtle">{{ JSON.stringify(sort) }}</pre>
       </div>
       <div>
-        <h2 class="mb-1.5 font-medium text-slate-700">v-model:widths</h2>
-        <pre class="overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100">{{ JSON.stringify(widths) }}</pre>
+        <h2 class="mb-1.5 font-medium text-socle-text-muted">v-model:widths</h2>
+        <pre class="overflow-x-auto rounded-socle bg-slate-900 p-3 text-xs text-slate-100 ring-1 ring-socle-border-subtle">{{ JSON.stringify(widths) }}</pre>
       </div>
     </div>
   </section>
