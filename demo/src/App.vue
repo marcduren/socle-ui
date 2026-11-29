@@ -5,6 +5,7 @@
   les liens sont de vrais <a href>, et l'historique du navigateur (précédent / suivant) fonctionne.
 */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type Component } from 'vue'
+import ButtonsPage from './pages/ButtonsPage.vue'
 import DialogsPage from './pages/DialogsPage.vue'
 import FormPage from './pages/FormPage.vue'
 import PopoversPage from './pages/PopoversPage.vue'
@@ -18,11 +19,13 @@ interface Page {
   label: string
   intro: string
   component: Component
-  /** Composants présentés : un lien vers la documentation de chacun. */
-  docs: string[]
+  /** Composants présentés : un lien vers la documentation de chacun (nom, ou libellé et adresse). */
+  docs: (string | { label: string; href: string })[]
   /** Tracé SVG de l'icône (viewBox 0 0 20 20). */
   icon: string
 }
+
+const repoUrl = 'https://github.com/marcduren/socle-ui'
 
 const pages: Page[] = [
   {
@@ -32,6 +35,14 @@ const pages: Page[] = [
     intro: 'SocleInput, SocleSelect, SocleDatePicker et SocleField : validation, affichage du v-model et des données envoyées.',
     component: FormPage,
     icon: 'M4.5 3.5h11v13h-11z M7 7h6 M7 10h6 M7 13h3.5',
+  },
+  {
+    path: 'boutons',
+    docs: [{ label: 'socle-button', href: `${repoUrl}#socle-button-socle-button-primary-socle-button-danger` }],
+    label: 'Boutons',
+    intro: 'Utilitaires socle-button, socle-button-primary et socle-button-danger : variantes, icônes, tailles, arrondi (--socle-button-radius) et désactivation.',
+    component: ButtonsPage,
+    icon: 'M6.5 6.5h7a3.5 3.5 0 0 1 0 7h-7a3.5 3.5 0 0 1 0-7z M8 10h4',
   },
   {
     path: 'popovers',
@@ -67,8 +78,9 @@ const pages: Page[] = [
   },
 ]
 
-/** Documentation d'un composant sur GitHub. */
-const docUrl = (name: string) => `https://github.com/marcduren/socle-ui/blob/master/docs/${name}.md`
+/** Documentation d'un composant sur GitHub, ou lien donné tel quel. */
+const docLink = (doc: Page['docs'][number]) =>
+  typeof doc === 'string' ? { label: doc, href: `${repoUrl}/blob/master/docs/${doc}.md` } : doc
 
 /* ---------- Routage par l'ancre ---------- */
 const pathFromHash = () => location.hash.replace(/^#\/?/, '')
@@ -160,14 +172,14 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
           <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <span class="text-socle-text-subtle">Documentation :</span>
             <a
-              v-for="name in current.docs"
-              :key="name"
-              :href="docUrl(name)"
+              v-for="link in current.docs.map(docLink)"
+              :key="link.href"
+              :href="link.href"
               target="_blank"
               rel="noopener"
               class="inline-flex items-center gap-1 rounded-socle-sm font-medium text-socle-accent-text underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-socle-accent/50"
             >
-              {{ name }}
+              {{ link.label }}
               <svg class="size-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M11 4.5h4.5V9 M15.5 4.5 9 11 M13.5 12v3.5h-9v-9H8" />
               </svg>

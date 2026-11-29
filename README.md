@@ -63,7 +63,7 @@ La feuille `socle.css` (animations, ancrage) est importée automatiquement par l
 
 ## Démo
 
-Le dossier `demo/` contient une application Vite + Vue 3 + Tailwind CSS v4 qui utilise tous les composants, une page par famille avec une barre latérale de navigation (`demo/src/pages/`) : formulaire avec validation, affichage du `v-model` et des données envoyées, tableau triable aux colonnes redimensionnables, popovers (placements, menu, filtres persistants), onglets horizontaux et verticaux, boîtes de dialogue modale, non modale et de confirmation.
+Le dossier `demo/` contient une application Vite + Vue 3 + Tailwind CSS v4 qui utilise tous les composants, une page par famille avec une barre latérale de navigation (`demo/src/pages/`) : formulaire avec validation, affichage du `v-model` et des données envoyées, boutons (variantes, icônes, tailles, arrondi, désactivation), tableau triable aux colonnes redimensionnables, popovers (placements, menu, filtres persistants), onglets horizontaux et verticaux, boîtes de dialogue modale, non modale et de confirmation.
 
 Le bloc « Apparence » de la barre latérale montre les [tokens sémantiques](#personnalisation) à l'œuvre : thème clair ou sombre, couleur d'accent et arrondi se règlent en direct. Chaque réglage redéfinit des variables `--socle-*` dans `demo/src/style.css`, et la démo elle-même n'utilise que ces tokens (`bg-socle-surface`, `text-socle-text-muted`, `rounded-socle`…).
 
