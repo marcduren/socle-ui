@@ -28,7 +28,8 @@
     "table.ts",
     "*.vue",
     "socle.css",
-    "tailwind.css"
+    "tailwind.css",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "*.vue",
