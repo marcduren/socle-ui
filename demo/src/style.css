@@ -66,3 +66,16 @@
 /* ---------- Arrondi : un seul token, les petits et grands arrondis en dérivent ---------- */
 [data-radius="square"] { --socle-radius: 0.125rem; }
 [data-radius="round"] { --socle-radius: 0.875rem; }
+
+/* ---------- Animations réduites (simulation de prefers-reduced-motion: reduce) ----------
+   Même effet que les règles motion-reduce: des composants et le @media de socle.css :
+   transitions et animations coupées, y compris celles de ::backdrop et des popovers. */
+[data-motion="reduce"],
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after,
+[data-motion="reduce"] *::backdrop {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}

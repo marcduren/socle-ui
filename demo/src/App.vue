@@ -12,7 +12,7 @@ import PopoversPage from './pages/PopoversPage.vue'
 import TablePage from './pages/TablePage.vue'
 import TabsPage from './pages/TabsPage.vue'
 import { SocleSelect } from 'socle-ui'
-import { accentOptions, appearance, radiusOptions, themeOptions } from './theme'
+import { accentOptions, appearance, motionOptions, radiusOptions, themeOptions } from './theme'
 
 interface Page {
   path: string
@@ -160,6 +160,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
         <SocleSelect v-model="appearance.theme" label="Thème" :options="themeOptions" />
         <SocleSelect v-model="appearance.accent" label="Accent" :options="accentOptions" />
         <SocleSelect v-model="appearance.radius" label="Arrondi" :options="radiusOptions" />
+        <SocleSelect v-model="appearance.motion" label="Animations" :options="motionOptions" />
       </section>
     </aside>
 
