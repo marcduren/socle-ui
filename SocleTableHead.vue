@@ -19,6 +19,8 @@
                Placer le tableau dans un conteneur `overflow-x-auto`.
   - Redimensionner : glisser le bord droit d'un en-tête ; double-clic = largeur initiale ;
                      au clavier, ← / → sur la poignée (Maj = pas ×5), Début / Fin = min / max.
+  - Mémoriser : storage-key="commandes" enregistre les largeurs dans localStorage et les relit
+                au montage (écrites à la fin d'un glisser, pas à chaque mouvement).
   - Trier : clic sur l'en-tête d'une colonne `sortable` → croissant, décroissant, sans tri.
 
   Le composant ne trie pas les lignes : il met à jour v-model:sort ({ name, direction }),
@@ -26,7 +28,7 @@
 
 -->
 <script setup lang="ts" generic="R">
-import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
 import {
   DEFAULT_COLUMN_MIN_WIDTH,
   DEFAULT_COLUMN_WIDTH,
@@ -52,6 +54,8 @@ const props = withDefaults(
     autoTableWidth?: boolean
     /** Pas du redimensionnement au clavier, en pixels (×5 avec Maj). */
     step?: number
+    /** Clé localStorage où mémoriser les largeurs. Sans clé, rien n'est enregistré. */
+    storageKey?: string
     labels?: Partial<Labels>
   }>(),
   { autoTableWidth: true, step: 10 },
@@ -92,6 +96,46 @@ function resetWidth(c: TableColumn<R>) {
   const { [c.name]: _, ...rest } = widths.value
   widths.value = rest
 }
+
+/* ---------- Mémorisation (localStorage) ---------- */
+/** Lit les largeurs enregistrées ; ignore les colonnes inconnues et les valeurs invalides. */
+function loadWidths(key: string): Record<string, number> | null {
+  try {
+    const raw = localStorage.getItem(key)
+    if (!raw) return null
+    const data: unknown = JSON.parse(raw)
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return null
+    const names = new Set(props.columns.map((c) => c.name))
+    const out: Record<string, number> = {}
+    for (const [name, w] of Object.entries(data)) {
+      if (names.has(name) && typeof w === 'number' && Number.isFinite(w)) out[name] = w
+    }
+    return out
+  } catch {
+    // localStorage indisponible (SSR, navigation privée, stockage bloqué) ou JSON invalide.
+    return null
+  }
+}
+
+function saveWidths(key: string, value: Record<string, number>) {
+  try {
+    if (Object.keys(value).length === 0) localStorage.removeItem(key)
+    else localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    // Quota dépassé ou stockage bloqué : la largeur reste appliquée, sans être mémorisée.
+  }
+}
+
+// Lecture dès la création (et à chaque changement de clé) : le premier rendu a déjà les bonnes largeurs.
+watch(
+  () => props.storageKey,
+  (key) => {
+    if (!key) return
+    const stored = loadWidths(key)
+    if (stored) widths.value = stored
+  },
+  { immediate: true },
+)
 
 /* ---------- Largeur du tableau ---------- */
 const row = ref<HTMLTableRowElement | null>(null)
@@ -181,6 +225,15 @@ function onResizeKeydown(e: KeyboardEvent, c: TableColumn<R>) {
   }
   e.preventDefault()
 }
+
+// Écriture à chaque changement, sauf pendant un glisser : une seule fois, au relâchement.
+watch(
+  [widths, resizing],
+  () => {
+    if (props.storageKey && !resizing.value) saveWidths(props.storageKey, widths.value)
+  },
+  { deep: true },
+)
 
 onBeforeUnmount(() => {
   stopResize()

@@ -47,6 +47,7 @@ const rows = computed(() => sortRows(orders.value, columns, sort.value))
 | `columns` | `TableColumn<R>[]` | (obligatoire) | Colonnes du tableau. |
 | `autoTableWidth` | `boolean` | `true` | Passe le `<table>` en `table-layout: fixed` et lui donne pour largeur la somme des colonnes. Avec `false`, le composant ne touche pas au tableau. |
 | `step` | `number` | `10` | Pas du redimensionnement au clavier, en pixels (×5 avec `Maj`). |
+| `storageKey` | `string` | | Clé `localStorage` où mémoriser les largeurs. Voir [Mémoriser les largeurs](#mémoriser-les-largeurs). |
 | `labels` | `Partial<{ resize: string }>` | | Nom accessible des poignées, suivi du libellé de la colonne (défaut : « Redimensionner la colonne »). |
 
 ```ts
@@ -76,7 +77,7 @@ interface TableSort {
 | Modèle | Valeur | Description |
 | --- | --- | --- |
 | `v-model:sort` | `TableSort \| null` | Colonne triée et sens. Un clic sur un en-tête passe de croissant à décroissant, puis sans tri. |
-| `v-model:widths` | `Record<string, number>` | Largeurs modifiées par l'utilisateur, par `name` de colonne. Les colonnes absentes gardent leur `width`. Pratique pour mémoriser les largeurs (`localStorage`…). |
+| `v-model:widths` | `Record<string, number>` | Largeurs modifiées par l'utilisateur, par `name` de colonne. Les colonnes absentes gardent leur `width`. Pour les mémoriser dans `localStorage`, `storageKey` suffit. |
 
 Les deux modèles sont facultatifs : sans `v-model`, le composant garde son état pour lui.
 
@@ -101,6 +102,20 @@ Une colonne peut fournir `value` pour trier sur une autre valeur que `row[name]`
 - Chaque `<th>` reçoit sa largeur. Avec `autoTableWidth`, le tableau passe en `table-layout: fixed` et prend pour largeur la somme des colonnes : agrandir une colonne élargit le tableau au lieu de rétrécir les autres. Placez-le dans un conteneur `overflow-x-auto`.
 - Le contenu des cellules ne doit pas dépasser : ajoutez `truncate` sur les `<td>`.
 - Les colonnes `number` sont alignées à droite dans l'en-tête ; alignez les cellules de la même façon (`text-right`).
+
+## Mémoriser les largeurs
+
+```vue
+<SocleTableHead v-model:sort="sort" :columns="columns" storage-key="commandes-largeurs" />
+```
+
+Avec `storageKey`, le composant relit les largeurs enregistrées sous cette clé dès sa création (le premier rendu a déjà les bonnes largeurs) et les enregistre à chaque changement : à la fin d'un glisser (pas à chaque mouvement), à chaque touche, au double-clic. Si toutes les colonnes reviennent à leur largeur initiale, la clé est supprimée.
+
+- La valeur est l'objet de `v-model:widths` en JSON (`{"client":260}`). Les largeurs enregistrées l'emportent sur la valeur initiale de `v-model:widths` ; vider ce modèle (`widths = {}`) efface donc aussi la mémoire.
+- Les colonnes qui n'existent plus et les valeurs invalides sont ignorées à la lecture ; les largeurs restent bornées par `minWidth` / `maxWidth`.
+- Choisissez une clé par tableau, préfixée par l'application si plusieurs partagent le domaine. Changer la clé relit les largeurs enregistrées sous la nouvelle.
+- Sans `localStorage` (rendu serveur, stockage bloqué, quota dépassé), le redimensionnement marche, sans mémorisation. En rendu serveur, le premier rendu se fait avec les largeurs initiales.
+- Pour un autre stockage (préférences en base, `sessionStorage`…), utilisez `v-model:widths` sans `storageKey`.
 
 ## Slots
 

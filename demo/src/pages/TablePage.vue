@@ -44,7 +44,12 @@ const formatDate = (iso: string) => {
     <div class="overflow-x-auto rounded-socle border border-socle-border-subtle">
       <table class="border-collapse text-sm">
         <thead class="border-b border-socle-border-subtle bg-socle-surface-muted">
-          <SocleTableHead v-model:sort="sort" v-model:widths="widths" :columns="columns" />
+          <SocleTableHead
+            v-model:sort="sort"
+            v-model:widths="widths"
+            :columns="columns"
+            storage-key="socle-demo-table-widths"
+          />
         </thead>
         <tbody>
           <tr v-for="o in sortedOrders" :key="o.id" class="border-b border-socle-border-subtle last:border-0">
@@ -66,7 +71,17 @@ const formatDate = (iso: string) => {
         <pre class="overflow-x-auto rounded-socle bg-slate-900 p-3 text-xs text-slate-100 ring-1 ring-socle-border-subtle">{{ JSON.stringify(sort) }}</pre>
       </div>
       <div>
-        <h2 class="mb-1.5 font-medium text-socle-text-muted">v-model:widths</h2>
+        <div class="mb-1.5 flex items-center justify-between gap-2">
+          <h2 class="font-medium text-socle-text-muted">v-model:widths <span class="font-normal text-socle-text-subtle">(mémorisé dans localStorage)</span></h2>
+          <button
+            type="button"
+            class="cursor-pointer rounded-socle-sm px-1.5 text-xs text-socle-accent-text hover:underline disabled:cursor-default disabled:text-socle-text-subtle disabled:no-underline"
+            :disabled="Object.keys(widths).length === 0"
+            @click="widths = {}"
+          >
+            Réinitialiser
+          </button>
+        </div>
         <pre class="overflow-x-auto rounded-socle bg-slate-900 p-3 text-xs text-slate-100 ring-1 ring-socle-border-subtle">{{ JSON.stringify(widths) }}</pre>
       </div>
     </div>
