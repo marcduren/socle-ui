@@ -55,18 +55,18 @@ defineExpose({ root })
       v-if="label"
       :id="labelId"
       :for="controlId"
-      class="mb-1.5 block text-sm font-medium text-slate-700"
+      class="mb-1.5 block text-sm font-medium text-socle-text-muted"
       @click="emit('labelClick', $event)"
     >
       {{ label }}
-      <span v-if="required" class="text-red-600" aria-hidden="true">*</span>
+      <span v-if="required" class="text-socle-danger" aria-hidden="true">*</span>
     </label>
 
     <slot :labelId="labelId" :describedBy="describedBy" />
 
     <!-- Zone d'erreur toujours présente : une région live "polite" doit exister avant que son contenu change.
          Moins intrusif que role="alert", qui interrompt et empile les annonces de tous les champs à l'envoi. -->
-    <p :id="errorId" aria-live="polite" class="text-xs text-red-600" :class="{ 'mt-1.5': error }">{{ error }}</p>
-    <p v-if="hint && !error" :id="hintId" class="mt-1.5 text-xs text-slate-500">{{ hint }}</p>
+    <p :id="errorId" aria-live="polite" class="text-xs text-socle-danger" :class="{ 'mt-1.5': error }">{{ error }}</p>
+    <p v-if="hint && !error" :id="hintId" class="mt-1.5 text-xs text-socle-text-subtle">{{ hint }}</p>
   </div>
 </template>

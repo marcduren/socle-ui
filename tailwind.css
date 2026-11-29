@@ -16,6 +16,79 @@
 @source "./*.{vue,ts}";
 
 /*
+  Tokens sémantiques — l'apparence des composants passe par ces variables.
+  Valeurs par défaut posées dans la couche `base` : toute règle de l'application les remplace,
+  sur :root pour toute l'application, ou sur un élément pour une zone (thème sombre, encart…).
+
+    :root { --socle-color-accent: var(--color-indigo-600); --socle-radius: 0.25rem; }
+    .dark { --socle-color-surface: var(--color-slate-900); --socle-color-text: var(--color-slate-100); }
+
+  Les valeurs par défaut reprennent la palette Tailwind : elles suivent le thème de l'application.
+*/
+@layer base {
+  :root,
+  :host {
+    /* Accent : sélection, focus, onglet actif, tri */
+    --socle-color-accent: var(--color-teal-600);
+    /* Accent pour du texte sur la surface (contraste suffisant pour du petit texte) */
+    --socle-color-accent-text: var(--color-teal-700);
+    /* Texte posé sur l'accent */
+    --socle-color-on-accent: var(--color-white);
+
+    /* Erreur : bordure, message, astérisque des champs obligatoires */
+    --socle-color-danger: var(--color-red-600);
+
+    /* Bordures : champs ; survol des champs ; panneaux et séparateurs */
+    --socle-color-border: var(--color-slate-300);
+    --socle-color-border-strong: var(--color-slate-400);
+    --socle-color-border-subtle: var(--color-slate-200);
+
+    /* Fonds : panneaux et champs ; en-têtes et champs en lecture seule ; survol et option active */
+    --socle-color-surface: var(--color-white);
+    --socle-color-surface-muted: var(--color-slate-50);
+    --socle-color-surface-hover: var(--color-slate-100);
+
+    /* Texte : principal ; secondaire (libellés, onglets) ; discret (aides, icônes) ; indicatif */
+    --socle-color-text: var(--color-slate-900);
+    --socle-color-text-muted: var(--color-slate-600);
+    --socle-color-text-subtle: var(--color-slate-500);
+    --socle-color-placeholder: var(--color-slate-400);
+
+    /* Fond derrière une boîte de dialogue modale (lu par socle.css) */
+    --socle-color-backdrop: rgb(15 23 42 / 0.4);
+
+    /* Arrondi des champs et panneaux ; les petits éléments et les grandes boîtes en dérivent */
+    --socle-radius: 0.5rem;
+  }
+}
+
+/*
+  Exposition à Tailwind : bg-socle-accent, text-socle-text-muted, ring-socle-accent/50,
+  border-socle-border, rounded-socle-sm… `inline` fait lire la variable --socle-* là où
+  l'utilitaire s'applique : une surcharge locale (sur un élément) est donc prise en compte.
+*/
+@theme inline {
+  --color-socle-accent: var(--socle-color-accent);
+  --color-socle-accent-text: var(--socle-color-accent-text);
+  --color-socle-on-accent: var(--socle-color-on-accent);
+  --color-socle-danger: var(--socle-color-danger);
+  --color-socle-border: var(--socle-color-border);
+  --color-socle-border-strong: var(--socle-color-border-strong);
+  --color-socle-border-subtle: var(--socle-color-border-subtle);
+  --color-socle-surface: var(--socle-color-surface);
+  --color-socle-surface-muted: var(--socle-color-surface-muted);
+  --color-socle-surface-hover: var(--socle-color-surface-hover);
+  --color-socle-text: var(--socle-color-text);
+  --color-socle-text-muted: var(--socle-color-text-muted);
+  --color-socle-text-subtle: var(--socle-color-text-subtle);
+  --color-socle-placeholder: var(--socle-color-placeholder);
+
+  --radius-socle-sm: calc(var(--socle-radius) * 0.75);
+  --radius-socle: var(--socle-radius);
+  --radius-socle-lg: calc(var(--socle-radius) * 1.5);
+}
+
+/*
   socle-field-box — cadre d'un champ de saisie (SocleInput, SocleSelect, SocleDatePicker) :
   bordure, anneau de focus, état d'erreur et survol. La mise en page (flex, padding vertical,
   fond…) reste dans le composant.
@@ -28,26 +101,26 @@
   Le focus l'emporte sur le survol ; l'erreur garde sa couleur au survol.
 */
 @utility socle-field-box {
-  @apply rounded-lg border border-slate-300 px-3 text-slate-900 shadow-xs transition-colors;
+  @apply rounded-socle border border-socle-border px-3 text-socle-text shadow-xs transition-colors;
 
   @variant hover {
     /* Le focus est exclu ici : sans cela, cette règle (plus spécifique) l'emporterait. */
     &:not(:disabled, :has(> :disabled), [aria-invalid="true"], :has(> [aria-invalid="true"]), :focus-visible, :has(:focus)) {
-      @apply border-slate-400;
+      @apply border-socle-border-strong;
     }
   }
 
   &:is([aria-invalid="true"], :has(> [aria-invalid="true"])) {
-    @apply border-red-500;
+    @apply border-socle-danger;
   }
 
   /* :has(:focus) = focus-within sans le cadre lui-même : un <button> cliqué à la souris
      ne s'éclaire pas, un <input> s'éclaire toujours. */
   &:is(:focus-visible, :has(:focus)) {
-    @apply border-teal-600 ring-2 ring-teal-600/30;
+    @apply border-socle-accent ring-2 ring-socle-accent/30;
   }
 
   &:is(:focus-visible, :has(:focus)):is([aria-invalid="true"], :has(> [aria-invalid="true"])) {
-    @apply border-red-600 ring-red-600/30;
+    @apply border-socle-danger ring-socle-danger/30;
   }
 }

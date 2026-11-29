@@ -8,7 +8,7 @@
     <p>Contenu de la boîte…</p>
     <template #footer>
       <button @click="open = false">Annuler</button>
-      <button class="rounded-md bg-teal-600 px-3 py-1.5 text-sm text-white">Enregistrer</button>
+      <button class="rounded-socle-sm bg-socle-accent px-3 py-1.5 text-sm text-socle-on-accent">Enregistrer</button>
     </template>
   </SocleDialog>
 
@@ -199,7 +199,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
     ref="dialog"
     :aria-labelledby="title || $slots.title ? titleId : undefined"
     :class="!modal && 'fixed inset-0 z-50'"
-    class="socle-dialog m-auto max-h-[min(40rem,calc(100dvh-2rem))] flex-col rounded-xl border border-slate-200 bg-white p-0 text-slate-900 shadow-xl open:flex"
+    class="socle-dialog m-auto max-h-[min(40rem,calc(100dvh-2rem))] flex-col rounded-socle-lg border border-socle-border-subtle bg-socle-surface p-0 text-socle-text shadow-xl open:flex"
     :style="{
       width,
       maxWidth: 'calc(100vw - 2rem)',
@@ -212,7 +212,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
   >
     <!-- Barre de titre = poignée de déplacement -->
     <div
-      class="flex shrink-0 touch-none select-none items-center justify-between gap-2 rounded-t-xl border-b border-slate-200 bg-slate-50 py-2 pl-4 pr-2"
+      class="flex shrink-0 touch-none select-none items-center justify-between gap-2 rounded-t-socle-lg border-b border-socle-border-subtle bg-socle-surface-muted py-2 pl-4 pr-2"
       :class="dragging ? 'cursor-grabbing' : 'cursor-grab'"
       @pointerdown="onHandlePointerDown"
       @pointermove="onHandlePointerMove"
@@ -227,7 +227,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
       <button
         type="button"
         :aria-label="L.close"
-        class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-slate-600 outline-none hover:bg-slate-200/70 focus-visible:ring-2 focus-visible:ring-teal-600/50"
+        class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-socle-sm text-socle-text-muted outline-none hover:bg-socle-border-subtle/70 focus-visible:ring-2 focus-visible:ring-socle-accent/50"
         @click="open = false"
       >
         <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -242,7 +242,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 
     <footer
       v-if="$slots.footer"
-      class="flex shrink-0 items-center justify-end gap-2 rounded-b-xl border-t border-slate-200 px-4 py-3"
+      class="flex shrink-0 items-center justify-end gap-2 rounded-b-socle-lg border-t border-socle-border-subtle px-4 py-3"
     >
       <slot name="footer" />
     </footer>

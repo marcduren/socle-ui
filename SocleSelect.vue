@@ -253,16 +253,16 @@ watch(activeIndex, async (i) => {
       :aria-required="required || undefined"
       :aria-describedby="describedBy"
       :disabled="disabled"
-      class="socle-select-trigger socle-field-box flex w-full items-center justify-between gap-2 bg-white py-2 text-left outline-none disabled:cursor-not-allowed disabled:opacity-50"
+      class="socle-select-trigger socle-field-box flex w-full items-center justify-between gap-2 bg-socle-surface py-2 text-left outline-none disabled:cursor-not-allowed disabled:opacity-50"
       @click="toggle"
       @keydown="onKeydown"
       @keyup.space.prevent
     >
-      <span class="truncate" :class="{ 'text-slate-400': !selected }">
+      <span class="truncate" :class="{ 'text-socle-placeholder': !selected }">
         {{ selected?.label ?? placeholder }}
       </span>
       <svg
-        class="size-4 shrink-0 text-slate-500 transition-transform duration-150 motion-reduce:transition-none"
+        class="size-4 shrink-0 text-socle-text-subtle transition-transform duration-150 motion-reduce:transition-none"
         :class="{ 'rotate-180': open }"
         viewBox="0 0 20 20"
         fill="none"
@@ -284,7 +284,7 @@ watch(activeIndex, async (i) => {
       role="listbox"
       :aria-labelledby="label ? labelId : undefined"
       :aria-label="label ? undefined : (ariaLabel ?? placeholder)"
-      class="socle-select-listbox list-none overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 text-slate-900 shadow-lg"
+      class="socle-select-listbox list-none overflow-y-auto rounded-socle border border-socle-border-subtle bg-socle-surface p-1 text-socle-text shadow-lg"
       @toggle="onToggle"
       @mousedown.prevent
     >
@@ -295,13 +295,13 @@ watch(activeIndex, async (i) => {
         role="option"
         :aria-selected="opt.value === model"
         :aria-disabled="opt.disabled || undefined"
-        class="flex cursor-default select-none items-center justify-between gap-2 rounded-md px-2.5 py-1.5"
+        class="flex cursor-default select-none items-center justify-between gap-2 rounded-socle-sm px-2.5 py-1.5"
         :class="[
           opt.disabled ? 'opacity-40' : '',
-          i === activeIndex && !opt.disabled && opt.value !== model ? 'bg-slate-100' : '',
-          opt.value === model ? 'bg-teal-600 font-medium text-white' : '',
+          i === activeIndex && !opt.disabled && opt.value !== model ? 'bg-socle-surface-hover' : '',
+          opt.value === model ? 'bg-socle-accent font-medium text-socle-on-accent' : '',
           // Option sélectionnée ET active : un liseré garde le curseur clavier visible
-          opt.value === model && i === activeIndex ? 'ring-2 ring-inset ring-white/60' : '',
+          opt.value === model && i === activeIndex ? 'ring-2 ring-inset ring-socle-on-accent/60' : '',
         ]"
         @mousemove="!opt.disabled && (activeIndex = i)"
         @click="choose(i)"

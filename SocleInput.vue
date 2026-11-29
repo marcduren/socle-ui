@@ -112,7 +112,7 @@ const onCompositionEnd = (e: CompositionEvent) => {
 /* Cadre, focus, erreur et survol : utilitaire socle-field-box (tailwind.css),
    qui lit aria-invalid et :disabled sur l'<input>. */
 const boxClass = computed(() => [
-  props.readonly ? 'bg-slate-50' : 'bg-white',
+  props.readonly ? 'bg-socle-surface-muted' : 'bg-socle-surface',
   props.disabled ? 'cursor-not-allowed opacity-50' : '',
 ])
 </script>
@@ -133,7 +133,7 @@ const boxClass = computed(() => [
       class="socle-field-box flex items-center gap-2"
       :class="boxClass"
     >
-      <span v-if="$slots.prefix" class="flex shrink-0 items-center text-slate-500">
+      <span v-if="$slots.prefix" class="flex shrink-0 items-center text-socle-text-subtle">
         <slot name="prefix" />
       </span>
 
@@ -149,14 +149,14 @@ const boxClass = computed(() => [
         :required="required"
         :aria-invalid="error ? true : undefined"
         :aria-describedby="describedBy"
-        class="min-w-0 flex-1 bg-transparent py-2 outline-none placeholder:text-slate-400 disabled:cursor-not-allowed"
+        class="min-w-0 flex-1 bg-transparent py-2 outline-none placeholder:text-socle-placeholder disabled:cursor-not-allowed"
         @input="onInput"
         @change="onChange"
         @compositionstart="onCompositionStart"
         @compositionend="onCompositionEnd"
       />
 
-      <span v-if="$slots.suffix" class="flex shrink-0 items-center text-slate-500">
+      <span v-if="$slots.suffix" class="flex shrink-0 items-center text-socle-text-subtle">
         <slot name="suffix" />
       </span>
     </div>

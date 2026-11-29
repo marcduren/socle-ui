@@ -211,14 +211,14 @@ function ariaSort(c: TableColumn<R>) {
       :key="col.name"
       scope="col"
       :aria-sort="ariaSort(col)"
-      class="relative px-3 py-2 align-middle text-sm font-medium text-slate-700"
+      class="relative px-3 py-2 align-middle text-sm font-medium text-socle-text-muted"
       :class="col.type === 'number' ? 'text-right' : 'text-left'"
       :style="{ width: `${widthOf(col)}px` }"
     >
       <button
         v-if="col.sortable"
         type="button"
-        class="group/sort -mx-1 flex w-[calc(100%+0.5rem)] min-w-0 cursor-pointer items-center gap-1 rounded px-1 outline-none hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-teal-600/50"
+        class="group/sort -mx-1 flex w-[calc(100%+0.5rem)] min-w-0 cursor-pointer items-center gap-1 rounded-socle-sm px-1 outline-none hover:text-socle-text focus-visible:ring-2 focus-visible:ring-socle-accent/50"
         :class="col.type === 'number' ? 'flex-row-reverse' : ''"
         @click="toggleSort(col)"
       >
@@ -230,8 +230,8 @@ function ariaSort(c: TableColumn<R>) {
           class="size-4 shrink-0"
           :class="
             directionOf(col)
-              ? 'text-teal-600'
-              : 'text-slate-400 opacity-0 group-hover/sort:opacity-100 group-focus-visible/sort:opacity-100'
+              ? 'text-socle-accent'
+              : 'text-socle-placeholder opacity-0 group-hover/sort:opacity-100 group-focus-visible/sort:opacity-100'
           "
           viewBox="0 0 20 20"
           fill="none"
@@ -273,8 +273,8 @@ function ariaSort(c: TableColumn<R>) {
           class="absolute inset-y-1.5 left-1/2 w-0.5 -translate-x-1/2 rounded-full transition-colors motion-reduce:transition-none"
           :class="
             resizing === col.name
-              ? 'bg-teal-600'
-              : 'bg-slate-200 group-hover/resize:bg-slate-400 group-focus-visible/resize:bg-teal-600'
+              ? 'bg-socle-accent'
+              : 'bg-socle-border-subtle group-hover/resize:bg-socle-border-strong group-focus-visible/resize:bg-socle-accent'
           "
         />
       </span>

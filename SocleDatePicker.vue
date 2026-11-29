@@ -238,16 +238,16 @@ const todayDisabled = computed(() => isDisabled(startOfDay(new Date())))
 
 /* ---------- Classes (exclusives : pas de conflit d'ordre CSS Tailwind) ---------- */
 const navBtn =
-  'flex size-8 shrink-0 items-center justify-center rounded-md text-slate-600 outline-none hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-teal-600/50 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent'
+  'flex size-8 shrink-0 items-center justify-center rounded-socle-sm text-socle-text-muted outline-none hover:bg-socle-surface-hover focus-visible:ring-2 focus-visible:ring-socle-accent/50 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent'
 
 function yearClasses(y: YearCell) {
   return [
     y.selected
-      ? 'bg-teal-600 font-medium text-white'
+      ? 'bg-socle-accent font-medium text-socle-on-accent'
       : [
-          y.current ? 'bg-slate-100' : '',
-          y.today ? 'font-semibold text-teal-700' : 'text-slate-900',
-          y.disabled ? '' : 'hover:bg-slate-100',
+          y.current ? 'bg-socle-surface-hover' : '',
+          y.today ? 'font-semibold text-socle-accent-text' : 'text-socle-text',
+          y.disabled ? '' : 'hover:bg-socle-surface-hover',
         ],
     y.disabled ? 'cursor-not-allowed opacity-30' : '',
   ]
@@ -256,11 +256,11 @@ function yearClasses(y: YearCell) {
 function dayClasses(c: Cell) {
   return [
     c.selected
-      ? 'bg-teal-600 font-medium text-white'
+      ? 'bg-socle-accent font-medium text-socle-on-accent'
       : [
-          c.inMonth ? 'text-slate-900' : 'text-slate-400',
-          c.today ? 'font-semibold text-teal-700' : '',
-          c.disabled ? '' : 'hover:bg-slate-100',
+          c.inMonth ? 'text-socle-text' : 'text-socle-placeholder',
+          c.today ? 'font-semibold text-socle-accent-text' : '',
+          c.disabled ? '' : 'hover:bg-socle-surface-hover',
         ],
     c.disabled ? 'cursor-not-allowed opacity-30' : '',
     c.today ? 'after:absolute after:bottom-1 after:size-1 after:rounded-full after:bg-current' : '',
@@ -473,15 +473,15 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
       :aria-required="required || undefined"
       :aria-describedby="describedBy"
       :disabled="disabled"
-      class="socle-datepicker-trigger socle-field-box flex w-full items-center justify-between gap-2 bg-white py-2 text-left outline-none disabled:cursor-not-allowed disabled:opacity-50"
+      class="socle-datepicker-trigger socle-field-box flex w-full items-center justify-between gap-2 bg-socle-surface py-2 text-left outline-none disabled:cursor-not-allowed disabled:opacity-50"
       @click="toggle"
       @keydown="onTriggerKeydown"
     >
-      <span class="truncate" :class="{ 'text-slate-400': !triggerText }">
+      <span class="truncate" :class="{ 'text-socle-placeholder': !triggerText }">
         {{ triggerText || placeholder }}
       </span>
       <svg
-        class="size-4 shrink-0 text-slate-500"
+        class="size-4 shrink-0 text-socle-text-subtle"
         viewBox="0 0 20 20"
         fill="none"
         stroke="currentColor"
@@ -503,7 +503,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
       role="dialog"
       :aria-labelledby="label ? labelId : undefined"
       :aria-label="label ? undefined : (ariaLabel ?? L.calendar)"
-      class="socle-datepicker-popover rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-lg"
+      class="socle-datepicker-popover rounded-socle-lg border border-socle-border-subtle bg-socle-surface p-3 text-socle-text shadow-lg"
       @toggle="onToggle"
     >
       <!-- En-tête : ‹‹ année · ‹ mois · [titre cliquable → grille d'années] · › · ›› -->
@@ -540,7 +540,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
           :title="L.chooseYear"
           :aria-expanded="view === 'years'"
           aria-live="polite"
-          class="min-w-0 flex-1 truncate rounded-md px-2 py-1 text-sm font-medium capitalize outline-none hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-teal-600/50"
+          class="min-w-0 flex-1 truncate rounded-socle-sm px-2 py-1 text-sm font-medium capitalize outline-none hover:bg-socle-surface-hover focus-visible:ring-2 focus-visible:ring-socle-accent/50"
           @click="toggleView"
         >
           {{ view === 'days' ? fmtMonth.format(cursor) : `${pageStart} – ${pageStart + 11}` }}
@@ -581,7 +581,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
             :key="w.long"
             role="columnheader"
             :aria-label="w.long"
-            class="flex h-8 items-center justify-center text-xs font-medium text-slate-500"
+            class="flex h-8 items-center justify-center text-xs font-medium text-socle-text-subtle"
           >
             {{ w.short }}
           </div>
@@ -596,7 +596,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
               :aria-label="cell.label"
               :aria-current="cell.today ? 'date' : undefined"
               :disabled="cell.disabled"
-              class="relative flex size-9 items-center justify-center rounded-md text-sm tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-teal-600/50"
+              class="relative flex size-9 items-center justify-center rounded-socle-sm text-sm tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-socle-accent/50"
               :class="dayClasses(cell)"
               @click="select(cell)"
             >
@@ -624,7 +624,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
           :disabled="y.disabled"
           :aria-pressed="y.selected"
           :aria-current="y.today ? 'date' : undefined"
-          class="flex h-10 items-center justify-center rounded-md text-sm tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-teal-600/50"
+          class="flex h-10 items-center justify-center rounded-socle-sm text-sm tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-socle-accent/50"
           :class="yearClasses(y)"
           @click="chooseYear(y.year)"
         >
@@ -633,18 +633,18 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
       </div>
 
       <!-- Pied : raccourcis -->
-      <div class="mt-2 flex items-center justify-between border-t border-slate-200 pt-2">
+      <div class="mt-2 flex items-center justify-between border-t border-socle-border-subtle pt-2">
         <button
           type="button"
           :disabled="todayDisabled"
-          class="rounded-md px-2 py-1 text-sm text-teal-700 outline-none hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-teal-600/50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+          class="rounded-socle-sm px-2 py-1 text-sm text-socle-accent-text outline-none hover:bg-socle-surface-hover focus-visible:ring-2 focus-visible:ring-socle-accent/50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
           @click="selectToday"
         >
           {{ L.today }}
         </button>
         <button
           type="button"
-          class="rounded-md px-2 py-1 text-sm text-slate-600 outline-none hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-teal-600/50"
+          class="rounded-socle-sm px-2 py-1 text-sm text-socle-text-muted outline-none hover:bg-socle-surface-hover focus-visible:ring-2 focus-visible:ring-socle-accent/50"
           @click="clear"
         >
           {{ L.clear }}

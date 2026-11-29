@@ -157,7 +157,7 @@ defineExpose({ show, hide, toggle })
     :data-placement="placement"
     :data-align="align"
     :data-arrow="arrow || undefined"
-    class="socle-popover rounded-lg border border-slate-200 bg-white text-sm text-slate-900 shadow-lg"
+    class="socle-popover rounded-socle border border-socle-border-subtle bg-socle-surface text-sm text-socle-text shadow-lg"
     :style="{ '--socle-anchor': anchorName }"
     v-bind="$attrs"
     @toggle="onToggle"

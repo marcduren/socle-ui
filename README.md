@@ -24,6 +24,7 @@ La documentation de chaque composant (props, v-model, slots, clavier) est dans s
 - [Démo](#démo)
 - [Principes communs](#principes-communs)
 - [Styles partagés](#styles-partagés)
+- [Personnalisation](#personnalisation)
 - [Organisation du projet](#organisation-du-projet)
 
 ## Prérequis
@@ -108,7 +109,7 @@ Les textes internes sont en français par défaut. `SocleDialog` et `SocleDatePi
 
 ### `tailwind.css`
 
-Point d'entrée Tailwind du paquet, à importer dans la feuille CSS de l'application après `@import "tailwindcss";` (voir [Configuration de Tailwind](#configuration-de-tailwind)). Il déclare le `@source` des composants et définit l'utilitaire [`socle-field-box`](#socle-field-box). Comme il est compilé avec la feuille de l'application, c'est là que vont les styles calculés par Tailwind : `@utility`, `@apply` et `theme()` y utilisent le thème de l'application, y compris les valeurs redéfinies dans `@theme`.
+Point d'entrée Tailwind du paquet, à importer dans la feuille CSS de l'application après `@import "tailwindcss";` (voir [Configuration de Tailwind](#configuration-de-tailwind)). Il déclare le `@source` des composants, les [tokens sémantiques](#personnalisation) et l'utilitaire [`socle-field-box`](#socle-field-box). Comme il est compilé avec la feuille de l'application, c'est là que vont les styles calculés par Tailwind : `@utility`, `@apply` et `theme()` y utilisent le thème de l'application, y compris les valeurs redéfinies dans `@theme`.
 
 ### `socle.css`
 
@@ -144,6 +145,62 @@ Le focus l'emporte sur le survol. La mise en page (flex, padding vertical, fond,
 
 `fieldBoxClass()` (`socle-ui/classes`) est déprécié : il renvoie simplement `'socle-field-box'` et ignore ses options. Il sera retiré dans une prochaine version.
 
+## Personnalisation
+
+L'apparence des composants passe par des tokens sémantiques : des variables CSS `--socle-*`, déclarées dans `tailwind.css`. Leurs valeurs par défaut reprennent la palette Tailwind (accent teal, gris slate) et sont posées dans la couche `base` : n'importe quelle règle de l'application les remplace, sans `!important`.
+
+```css
+@import "tailwindcss";
+@import "socle-ui/tailwind.css";
+
+/* Pour toute l'application */
+:root {
+  --socle-color-accent: var(--color-indigo-600);
+  --socle-color-accent-text: var(--color-indigo-700);
+  --socle-radius: 0.25rem;
+}
+
+/* Pour une zone : un thème sombre, un encart… */
+.dark {
+  --socle-color-surface: var(--color-slate-900);
+  --socle-color-surface-muted: var(--color-slate-800);
+  --socle-color-surface-hover: var(--color-slate-800);
+  --socle-color-text: var(--color-slate-100);
+  --socle-color-text-muted: var(--color-slate-300);
+  --socle-color-text-subtle: var(--color-slate-400);
+  --socle-color-placeholder: var(--color-slate-500);
+  --socle-color-border: var(--color-slate-600);
+  --socle-color-border-strong: var(--color-slate-500);
+  --socle-color-border-subtle: var(--color-slate-700);
+  --socle-color-accent-text: var(--color-teal-400);
+}
+```
+
+| Token | Défaut | Rôle |
+| --- | --- | --- |
+| `--socle-color-accent` | `teal-600` | Option et date sélectionnées, bordure et anneau de focus, onglet actif, tri |
+| `--socle-color-accent-text` | `teal-700` | Texte en couleur d'accent sur la surface (date du jour, onglet actif, bouton « Aujourd'hui ») |
+| `--socle-color-on-accent` | `white` | Texte posé sur l'accent |
+| `--socle-color-danger` | `red-600` | Bordure d'un champ en erreur, message d'erreur, astérisque des champs obligatoires |
+| `--socle-color-border` | `slate-300` | Bordure des champs |
+| `--socle-color-border-strong` | `slate-400` | Bordure des champs au survol |
+| `--socle-color-border-subtle` | `slate-200` | Bordure des panneaux, séparateurs |
+| `--socle-color-surface` | `white` | Fond des champs, listes, calendrier, dialogue, popover |
+| `--socle-color-surface-muted` | `slate-50` | En-tête du dialogue, champ en lecture seule |
+| `--socle-color-surface-hover` | `slate-100` | Survol, option active au clavier |
+| `--socle-color-text` | `slate-900` | Texte principal |
+| `--socle-color-text-muted` | `slate-600` | Libellés, en-têtes de tableau, onglets inactifs, boutons secondaires |
+| `--socle-color-text-subtle` | `slate-500` | Aides, icônes, jours de la semaine |
+| `--socle-color-placeholder` | `slate-400` | Texte indicatif, jours hors du mois |
+| `--socle-color-backdrop` | `rgb(15 23 42 / 0.4)` | Fond derrière un dialogue modal |
+| `--socle-radius` | `0.5rem` | Arrondi des champs, listes et popovers |
+
+Les autres arrondis dérivent de `--socle-radius` : × 0,75 pour les petits éléments (options, boutons, onglets), × 1,5 pour les grandes boîtes (dialogue, calendrier). Un seul réglage suffit donc à rendre l'ensemble plus carré ou plus rond.
+
+Les tokens sont aussi exposés comme couleurs et arrondis Tailwind, pour habiller vos propres éléments dans le même style : `bg-socle-accent`, `text-socle-text-muted`, `border-socle-border`, `ring-socle-accent/50`, `rounded-socle`, `rounded-socle-sm`, `rounded-socle-lg`… Ces utilitaires lisent la variable là où ils s'appliquent : une surcharge posée sur un élément vaut pour tout ce qu'il contient.
+
+Vérifiez les contrastes quand vous changez une couleur : `--socle-color-accent-text` et `--socle-color-text-subtle` servent à du petit texte (ratio de 4,5:1 minimum sur `--socle-color-surface`), et `--socle-color-on-accent` doit rester lisible sur `--socle-color-accent`.
+
 ## Organisation du projet
 
 ```
@@ -157,7 +214,7 @@ SoclePopover.vue      Panneau flottant ancré (popover + anchor positioning)
 SocleTabs.vue         Onglets (tablist / tabpanel)
 SocleTableHead.vue    En-têtes de tableau redimensionnables et triables
 table.ts              Types des colonnes et fonction de tri sortRows()
-tailwind.css          Point d'entrée Tailwind : @source des composants, utilitaire socle-field-box
+tailwind.css          Point d'entrée Tailwind : @source des composants, tokens --socle-*, utilitaire socle-field-box
 socle.css             Styles globaux en CSS pur (animations, ancrage)
 classes.ts            fieldBoxClass(), déprécié (remplacé par socle-field-box)
 docs/                 Documentation : un fichier par composant

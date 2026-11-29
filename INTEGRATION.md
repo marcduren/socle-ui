@@ -49,9 +49,9 @@ npm install socle-ui
 ### Depuis le dépôt Git (pour une version non encore publiée)
 
 ```sh
-npm install "github:marcduren/socle-ui#v0.2.0"
+npm install "github:marcduren/socle-ui#v0.2.1"
 # forme longue équivalente :
-# npm install "git+https://github.com/marcduren/socle-ui.git#v0.2.0"
+# npm install "git+https://github.com/marcduren/socle-ui.git#v0.2.1"
 ```
 
 - Indiquez un tag ou un commit après `#` pour figer la version. Sans cela, `npm install` peut récupérer une autre version d'une machine à l'autre.
@@ -70,13 +70,13 @@ npm crée un **lien symbolique** `node_modules/socle-ui` vers le dossier : toute
 Dans le dossier de Socle :
 
 ```sh
-npm pack            # produit socle-ui-0.2.0.tgz
+npm pack            # produit socle-ui-0.2.1.tgz
 ```
 
 Puis dans l'application :
 
 ```sh
-npm install ../chemin/vers/socle-ui-0.2.0.tgz
+npm install ../chemin/vers/socle-ui-0.2.1.tgz
 ```
 
 L'archive ne contient que les fichiers listés dans le champ `files` du `package.json` : composants, `index.ts`, `classes.ts`, `table.ts`, `tailwind.css` et `socle.css`.
@@ -197,6 +197,19 @@ Pour habiller un contrôle maison comme les champs Socle, utilisez l'utilitaire 
 ```
 
 `fieldBoxClass()` (`socle-ui/classes`) est déprécié : il renvoie `'socle-field-box'` et ignore ses options. Voir [`socle-field-box`](README.md#socle-field-box) dans le README.
+
+### Couleurs et arrondis
+
+Les composants lisent des tokens sémantiques : `--socle-color-accent`, `--socle-color-border`, `--socle-color-danger`, `--socle-radius`, etc. Pour les adapter à l'application, redéfinissez-les dans sa feuille CSS, après l'import de `socle-ui/tailwind.css` :
+
+```css
+:root {
+  --socle-color-accent: var(--color-indigo-600);
+  --socle-radius: 0.25rem;
+}
+```
+
+La liste complète, avec un exemple de thème sombre, est dans [Personnalisation](README.md#personnalisation) du README.
 
 Le détail des props, slots et événements de chaque composant est dans son fichier du dossier [`docs/`](docs/) (par exemple [`docs/SocleSelect.md`](docs/SocleSelect.md)).
 

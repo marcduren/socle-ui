@@ -158,10 +158,10 @@ const vertical = computed(() => props.orientation === 'vertical')
 
 function tabClass(i: number) {
   return [
-    vertical.value ? '-me-px rounded-s-md border-e-2 text-start' : 'rounded-t-md border-b-2',
+    vertical.value ? '-me-px rounded-s-socle-sm border-e-2 text-start' : 'rounded-t-socle-sm border-b-2',
     i === selectedIndex.value
-      ? 'border-teal-600 text-teal-700'
-      : 'border-transparent text-slate-600 enabled:hover:border-slate-300 enabled:hover:text-slate-900',
+      ? 'border-socle-accent text-socle-accent-text'
+      : 'border-transparent text-socle-text-muted enabled:hover:border-socle-border enabled:hover:text-socle-text',
   ]
 }
 </script>
@@ -175,8 +175,8 @@ function tabClass(i: number) {
       :aria-orientation="vertical ? 'vertical' : undefined"
       :class="
         vertical
-          ? 'flex shrink-0 flex-col border-e border-slate-200'
-          : 'flex overflow-x-auto shadow-[inset_0_-1px_0_var(--color-slate-200)]'
+          ? 'flex shrink-0 flex-col border-e border-socle-border-subtle'
+          : 'flex overflow-x-auto shadow-[inset_0_-1px_0_var(--socle-color-border-subtle)]'
       "
     >
       <button
@@ -189,7 +189,7 @@ function tabClass(i: number) {
         :aria-controls="panelId(i)"
         :tabindex="i === selectedIndex ? 0 : -1"
         :disabled="t.disabled"
-        class="cursor-pointer whitespace-nowrap px-3 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-600/40 disabled:cursor-not-allowed disabled:opacity-40"
+        class="cursor-pointer whitespace-nowrap px-3 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-socle-accent/40 disabled:cursor-not-allowed disabled:opacity-40"
         :class="tabClass(i)"
         @click="select(i)"
         @keydown="onKeydown($event, i)"
@@ -212,7 +212,7 @@ function tabClass(i: number) {
         :aria-labelledby="tabId(i)"
         tabindex="0"
         :hidden="i === selectedIndex ? false : t.disabled ? true : 'until-found'"
-        class="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-teal-600/40"
+        class="rounded-socle-sm outline-none focus-visible:ring-2 focus-visible:ring-socle-accent/40"
         @beforematch="select(i)"
       >
         <div v-if="!lazy || visited.has(t.value)" :class="vertical ? 'ps-6' : 'pt-4'">

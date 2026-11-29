@@ -4,6 +4,20 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [0.2.1] - 2026-11-29
+
+### Ajouté
+
+- Tokens sémantiques, déclarés dans `tailwind.css` : `--socle-color-accent`, `--socle-color-accent-text`, `--socle-color-on-accent`, `--socle-color-danger`, `--socle-color-border`, `--socle-color-border-strong`, `--socle-color-border-subtle`, `--socle-color-surface`, `--socle-color-surface-muted`, `--socle-color-surface-hover`, `--socle-color-text`, `--socle-color-text-muted`, `--socle-color-text-subtle`, `--socle-color-placeholder`, `--socle-color-backdrop` et `--socle-radius`. Ils se redéfinissent sur `:root` ou sur une zone (thème sombre). Voir [Personnalisation](README.md#personnalisation).
+- Utilitaires Tailwind correspondants : `bg-socle-accent`, `text-socle-text-muted`, `rounded-socle`, `rounded-socle-sm`, `rounded-socle-lg`…
+
+### Modifié
+
+- Tous les composants et `socle-field-box` utilisent ces tokens au lieu des couleurs `teal`, `slate`, `red` et `white` écrites en dur. L'apparence par défaut est inchangée, à quelques nuances près :
+  - les libellés de `SocleField` et les en-têtes de `SocleTableHead` passent de `slate-700` à `slate-600` (`--socle-color-text-muted`) ;
+  - la bordure d'un champ en erreur passe de `red-500` à `red-600` (`--socle-color-danger`) ;
+  - l'arrondi du bouton de tri de `SocleTableHead` passe de 0,25 à 0,375 rem.
+
 ## [0.2.0] - 2026-11-29
 
 ### Ajouté
@@ -99,6 +113,7 @@ Première version.
 - Styles regroupés dans `socle.css` et `classes.ts`.
 - Démo (Vite, Vue 3, Tailwind), README et guide d'intégration ([`INTEGRATION.md`](INTEGRATION.md)).
 
+[0.2.1]: https://github.com/marcduren/socle-ui/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/marcduren/socle-ui/compare/v0.1.10...v0.2.0
 [0.1.10]: https://github.com/marcduren/socle-ui/compare/v0.1.9...v0.1.10
 [0.1.9]: https://github.com/marcduren/socle-ui/compare/v0.1.8...v0.1.9
