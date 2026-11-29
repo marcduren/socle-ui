@@ -2,8 +2,6 @@
 import { computed, reactive, ref } from 'vue'
 import { SocleDatePicker, SocleField, SocleInput, SocleSelect } from 'socle-ui'
 import {
-  btnPrimary,
-  btnSecondary,
   card,
   countries,
   emptyForm,
@@ -175,8 +173,8 @@ const model = computed(() => JSON.stringify(form, null, 2))
         </SocleField>
 
         <div class="flex gap-2 sm:col-span-2">
-          <button type="submit" :class="btnPrimary">Envoyer</button>
-          <button type="button" :class="btnSecondary" @click="reset">Réinitialiser</button>
+          <button type="submit" class="socle-button-primary">Envoyer</button>
+          <button type="button" class="socle-button" @click="reset">Réinitialiser</button>
         </div>
       </form>
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { SoclePopover, SocleSelect, type PopoverAlign, type PopoverPlacement } from 'socle-ui'
-import { btnPrimary, btnSecondary, card, countries } from '../shared'
+import { card, countries } from '../shared'
 
 const placements: PopoverPlacement[] = ['top', 'right', 'bottom', 'left']
 const aligns: PopoverAlign[] = ['start', 'center', 'end']
@@ -18,7 +18,7 @@ const lastAction = ref('')
       <div class="flex flex-wrap items-start gap-4">
         <SoclePopover :placement="placement" :align="align" role="dialog" aria-label="Exemple de placement">
           <template #trigger="{ props }">
-            <button v-bind="props" type="button" :class="btnPrimary">Placement : {{ placement }} / {{ align }}</button>
+            <button v-bind="props" type="button" class="socle-button-primary">Placement : {{ placement }} / {{ align }}</button>
           </template>
           <p class="w-56 text-socle-text-muted">
             Faites défiler la page pour voir le panneau se retourner quand il touche le bord de la fenêtre.
@@ -27,7 +27,7 @@ const lastAction = ref('')
 
         <SoclePopover placement="bottom" align="start" :arrow="false" class="w-48 [--socle-popover-padding:0.25rem]">
           <template #trigger="{ props, open }">
-            <button v-bind="props" type="button" :class="btnSecondary">
+            <button v-bind="props" type="button" class="socle-button">
               Actions <span aria-hidden="true">{{ open ? '▴' : '▾' }}</span>
             </button>
           </template>
@@ -46,7 +46,7 @@ const lastAction = ref('')
 
         <SoclePopover v-model="filtersOpen" persistent align="end" role="dialog" aria-label="Filtres" class="w-72">
           <template #trigger="{ props }">
-            <button v-bind="props" type="button" :class="btnSecondary">Filtres (persistant)</button>
+            <button v-bind="props" type="button" class="socle-button">Filtres (persistant)</button>
           </template>
           <div class="grid gap-3">
             <SocleSelect v-model="filters.country" label="Pays" :options="countries" />
@@ -55,7 +55,7 @@ const lastAction = ref('')
               En retard uniquement
             </label>
             <div class="flex justify-end">
-              <button type="button" :class="btnPrimary" @click="filtersOpen = false">Appliquer</button>
+              <button type="button" class="socle-button-primary" @click="filtersOpen = false">Appliquer</button>
             </div>
           </div>
         </SoclePopover>

@@ -49,9 +49,9 @@ npm install socle-ui
 ### Depuis le dépôt Git (pour une version non encore publiée)
 
 ```sh
-npm install "github:marcduren/socle-ui#v0.3.0"
+npm install "github:marcduren/socle-ui#v0.4.0"
 # forme longue équivalente :
-# npm install "git+https://github.com/marcduren/socle-ui.git#v0.3.0"
+# npm install "git+https://github.com/marcduren/socle-ui.git#v0.4.0"
 ```
 
 - Indiquez un tag ou un commit après `#` pour figer la version. Sans cela, `npm install` peut récupérer une autre version d'une machine à l'autre.
@@ -70,13 +70,13 @@ npm crée un **lien symbolique** `node_modules/socle-ui` vers le dossier : toute
 Dans le dossier de Socle :
 
 ```sh
-npm pack            # produit socle-ui-0.3.0.tgz
+npm pack            # produit socle-ui-0.4.0.tgz
 ```
 
 Puis dans l'application :
 
 ```sh
-npm install ../chemin/vers/socle-ui-0.3.0.tgz
+npm install ../chemin/vers/socle-ui-0.4.0.tgz
 ```
 
 L'archive ne contient que les fichiers listés dans le champ `files` du `package.json` : composants, `index.ts`, `classes.ts`, `table.ts`, `tailwind.css` et `socle.css`.
@@ -113,7 +113,7 @@ Dans la feuille CSS principale de l'application (par exemple `src/style.css`) :
 ```
 
 - `tailwind.css` contient le `@source` des composants, avec un chemin relatif au paquet : la ligne est la même quel que soit l'emplacement de la feuille CSS.
-- Il définit l'utilitaire `socle-field-box`, le cadre des champs. Il est compilé avec la feuille de l'application : cet utilitaire suit donc le thème de l'application.
+- Il définit les utilitaires `socle-field-box` (le cadre des champs) et `socle-button`, `socle-button-primary`, `socle-button-danger` (les boutons). Il est compilé avec la feuille de l'application : ces utilitaires suivent donc le thème de l'application.
 - **Cet import est obligatoire.** L'ancienne écriture, `@source "../node_modules/socle-ui";`, ne suffit plus : les classes des composants seraient générées, mais pas `socle-field-box`, et les champs s'afficheraient sans bordure.
 - Vérifiez que cette feuille est bien importée au démarrage, par exemple dans `src/main.ts` :
 
@@ -171,7 +171,7 @@ const countries: SelectOption<string>[] = [
     <SocleInput v-model.trim="email" label="E-mail" type="email" required />
     <SocleSelect v-model="country" label="Pays" :options="countries" />
     <SocleDatePicker v-model="date" label="Date de livraison" />
-    <button class="rounded-md bg-teal-600 px-3 py-1.5 text-sm text-white">Valider</button>
+    <button class="socle-button-primary">Valider</button>
   </form>
 
   <SocleDialog v-model="open" title="Confirmation">

@@ -111,7 +111,7 @@ Les textes internes sont en français par défaut. `SocleDialog` et `SocleDatePi
 
 ### `tailwind.css`
 
-Point d'entrée Tailwind du paquet, à importer dans la feuille CSS de l'application après `@import "tailwindcss";` (voir [Configuration de Tailwind](#configuration-de-tailwind)). Il déclare le `@source` des composants, les [tokens sémantiques](#personnalisation) et l'utilitaire [`socle-field-box`](#socle-field-box). Comme il est compilé avec la feuille de l'application, c'est là que vont les styles calculés par Tailwind : `@utility`, `@apply` et `theme()` y utilisent le thème de l'application, y compris les valeurs redéfinies dans `@theme`.
+Point d'entrée Tailwind du paquet, à importer dans la feuille CSS de l'application après `@import "tailwindcss";` (voir [Configuration de Tailwind](#configuration-de-tailwind)). Il déclare le `@source` des composants, les [tokens sémantiques](#personnalisation) les utilitaires [`socle-field-box`](#socle-field-box) et [`socle-button`](#socle-button-socle-button-primary-socle-button-danger). Comme il est compilé avec la feuille de l'application, c'est là que vont les styles calculés par Tailwind : `@utility`, `@apply` et `theme()` y utilisent le thème de l'application, y compris les valeurs redéfinies dans `@theme`.
 
 ### `socle.css`
 
@@ -146,6 +146,29 @@ Les états se lisent dans le DOM, sans option à passer :
 Le focus l'emporte sur le survol. La mise en page (flex, padding vertical, fond, opacité d'un champ désactivé) reste à la charge du composant.
 
 `fieldBoxClass()` (`socle-ui/classes`) est déprécié : il renvoie simplement `'socle-field-box'` et ignore ses options. Il sera retiré dans une prochaine version.
+
+### `socle-button`, `socle-button-primary`, `socle-button-danger`
+
+Utilitaires définis dans `tailwind.css` : les boutons d'action, construits sur les [tokens sémantiques](#personnalisation).
+
+```html
+<button type="button" class="socle-button">Annuler</button>
+<button type="submit" class="socle-button-primary">Enregistrer</button>
+<button type="button" class="socle-button-danger">Supprimer</button>
+```
+
+| Classe | Usage | Apparence |
+| --- | --- | --- |
+| `socle-button` | Action standard | Bordure, fond `--socle-color-surface`, texte `--socle-color-text-muted` ; fond `--socle-color-surface-hover` au survol. |
+| `socle-button-primary` | Action principale | Fond `--socle-color-accent`, texte `--socle-color-on-accent`. |
+| `socle-button-danger` | Action destructrice | Fond `--socle-color-danger`, texte `--socle-color-on-accent`. |
+
+- Chaque classe est complète : elle s'utilise seule (`class="socle-button-primary"`, pas `class="socle-button socle-button-primary"`). Les trois ont la même hauteur et s'alignent côte à côte.
+- Focus clavier (`:focus-visible`) : anneau d'accent (de danger pour `socle-button-danger`), décalé sur les boutons pleins.
+- Désactivé : `disabled`, ou `aria-disabled="true"` pour un bouton qui doit rester focalisable (ou un lien `<a>`). Opacité réduite, pas d'effet de survol, curseur `not-allowed`. Avec `aria-disabled`, bloquez vous-même le clic.
+- Le bouton est en `inline-flex` avec un `gap` : une icône se place directement à côté du texte.
+- Arrondi : `--socle-button-radius`, par défaut celui des petits éléments (`--socle-radius` × 0,75). Pour des boutons en pilule dans tout le projet : `:root { --socle-button-radius: 9999px; }`. Pour un seul bouton, `rounded-full` suffit.
+- Taille et espacement se surchargent avec des utilitaires (`px-4 py-2 text-base`, `w-full`…) : les utilitaires Socle sont émis avant ceux de Tailwind. Le survol, lui, a une sélectivité plus forte : pour changer ses couleurs, redéfinissez les tokens sur le bouton ou sur une zone.
 
 ## Personnalisation
 
@@ -196,10 +219,11 @@ L'apparence des composants passe par des tokens sémantiques : des variables CSS
 | `--socle-color-placeholder` | `slate-400` | Texte indicatif, jours hors du mois |
 | `--socle-color-backdrop` | `rgb(15 23 42 / 0.4)` | Fond derrière un dialogue modal |
 | `--socle-radius` | `0.5rem` | Arrondi des champs, listes et popovers |
+| `--socle-button-radius` | `--socle-radius` × 0,75 | Arrondi des boutons `socle-button*` (ex. `9999px` pour des boutons en pilule) |
 
-Les autres arrondis dérivent de `--socle-radius` : × 0,75 pour les petits éléments (options, boutons, onglets), × 1,5 pour les grandes boîtes (dialogue, calendrier). Un seul réglage suffit donc à rendre l'ensemble plus carré ou plus rond.
+Les autres arrondis dérivent de `--socle-radius` : × 0,75 pour les petits éléments (options, boutons, onglets), sauf si `--socle-button-radius` est défini pour les boutons, × 1,5 pour les grandes boîtes (dialogue, calendrier). Un seul réglage suffit donc à rendre l'ensemble plus carré ou plus rond.
 
-Les tokens sont aussi exposés comme couleurs et arrondis Tailwind, pour habiller vos propres éléments dans le même style : `bg-socle-accent`, `text-socle-text-muted`, `border-socle-border`, `ring-socle-accent/50`, `rounded-socle`, `rounded-socle-sm`, `rounded-socle-lg`… Ces utilitaires lisent la variable là où ils s'appliquent : une surcharge posée sur un élément vaut pour tout ce qu'il contient.
+Les tokens sont aussi exposés comme couleurs et arrondis Tailwind, pour habiller vos propres éléments dans le même style : `bg-socle-accent`, `text-socle-text-muted`, `border-socle-border`, `ring-socle-accent/50`, `rounded-socle`, `rounded-socle-sm`, `rounded-socle-lg`, `rounded-socle-button`… Ces utilitaires lisent la variable là où ils s'appliquent : une surcharge posée sur un élément vaut pour tout ce qu'il contient.
 
 Vérifiez les contrastes quand vous changez une couleur : `--socle-color-accent-text` et `--socle-color-text-subtle` servent à du petit texte (ratio de 4,5:1 minimum sur `--socle-color-surface`), et `--socle-color-on-accent` doit rester lisible sur `--socle-color-accent`.
 
@@ -216,7 +240,7 @@ SoclePopover.vue      Panneau flottant ancré (popover + anchor positioning)
 SocleTabs.vue         Onglets (tablist / tabpanel)
 SocleTableHead.vue    En-têtes de tableau redimensionnables et triables
 table.ts              Types des colonnes et fonction de tri sortRows()
-tailwind.css          Point d'entrée Tailwind : @source des composants, tokens --socle-*, utilitaire socle-field-box
+tailwind.css          Point d'entrée Tailwind : @source des composants, tokens --socle-*, utilitaires socle-field-box et socle-button*
 socle.css             Styles globaux en CSS pur (animations, ancrage)
 classes.ts            fieldBoxClass(), déprécié (remplacé par socle-field-box)
 docs/                 Documentation : un fichier par composant

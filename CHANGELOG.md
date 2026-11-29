@@ -4,6 +4,16 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [0.4.0] - 2026-11-29
+
+### Ajouté
+
+- Utilitaires `socle-button` (standard), `socle-button-primary` (action principale) et `socle-button-danger` (action destructrice), définis dans `tailwind.css` et construits sur les tokens sémantiques. Focus clavier, survol et désactivation (`disabled` ou `aria-disabled="true"`) sont gérés. Leur arrondi se règle avec le token `--socle-button-radius` (utilitaire `rounded-socle-button`), par défaut `--socle-radius` × 0,75. Voir [`socle-button`](README.md#socle-button-socle-button-primary-socle-button-danger).
+
+### Modifié
+
+- Démo : les boutons utilisent ces utilitaires ; les constantes `btn*` de `demo/src/shared.ts` sont retirées.
+
 ## [0.3.0] - 2026-11-29
 
 ### Ajouté
@@ -125,6 +135,7 @@ Première version.
 - Styles regroupés dans `socle.css` et `classes.ts`.
 - Démo (Vite, Vue 3, Tailwind), README et guide d'intégration ([`INTEGRATION.md`](INTEGRATION.md)).
 
+[0.4.0]: https://github.com/marcduren/socle-ui/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/marcduren/socle-ui/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/marcduren/socle-ui/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/marcduren/socle-ui/compare/v0.2.0...v0.2.1

@@ -7,8 +7,8 @@
   <SocleDialog v-model="open" title="Modifier le profil" width="30rem">
     <p>Contenu de la boîte…</p>
     <template #footer>
-      <button @click="open = false">Annuler</button>
-      <button class="rounded-socle-sm bg-socle-accent px-3 py-1.5 text-sm text-socle-on-accent">Enregistrer</button>
+      <button class="socle-button" @click="open = false">Annuler</button>
+      <button class="socle-button-primary">Enregistrer</button>
     </template>
   </SocleDialog>
 

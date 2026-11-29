@@ -59,6 +59,9 @@
 
     /* Arrondi des champs et panneaux ; les petits éléments et les grandes boîtes en dérivent */
     --socle-radius: 0.5rem;
+
+    /* Arrondi des boutons (socle-button*) : pas de valeur ici, voir --radius-socle-button.
+       À définir pour s'écarter des autres éléments, ex. --socle-button-radius: 9999px (pilule). */
   }
 }
 
@@ -86,6 +89,9 @@
   --radius-socle-sm: calc(var(--socle-radius) * 0.75);
   --radius-socle: var(--socle-radius);
   --radius-socle-lg: calc(var(--socle-radius) * 1.5);
+  /* Sans --socle-button-radius, suit --socle-radius (× 0,75) là où le bouton s'affiche :
+     un repli plutôt qu'une valeur posée sur :root, qui figerait le calcul à la racine. */
+  --radius-socle-button: var(--socle-button-radius, calc(var(--socle-radius) * 0.75));
 }
 
 /*
@@ -122,5 +128,63 @@
 
   &:is(:focus-visible, :has(:focus)):is([aria-invalid="true"], :has(> [aria-invalid="true"])) {
     @apply border-socle-danger ring-socle-danger/30;
+  }
+}
+
+/*
+  socle-button, socle-button-primary, socle-button-danger — boutons d'action.
+  Chaque classe est complète (à utiliser seule, pas en combinaison) :
+  - socle-button          : bouton standard (bordure, fond de surface) ;
+  - socle-button-primary  : action principale (fond d'accent) ;
+  - socle-button-danger   : action destructrice (fond de danger).
+
+    <button type="button" class="socle-button">Annuler</button>
+    <button type="submit" class="socle-button-primary">Enregistrer</button>
+
+  Les états se lisent dans le DOM : focus clavier (:focus-visible), désactivé (:disabled ou
+  aria-disabled="true" : opacité réduite, pas de survol). Taille et espacement se surchargent
+  avec des utilitaires (px-4 py-2 text-base…) ; une icône se place à côté du texte (gap).
+  Arrondi : --socle-button-radius (défaut : celui des petits éléments, --socle-radius × 0,75).
+*/
+@utility socle-button {
+  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-socle-button px-3 py-1.5 text-sm font-medium whitespace-nowrap outline-none transition-colors select-none motion-reduce:transition-none;
+  @apply border border-socle-border bg-socle-surface text-socle-text-muted shadow-xs;
+  @apply focus-visible:ring-2 focus-visible:ring-socle-accent/50;
+
+  &:not(:disabled, [aria-disabled="true"]):hover {
+    @apply bg-socle-surface-hover text-socle-text;
+  }
+
+  &:is(:disabled, [aria-disabled="true"]) {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
+
+@utility socle-button-primary {
+  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-socle-button px-3 py-1.5 text-sm font-medium whitespace-nowrap outline-none transition-colors select-none motion-reduce:transition-none;
+  /* Bordure de la couleur du fond : même hauteur que socle-button, côte à côte. */
+  @apply border border-socle-accent bg-socle-accent text-socle-on-accent shadow-xs;
+  @apply focus-visible:ring-2 focus-visible:ring-socle-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-socle-surface;
+
+  &:not(:disabled, [aria-disabled="true"]):hover {
+    @apply border-socle-accent/90 bg-socle-accent/90;
+  }
+
+  &:is(:disabled, [aria-disabled="true"]) {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
+
+@utility socle-button-danger {
+  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-socle-button px-3 py-1.5 text-sm font-medium whitespace-nowrap outline-none transition-colors select-none motion-reduce:transition-none;
+  @apply border border-socle-danger bg-socle-danger text-socle-on-accent shadow-xs;
+  @apply focus-visible:ring-2 focus-visible:ring-socle-danger/50 focus-visible:ring-offset-2 focus-visible:ring-offset-socle-surface;
+
+  &:not(:disabled, [aria-disabled="true"]):hover {
+    @apply border-socle-danger/90 bg-socle-danger/90;
+  }
+
+  &:is(:disabled, [aria-disabled="true"]) {
+    @apply cursor-not-allowed opacity-50;
   }
 }

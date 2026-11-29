@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { SocleDatePicker, SocleDialog, SocleInput, SocleSelect } from 'socle-ui'
-import { btnDanger, btnPrimary, btnSecondary, card, countries, form, maxBirthday } from '../shared'
+import { card, countries, form, maxBirthday } from '../shared'
 
 const modalOpen = ref(false)
 const panelOpen = ref(false)
@@ -19,11 +19,11 @@ const model = computed(() => JSON.stringify({ name: form.name, country: form.cou
 <template>
   <section :class="card">
     <div class="flex flex-wrap items-center gap-2">
-      <button type="button" :class="btnPrimary" @click="modalOpen = true">Boîte modale</button>
-      <button type="button" :class="btnSecondary" @click="panelOpen = !panelOpen">
+      <button type="button" class="socle-button-primary" @click="modalOpen = true">Boîte modale</button>
+      <button type="button" class="socle-button" @click="panelOpen = !panelOpen">
         {{ panelOpen ? 'Fermer' : 'Ouvrir' }} le panneau non modal
       </button>
-      <button type="button" :class="btnSecondary" @click="confirmOpen = true">Confirmation</button>
+      <button type="button" class="socle-button" @click="confirmOpen = true">Confirmation</button>
       <span v-if="lastAction" class="text-sm text-socle-text-muted">Dernière réponse : <strong>{{ lastAction }}</strong></span>
     </div>
 
@@ -47,8 +47,8 @@ const model = computed(() => JSON.stringify({ name: form.name, country: form.cou
       <SocleDatePicker v-model="form.birthday" label="Date de naissance" :max="maxBirthday" />
     </div>
     <template #footer>
-      <button type="button" :class="btnSecondary" @click="modalOpen = false">Annuler</button>
-      <button type="button" :class="btnPrimary" @click="modalOpen = false">Enregistrer</button>
+      <button type="button" class="socle-button" @click="modalOpen = false">Annuler</button>
+      <button type="button" class="socle-button-primary" @click="modalOpen = false">Enregistrer</button>
     </template>
   </SocleDialog>
 
@@ -68,8 +68,8 @@ const model = computed(() => JSON.stringify({ name: form.name, country: form.cou
   <SocleDialog v-model="confirmOpen" title="Supprimer la commande ?" :close-on-backdrop="false" width="24rem">
     <p class="text-sm text-socle-text-muted">Cette action est définitive. Un clic sur le fond ne ferme pas cette boîte.</p>
     <template #footer>
-      <button type="button" :class="btnSecondary" @click="confirm('Annuler')">Annuler</button>
-      <button type="button" :class="btnDanger" @click="confirm('Supprimer')">Supprimer</button>
+      <button type="button" class="socle-button" @click="confirm('Annuler')">Annuler</button>
+      <button type="button" class="socle-button-danger" @click="confirm('Supprimer')">Supprimer</button>
     </template>
   </SocleDialog>
 </template>

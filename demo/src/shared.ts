@@ -47,12 +47,5 @@ export type Form = ReturnType<typeof emptyForm>
 
 export const form = reactive(emptyForm())
 
-/* ---------- Boutons ---------- */
-export const btn =
-  'cursor-pointer rounded-socle-sm px-3 py-1.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-socle-accent/50'
-export const btnPrimary = `${btn} bg-socle-accent text-socle-on-accent hover:bg-socle-accent/90`
-export const btnSecondary = `${btn} border border-socle-border bg-socle-surface text-socle-text-muted hover:bg-socle-surface-hover`
-export const btnDanger = `${btn} bg-socle-danger text-socle-on-accent hover:bg-socle-danger/90`
-
 /** Cadre commun des blocs de démo. */
 export const card = 'rounded-socle-lg border border-socle-border-subtle bg-socle-surface p-6 shadow-sm'
