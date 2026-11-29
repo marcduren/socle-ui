@@ -1,0 +1,53 @@
+/*
+  tailwind.css — point d'entrée Tailwind de Socle.
+  À importer dans la feuille CSS principale de l'application, après Tailwind :
+
+    @import "tailwindcss";
+    @import "socle-ui/tailwind.css";
+
+  Cette feuille est compilée avec celle de l'application : `@utility`, `@apply` et `theme()`
+  y voient donc le thème de l'application (couleurs ou espacements redéfinis dans `@theme`).
+  C'est ici qu'il faut mettre les utilitaires partagés.
+  Ce qui ne s'exprime pas en utilitaires (animations, ::backdrop, ancrage) reste dans
+  socle.css, en CSS pur, importé par les composants eux-mêmes.
+*/
+
+/* Fait analyser les composants par Tailwind (le chemin est relatif à ce fichier). */
+@source "./*.{vue,ts}";
+
+/*
+  socle-field-box — cadre d'un champ de saisie (SocleInput, SocleSelect, SocleDatePicker) :
+  bordure, anneau de focus, état d'erreur et survol. La mise en page (flex, padding vertical,
+  fond…) reste dans le composant.
+
+  Les états se lisent dans le DOM, sans option à passer :
+  - focus   : le cadre est lui-même focalisé au clavier (un <button>), ou il contient
+              l'élément focalisé (un <input>) ;
+  - erreur  : aria-invalid="true" sur le cadre ou sur un enfant direct ;
+  - désactivé (pas d'effet de survol) : le cadre ou un enfant direct est :disabled.
+  Le focus l'emporte sur le survol ; l'erreur garde sa couleur au survol.
+*/
+@utility socle-field-box {
+  @apply rounded-lg border border-slate-300 px-3 text-slate-900 shadow-xs transition-colors;
+
+  @variant hover {
+    /* Le focus est exclu ici : sans cela, cette règle (plus spécifique) l'emporterait. */
+    &:not(:disabled, :has(> :disabled), [aria-invalid="true"], :has(> [aria-invalid="true"]), :focus-visible, :has(:focus)) {
+      @apply border-slate-400;
+    }
+  }
+
+  &:is([aria-invalid="true"], :has(> [aria-invalid="true"])) {
+    @apply border-red-500;
+  }
+
+  /* :has(:focus) = focus-within sans le cadre lui-même : un <button> cliqué à la souris
+     ne s'éclaire pas, un <input> s'éclaire toujours. */
+  &:is(:focus-visible, :has(:focus)) {
+    @apply border-teal-600 ring-2 ring-teal-600/30;
+  }
+
+  &:is(:focus-visible, :has(:focus)):is([aria-invalid="true"], :has(> [aria-invalid="true"])) {
+    @apply border-red-600 ring-red-600/30;
+  }
+}

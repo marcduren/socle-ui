@@ -1,5 +1,5 @@
 <!--
-  Prérequis : Vue >= 3.5 (useId, defineModel), Tailwind CSS v4.
+  Prérequis : Vue >= 3.5 (useId, defineModel), Tailwind CSS v4 avec `@import "socle-ui/tailwind.css"` (utilitaire socle-field-box).
   
   <SocleInput
     v-model.trim="email"
@@ -22,7 +22,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, useAttrs, useId, watch } from 'vue'
 import SocleField from './SocleField.vue'
-import { fieldBoxClass } from './classes'
 
 defineOptions({ inheritAttrs: false })
 
@@ -110,8 +109,9 @@ const onCompositionEnd = (e: CompositionEvent) => {
 }
 
 /* ---------- Classes (exclusives : pas de conflit d'ordre CSS Tailwind) ---------- */
+/* Cadre, focus, erreur et survol : utilitaire socle-field-box (tailwind.css),
+   qui lit aria-invalid et :disabled sur l'<input>. */
 const boxClass = computed(() => [
-  fieldBoxClass({ focus: 'within', error: props.error, disabled: props.disabled }),
   props.readonly ? 'bg-slate-50' : 'bg-white',
   props.disabled ? 'cursor-not-allowed opacity-50' : '',
 ])
@@ -130,7 +130,7 @@ const boxClass = computed(() => [
   >
     <!-- Le conteneur porte la bordure : le focus d'un seul <input> l'éclaire en entier -->
     <div
-      class="flex items-center gap-2"
+      class="socle-field-box flex items-center gap-2"
       :class="boxClass"
     >
       <span v-if="$slots.prefix" class="flex shrink-0 items-center text-slate-500">

@@ -1,5 +1,5 @@
 <!--
-  Prérequis : Vue >= 3.5 (useId, generics), Tailwind CSS v4.
+  Prérequis : Vue >= 3.5 (useId, generics), Tailwind CSS v4 avec `@import "socle-ui/tailwind.css"` (utilitaire socle-field-box).
   <SocleSelect
     v-model="country"
     label="Pays"
@@ -22,7 +22,6 @@
 <script setup lang="ts" generic="T extends string | number">
 import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch, computed } from 'vue'
 import SocleField from './SocleField.vue'
-import { fieldBoxClass } from './classes'
 import './socle.css'
 
 export interface SelectOption<V> {
@@ -217,10 +216,6 @@ onBeforeUnmount(() => {
   clearTimeout(bufferTimer)
 })
 
-/* ---------- Classes (exclusives : pas de conflit d'ordre CSS Tailwind) ---------- */
-const triggerClass = computed(() =>
-  fieldBoxClass({ focus: 'visible', error: props.error, disabled: props.disabled }),
-)
 
 watch(activeIndex, async (i) => {
   if (!open.value || i < 0) return
@@ -258,8 +253,7 @@ watch(activeIndex, async (i) => {
       :aria-required="required || undefined"
       :aria-describedby="describedBy"
       :disabled="disabled"
-      class="socle-select-trigger flex w-full items-center justify-between gap-2 bg-white py-2 text-left outline-none disabled:cursor-not-allowed disabled:opacity-50"
-      :class="triggerClass"
+      class="socle-select-trigger socle-field-box flex w-full items-center justify-between gap-2 bg-white py-2 text-left outline-none disabled:cursor-not-allowed disabled:opacity-50"
       @click="toggle"
       @keydown="onKeydown"
       @keyup.space.prevent

@@ -49,9 +49,9 @@ npm install socle-ui
 ### Depuis le dépôt Git (pour une version non encore publiée)
 
 ```sh
-npm install "github:marcduren/socle-ui#v0.1.10"
+npm install "github:marcduren/socle-ui#v0.2.0"
 # forme longue équivalente :
-# npm install "git+https://github.com/marcduren/socle-ui.git#v0.1.10"
+# npm install "git+https://github.com/marcduren/socle-ui.git#v0.2.0"
 ```
 
 - Indiquez un tag ou un commit après `#` pour figer la version. Sans cela, `npm install` peut récupérer une autre version d'une machine à l'autre.
@@ -70,16 +70,16 @@ npm crée un **lien symbolique** `node_modules/socle-ui` vers le dossier : toute
 Dans le dossier de Socle :
 
 ```sh
-npm pack            # produit socle-ui-0.1.10.tgz
+npm pack            # produit socle-ui-0.2.0.tgz
 ```
 
 Puis dans l'application :
 
 ```sh
-npm install ../chemin/vers/socle-ui-0.1.10.tgz
+npm install ../chemin/vers/socle-ui-0.2.0.tgz
 ```
 
-L'archive ne contient que les fichiers listés dans le champ `files` du `package.json` : composants, `index.ts`, `classes.ts`, `table.ts` et `socle.css`.
+L'archive ne contient que les fichiers listés dans le champ `files` du `package.json` : composants, `index.ts`, `classes.ts`, `table.ts`, `tailwind.css` et `socle.css`.
 
 ## 3. Configurer Vite
 
@@ -103,16 +103,18 @@ export default defineConfig({
 
 ## 4. Configurer Tailwind
 
-C'est l'étape la plus souvent oubliée. Tailwind v4 **ignore `node_modules`** lors de la détection automatique des sources. Sans directive `@source`, les classes utilisées par les composants ne sont pas générées et les composants s'affichent sans style.
+C'est l'étape la plus souvent oubliée. Tailwind v4 **ignore `node_modules`** lors de la détection automatique des sources. Si rien ne lui fait analyser le paquet, les classes utilisées par les composants ne sont pas générées et les composants s'affichent sans style.
 
 Dans la feuille CSS principale de l'application (par exemple `src/style.css`) :
 
 ```css
 @import "tailwindcss";
-@source "../node_modules/socle-ui";
+@import "socle-ui/tailwind.css";
 ```
 
-- Le chemin est **relatif à la feuille CSS**. Depuis `src/style.css`, `../node_modules/socle-ui` est correct. Adaptez-le si la feuille est ailleurs.
+- `tailwind.css` contient le `@source` des composants, avec un chemin relatif au paquet : la ligne est la même quel que soit l'emplacement de la feuille CSS.
+- Il définit l'utilitaire `socle-field-box`, le cadre des champs. Il est compilé avec la feuille de l'application : cet utilitaire suit donc le thème de l'application.
+- **Cet import est obligatoire.** L'ancienne écriture, `@source "../node_modules/socle-ui";`, ne suffit plus : les classes des composants seraient générées, mais pas `socle-field-box`, et les champs s'afficheraient sans bordure.
 - Vérifiez que cette feuille est bien importée au démarrage, par exemple dans `src/main.ts` :
 
   ```ts
@@ -186,11 +188,15 @@ import SocleSelect from 'socle-ui/SocleSelect.vue'
 
 ### Classes partagées
 
-Pour habiller un contrôle maison comme les champs Socle :
+Pour habiller un contrôle maison comme les champs Socle, utilisez l'utilitaire `socle-field-box`. L'erreur se signale par `aria-invalid="true"` et la désactivation par `disabled`, sur le cadre ou sur un enfant direct :
 
-```ts
-import { fieldBoxClass } from 'socle-ui/classes'
+```html
+<div class="socle-field-box flex items-center gap-2">
+  <input class="flex-1 py-2 outline-none" :aria-invalid="error ? true : undefined" />
+</div>
 ```
+
+`fieldBoxClass()` (`socle-ui/classes`) est déprécié : il renvoie `'socle-field-box'` et ignore ses options. Voir [`socle-field-box`](README.md#socle-field-box) dans le README.
 
 Le détail des props, slots et événements de chaque composant est dans son fichier du dossier [`docs/`](docs/) (par exemple [`docs/SocleSelect.md`](docs/SocleSelect.md)).
 
@@ -200,7 +206,7 @@ Le détail des props, slots et événements de chaque composant est dans son fic
 | --- | --- | --- |
 | Installation | `package.json` | `npm install socle-ui`, ou depuis Git, un dossier ou une archive |
 | Vite | `vite.config.ts` | plugins `vue()` et `tailwindcss()`, `resolve.dedupe: ['vue']` |
-| Tailwind | `src/style.css` | `@source "../node_modules/socle-ui";` après `@import "tailwindcss";` |
+| Tailwind | `src/style.css` | `@import "socle-ui/tailwind.css";` après `@import "tailwindcss";` |
 | TypeScript | `tsconfig.json` | `"moduleResolution": "Bundler"` |
 | Code | composants | `import { … } from 'socle-ui'` |
 
@@ -208,7 +214,7 @@ Le détail des props, slots et événements de chaque composant est dans son fic
 
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
-| Composants affichés sans style (bordures, couleurs, espacements absents) | Tailwind n'analyse pas le paquet | Ajouter `@source` avec le bon chemin relatif ([étape 4](#4-configurer-tailwind)) |
+| Composants affichés sans style (bordures, couleurs, espacements absents), ou champs seuls sans bordure | Tailwind n'analyse pas le paquet | Ajouter `@import "socle-ui/tailwind.css";` ([étape 4](#4-configurer-tailwind)) |
 | Liste, calendrier ou dialogue sans animation ni positionnement | `socle.css` non chargé, ou navigateur trop ancien | Importer les composants depuis `socle-ui` (pas de copie des fichiers), vérifier la prise en charge de l'Anchor Positioning |
 | `Failed to resolve import "vue"` ou avertissement sur plusieurs instances de Vue | Installation par lien symbolique | Ajouter `resolve.dedupe: ['vue']` ([étape 3](#3-configurer-vite)) |
 | `[plugin:vite:vue]` ou `Unknown file extension ".vue"` | Plugin Vue absent | Ajouter `@vitejs/plugin-vue` dans `vite.config.ts` |

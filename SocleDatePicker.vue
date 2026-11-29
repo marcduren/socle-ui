@@ -1,7 +1,7 @@
 <!--
   SocleDatePicker.vue
   Sélecteur de date : bouton déclencheur + calendrier en popover ancré (CSS Anchor Positioning).
-  Prérequis : Vue >= 3.5 (useId, defineModel), Tailwind CSS v4.
+  Prérequis : Vue >= 3.5 (useId, defineModel), Tailwind CSS v4 avec `@import "socle-ui/tailwind.css"` (utilitaire socle-field-box).
 
   <SocleDatePicker
     v-model="date"
@@ -27,7 +27,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import SocleField from './SocleField.vue'
-import { fieldBoxClass } from './classes'
 import './socle.css'
 
 interface Labels {
@@ -238,10 +237,6 @@ const nextYearDisabled = computed(
 const todayDisabled = computed(() => isDisabled(startOfDay(new Date())))
 
 /* ---------- Classes (exclusives : pas de conflit d'ordre CSS Tailwind) ---------- */
-const triggerClass = computed(() =>
-  fieldBoxClass({ focus: 'visible', error: props.error, disabled: props.disabled }),
-)
-
 const navBtn =
   'flex size-8 shrink-0 items-center justify-center rounded-md text-slate-600 outline-none hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-teal-600/50 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent'
 
@@ -478,8 +473,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
       :aria-required="required || undefined"
       :aria-describedby="describedBy"
       :disabled="disabled"
-      class="socle-datepicker-trigger flex w-full items-center justify-between gap-2 bg-white py-2 text-left outline-none disabled:cursor-not-allowed disabled:opacity-50"
-      :class="triggerClass"
+      class="socle-datepicker-trigger socle-field-box flex w-full items-center justify-between gap-2 bg-white py-2 text-left outline-none disabled:cursor-not-allowed disabled:opacity-50"
       @click="toggle"
       @keydown="onTriggerKeydown"
     >
