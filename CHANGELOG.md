@@ -4,7 +4,7 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
-## [Non publié]
+## [0.4.1] - 2026-11-29
 
 ### Ajouté
 
@@ -141,6 +141,7 @@ Première version.
 - Styles regroupés dans `socle.css` et `classes.ts`.
 - Démo (Vite, Vue 3, Tailwind), README et guide d'intégration ([`INTEGRATION.md`](INTEGRATION.md)).
 
+[0.4.1]: https://github.com/marcduren/socle-ui/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/marcduren/socle-ui/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/marcduren/socle-ui/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/marcduren/socle-ui/compare/v0.2.1...v0.2.2
