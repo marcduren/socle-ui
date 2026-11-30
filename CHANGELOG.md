@@ -4,6 +4,21 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [0.6.0] - 2026-11-30
+
+### Ajouté
+
+- `SocleTable`, `SocleRow` et `SocleCell` : tableau complet. `SocleTable` pose le conteneur défilant, le `<table>`, les en-têtes (`SocleHeadRow`, dont il reprend les props et les `v-model`) et le corps ; props `caption`, `captionVisible`, `striped`, `hover`, `dense` ; slot `empty` affiché quand il n'y a aucune ligne. `SocleRow` est une ligne (`selected` la teinte). `SocleCell` est une cellule, ou un en-tête de ligne avec `header` ; elle s'aligne selon le type de sa colonne (`number` à droite), `align` l'impose, `wrap` évite la troncature. Type `CellAlign` exporté. Voir [SocleTable](docs/SocleTable.md).
+- Démo : la page « Tableau » utilise ces composants, avec un filtre (état vide), une colonne de sélection et les réglages « Lignes alternées », « Resserré » et « Remarques sur plusieurs lignes ».
+
+### Modifié
+
+- `SocleTableHead` est renommé `SocleHeadRow` (fichier `SocleHeadRow.vue`, documentation [docs/SocleHeadRow.md](docs/SocleHeadRow.md)). Ses props, `v-model` et slots ne changent pas.
+
+### Déprécié
+
+- `SocleTableHead` reste exporté par `socle-ui` comme alias de `SocleHeadRow`, jusqu'à une prochaine version. L'import direct du fichier (`socle-ui/SocleTableHead.vue`) ne fonctionne plus : importer `socle-ui/SocleHeadRow.vue`.
+
 ## [0.5.0] - 2026-11-30
 
 ### Ajouté
@@ -41,7 +56,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ### Ajouté
 
-- `SocleTableHead` : prop `storageKey`, qui mémorise les largeurs des colonnes dans `localStorage` et les relit au montage. L'écriture se fait à la fin d'un glisser, pas à chaque mouvement. Voir [Mémoriser les largeurs](docs/SocleTableHead.md#mémoriser-les-largeurs).
+- `SocleTableHead` : prop `storageKey`, qui mémorise les largeurs des colonnes dans `localStorage` et les relit au montage. L'écriture se fait à la fin d'un glisser, pas à chaque mouvement. Voir [Mémoriser les largeurs](docs/SocleHeadRow.md#mémoriser-les-largeurs).
 
 ## [0.2.2] - 2026-11-29
 
@@ -158,6 +173,7 @@ Première version.
 - Styles regroupés dans `socle.css` et `classes.ts`.
 - Démo (Vite, Vue 3, Tailwind), README et guide d'intégration ([`INTEGRATION.md`](INTEGRATION.md)).
 
+[0.6.0]: https://github.com/marcduren/socle-ui/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/marcduren/socle-ui/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/marcduren/socle-ui/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/marcduren/socle-ui/compare/v0.4.0...v0.4.1

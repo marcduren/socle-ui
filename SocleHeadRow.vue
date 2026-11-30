@@ -1,5 +1,5 @@
 <!--
-  SocleTableHead.vue
+  SocleHeadRow.vue
   Ligne d'en-têtes d'un tableau, à placer entre <thead> et </thead> : colonnes redimensionnables
   (souris, tactile, clavier) et triables. Chaque colonne a un nom, un libellé, un type (string, date, number) et une largeur.
 
@@ -7,7 +7,7 @@
 
   <table>
     <thead>
-      <SocleTableHead v-model:sort="sort" v-model:widths="widths" :columns="columns" />
+      <SocleHeadRow v-model:sort="sort" v-model:widths="widths" :columns="columns" />
     </thead>
     <tbody>
       <tr v-for="row in sortRows(orders, columns, sort)" :key="row.id">…</tr>
