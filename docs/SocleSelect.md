@@ -26,19 +26,48 @@ En plus des [props communes](../README.md#champs-de-formulaire) :
 
 | Prop | Type | Défaut | Description |
 | --- | --- | --- | --- |
-| `options` | `SelectOption<T>[]` | (obligatoire) | Options proposées. |
+| `options` | `SelectItem<T>[]` | (obligatoire) | Options proposées, éventuellement regroupées (voir [Groupes d'options](#groupes-doptions)). |
 | `placeholder` | `string` | `'Sélectionner…'` | Texte affiché tant qu'aucune option n'est choisie. |
 | `ariaLabel` | `string` | | Nom accessible quand il n'y a pas de `label` visible. À défaut, c'est le placeholder qui sert de nom. |
 
 ```ts
-import type { SelectOption } from 'socle-ui'
+import type { SelectGroup, SelectItem, SelectOption } from 'socle-ui'
 
 interface SelectOption<V> {
   value: V          // string | number
   label: string
   disabled?: boolean
 }
+
+interface SelectGroup<V> {
+  label: string
+  options: SelectOption<V>[]
+  disabled?: boolean   // désactive toutes les options du groupe
+}
+
+type SelectItem<V> = SelectOption<V> | SelectGroup<V>
 ```
+
+## Groupes d'options
+
+Comme `<optgroup>` dans un `<select>` natif, un élément `{ label, options }` affiche ses options sous un intitulé. Groupes et options isolées peuvent se mélanger. `disabled` sur un groupe désactive toutes ses options.
+
+```vue
+<SocleSelect
+  v-model="country"
+  label="Pays"
+  :options="[
+    { value: 'fr', label: 'France' },
+    { label: 'Afrique', options: [
+      { value: 'ma', label: 'Maroc' },
+      { value: 'sn', label: 'Sénégal' },
+    ] },
+    { label: 'Asie (bientôt)', disabled: true, options: [{ value: 'jp', label: 'Japon' }] },
+  ]"
+/>
+```
+
+Les intitulés ne se sélectionnent pas : la navigation au clavier (flèches, `Début` / `Fin`, recherche) passe d'une option à l'autre, d'un groupe au suivant. Le bouton affiche le libellé de l'option seul, sans son groupe. Pour les technologies d'assistance, chaque groupe est un `role="group"` nommé par son intitulé, selon le motif [Listbox with Grouped Options](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-grouped/) de l'APG.
 
 ## v-model
 

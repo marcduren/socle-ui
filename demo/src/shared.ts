@@ -4,16 +4,28 @@
   de la page « Boîtes de dialogue » modifie les mêmes valeurs que le formulaire.
 */
 import { reactive } from 'vue'
-import type { SelectOption } from 'socle-ui'
+import type { SelectItem, SelectOption } from 'socle-ui'
 
-export const countries: SelectOption<string>[] = [
-  { value: 'fr', label: 'France' },
-  { value: 'be', label: 'Belgique' },
-  { value: 'ch', label: 'Suisse' },
-  { value: 'lu', label: 'Luxembourg', disabled: true },
-  { value: 'ca', label: 'Canada' },
-  { value: 'ma', label: 'Maroc' },
-  { value: 'sn', label: 'Sénégal' },
+/** Pays regroupés par continent : montre les groupes d'options (<optgroup>) de SocleSelect. */
+export const countries: SelectItem<string>[] = [
+  {
+    label: 'Europe',
+    options: [
+      { value: 'fr', label: 'France' },
+      { value: 'be', label: 'Belgique' },
+      { value: 'ch', label: 'Suisse' },
+      { value: 'lu', label: 'Luxembourg', disabled: true },
+    ],
+  },
+  { label: 'Amérique', options: [{ value: 'ca', label: 'Canada' }] },
+  {
+    label: 'Afrique',
+    options: [
+      { value: 'ma', label: 'Maroc' },
+      { value: 'sn', label: 'Sénégal' },
+    ],
+  },
+  { label: 'Asie (bientôt)', disabled: true, options: [{ value: 'jp', label: 'Japon' }] },
 ]
 
 export const priorities: SelectOption<number>[] = [

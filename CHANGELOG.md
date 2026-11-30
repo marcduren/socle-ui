@@ -4,6 +4,17 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [0.5.0] - 2026-11-30
+
+### Ajouté
+
+- `SocleSelect` : groupes d'options, équivalents de `<optgroup>`. Un élément `{ label, options, disabled? }` dans `options` affiche ses options sous un intitulé ; `disabled` sur le groupe désactive toutes ses options. Types `SelectGroup` et `SelectItem` exportés. Voir [Groupes d'options](docs/SocleSelect.md#groupes-doptions).
+- Démo : les pays sont regroupés par continent, avec un groupe désactivé.
+
+### Modifié
+
+- `SocleSelect` : la prop `options` est typée `SelectItem<T>[]` au lieu de `SelectOption<T>[]`. Un tableau de `SelectOption` reste accepté tel quel.
+
 ## [0.4.2] - 2026-11-29
 
 ### Ajouté
@@ -147,6 +158,7 @@ Première version.
 - Styles regroupés dans `socle.css` et `classes.ts`.
 - Démo (Vite, Vue 3, Tailwind), README et guide d'intégration ([`INTEGRATION.md`](INTEGRATION.md)).
 
+[0.5.0]: https://github.com/marcduren/socle-ui/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/marcduren/socle-ui/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/marcduren/socle-ui/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/marcduren/socle-ui/compare/v0.3.0...v0.4.0

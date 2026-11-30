@@ -16,6 +16,9 @@
 
   - Erreur : comme SocleInput, la prop `error` colore le champ, affiche le message (annoncé poliment)
              et pose aria-invalid ; `hint` est affiché tant qu'il n'y a pas d'erreur.
+  - Groupes (<optgroup>) : un élément { label, options, disabled? } dans `options` affiche ses options
+             sous un intitulé. `disabled` sur le groupe désactive toutes ses options.
+             :options="[{ label: 'Europe', options: [...] }, { label: 'Afrique', options: [...] }]"
   - required : astérisque sur le label + aria-required. La validation reste à faire côté appelant
                (un <input type="hidden"> n'est jamais validé par le navigateur).
 -->
@@ -30,9 +33,20 @@ export interface SelectOption<V> {
   disabled?: boolean
 }
 
+/** Groupe d'options, équivalent d'un <optgroup>. */
+export interface SelectGroup<V> {
+  label: string
+  options: SelectOption<V>[]
+  /** Désactive toutes les options du groupe. */
+  disabled?: boolean
+}
+
+export type SelectItem<V> = SelectOption<V> | SelectGroup<V>
+
 const props = withDefaults(
   defineProps<{
-    options: SelectOption<T>[]
+    /** Options, éventuellement regroupées (voir SelectGroup). */
+    options: SelectItem<T>[]
     label?: string
     placeholder?: string
     /** Si défini, un <input type="hidden"> est rendu pour les envois de formulaire classiques (PHP, etc.) */
@@ -60,6 +74,7 @@ const uid = useId()
 const triggerId = `${uid}-trigger`
 const listId = `${uid}-list`
 const optionId = (i: number) => `${uid}-opt-${i}`
+const groupId = (g: number) => `${uid}-group-${g}`
 // Un nom d'ancre unique par instance (dashed-ident) pour pouvoir en afficher plusieurs.
 const anchorName = `--select-${uid.replace(/[^a-zA-Z0-9_-]/g, '')}`
 
@@ -71,14 +86,59 @@ const listbox = ref<HTMLElement | null>(null)
 const open = ref(false)
 const activeIndex = ref(-1)
 
-const selectedIndex = computed(() => props.options.findIndex((o) => o.value === model.value))
-const selected = computed(() => props.options[selectedIndex.value] ?? null)
+/* ---------- Options à plat et groupes ---------- */
+interface FlatOption {
+  option: SelectOption<T>
+  /** Index dans la liste à plat : sert à la navigation et aux identifiants. */
+  index: number
+  /** Désactivée elle-même ou par son groupe. */
+  disabled: boolean
+}
+
+interface Section {
+  key: string
+  /** Absent pour une suite d'options hors groupe. */
+  group?: { id: string; label: string }
+  items: FlatOption[]
+}
+
+const isGroup = (item: SelectItem<T>): item is SelectGroup<T> => 'options' in item
+
+/** Les options consécutives hors groupe forment une section anonyme ; chaque groupe, une section. */
+const sections = computed<Section[]>(() => {
+  const result: Section[] = []
+  let index = 0
+  let loose: Section | null = null
+  props.options.forEach((item, k) => {
+    if (isGroup(item)) {
+      loose = null
+      result.push({
+        key: `g${k}`,
+        group: { id: groupId(k), label: item.label },
+        items: item.options.map((option) => ({
+          option,
+          index: index++,
+          disabled: !!(item.disabled || option.disabled),
+        })),
+      })
+    } else {
+      if (!loose) result.push((loose = { key: `o${k}`, items: [] }))
+      loose.items.push({ option: item, index: index++, disabled: !!item.disabled })
+    }
+  })
+  return result
+})
+
+const flat = computed(() => sections.value.flatMap((s) => s.items))
+
+const selectedIndex = computed(() => flat.value.findIndex((o) => o.option.value === model.value))
+const selected = computed(() => flat.value[selectedIndex.value]?.option ?? null)
 
 /* ---------- Navigation ---------- */
 /** Prochain index non désactivé dans la direction donnée, ou -1. */
 function nextEnabled(from: number, dir: 1 | -1): number {
-  for (let i = from + dir; i >= 0 && i < props.options.length; i += dir) {
-    if (!props.options[i]!.disabled) return i
+  for (let i = from + dir; i >= 0 && i < flat.value.length; i += dir) {
+    if (!flat.value[i]!.disabled) return i
   }
   return -1
 }
@@ -93,7 +153,7 @@ function show() {
   listbox.value?.showPopover()
   open.value = true
   activeIndex.value =
-    selectedIndex.value >= 0 && !props.options[selectedIndex.value]!.disabled
+    selectedIndex.value >= 0 && !flat.value[selectedIndex.value]!.disabled
       ? selectedIndex.value
       : nextEnabled(-1, 1)
 }
@@ -106,9 +166,9 @@ function hide() {
 }
 
 function choose(i: number) {
-  const option = props.options[i]
-  if (!option || option.disabled) return
-  model.value = option.value
+  const entry = flat.value[i]
+  if (!entry || entry.disabled) return
+  model.value = entry.option.value
   hide()
 }
 
@@ -121,7 +181,7 @@ function typeahead(char: string) {
   clearTimeout(bufferTimer)
   bufferTimer = setTimeout(() => (buffer = ''), 500)
 
-  const n = props.options.length
+  const n = flat.value.length
   if (n === 0) return
   // Point de départ : option active si la liste est ouverte, sinon option sélectionnée.
   // Sans point de départ, on cherche dès la première option ; sinon un premier caractère
@@ -130,8 +190,8 @@ function typeahead(char: string) {
   const start = base < 0 ? 0 : base + (buffer.length === 1 ? 1 : 0)
   for (let k = 0; k < n; k++) {
     const i = (start + k) % n
-    const o = props.options[i]!
-    if (!o.disabled && o.label.toLowerCase().startsWith(buffer)) {
+    const o = flat.value[i]!
+    if (!o.disabled && o.option.label.toLowerCase().startsWith(buffer)) {
       if (!open.value) show()
       activeIndex.value = i
       return
@@ -154,7 +214,7 @@ function onKeydown(e: KeyboardEvent) {
     case 'End':
       if (!open.value) return
       e.preventDefault()
-      activeIndex.value = e.key === 'Home' ? nextEnabled(-1, 1) : nextEnabled(props.options.length, -1)
+      activeIndex.value = e.key === 'Home' ? nextEnabled(-1, 1) : nextEnabled(flat.value.length, -1)
       break
     case ' ':
     case 'Enter':
@@ -220,7 +280,11 @@ onBeforeUnmount(() => {
 watch(activeIndex, async (i) => {
   if (!open.value || i < 0) return
   await nextTick()
-  document.getElementById(optionId(i))?.scrollIntoView({ block: 'nearest' })
+  const el = document.getElementById(optionId(i))
+  // Première option d'un groupe : on fait aussi apparaître son intitulé.
+  const header = el?.previousElementSibling
+  if (header?.getAttribute('role') === 'presentation') header.scrollIntoView({ block: 'nearest' })
+  el?.scrollIntoView({ block: 'nearest' })
 })
 </script>
 
@@ -288,40 +352,58 @@ watch(activeIndex, async (i) => {
       @toggle="onToggle"
       @mousedown.prevent
     >
-      <li
-        v-for="(opt, i) in options"
-        :id="optionId(i)"
-        :key="opt.value"
-        role="option"
-        :aria-selected="opt.value === model"
-        :aria-disabled="opt.disabled || undefined"
-        class="flex cursor-default select-none items-center justify-between gap-2 rounded-socle-sm px-2.5 py-1.5"
-        :class="[
-          opt.disabled ? 'opacity-40' : '',
-          i === activeIndex && !opt.disabled && opt.value !== model ? 'bg-socle-surface-hover' : '',
-          opt.value === model ? 'bg-socle-accent font-medium text-socle-on-accent' : '',
-          // Option sélectionnée ET active : un liseré garde le curseur clavier visible
-          opt.value === model && i === activeIndex ? 'ring-2 ring-inset ring-socle-on-accent/60' : '',
-        ]"
-        @mousemove="!opt.disabled && (activeIndex = i)"
-        @click="choose(i)"
-      >
-        <slot name="option" :option="opt" :selected="opt.value === model">
-          <span class="truncate">{{ opt.label }}</span>
-        </slot>
-        <svg
-          v-if="opt.value === model"
-          class="size-4 shrink-0"
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+      <!-- Chaque section est un <ul> : role="group" pour un groupe (motif APG « listbox grouped »),
+           role="none" pour des options hors groupe. -->
+      <li v-for="section in sections" :key="section.key" role="none">
+        <ul
+          :role="section.group ? 'group' : 'none'"
+          :aria-labelledby="section.group?.id"
+          class="list-none"
         >
-          <path d="m4.5 10.5 3.5 3.5 7.5-8" />
-        </svg>
+          <li
+            v-if="section.group"
+            :id="section.group.id"
+            role="presentation"
+            class="cursor-default select-none truncate px-2.5 pb-1 pt-2 text-xs font-semibold text-socle-text-subtle"
+          >
+            {{ section.group.label }}
+          </li>
+          <li
+            v-for="{ option: opt, index: i, disabled: off } in section.items"
+            :id="optionId(i)"
+            :key="opt.value"
+            role="option"
+            :aria-selected="opt.value === model"
+            :aria-disabled="off || undefined"
+            class="flex cursor-default select-none items-center justify-between gap-2 rounded-socle-sm px-2.5 py-1.5"
+            :class="[
+              off ? 'opacity-40' : '',
+              i === activeIndex && !off && opt.value !== model ? 'bg-socle-surface-hover' : '',
+              opt.value === model ? 'bg-socle-accent font-medium text-socle-on-accent' : '',
+              // Option sélectionnée ET active : un liseré garde le curseur clavier visible
+              opt.value === model && i === activeIndex ? 'ring-2 ring-inset ring-socle-on-accent/60' : '',
+            ]"
+            @mousemove="!off && (activeIndex = i)"
+            @click="choose(i)"
+          >
+            <slot name="option" :option="opt" :selected="opt.value === model">
+              <span class="truncate">{{ opt.label }}</span>
+            </slot>
+            <svg
+              v-if="opt.value === model"
+              class="size-4 shrink-0"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m4.5 10.5 3.5 3.5 7.5-8" />
+            </svg>
+          </li>
+        </ul>
       </li>
     </ul>
 

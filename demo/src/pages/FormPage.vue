@@ -111,7 +111,7 @@ const model = computed(() => JSON.stringify(form, null, 2))
           label="Pays"
           name="country"
           :options="countries"
-          hint="Le Luxembourg n'est pas encore desservi."
+          hint="Le Luxembourg et l'Asie ne sont pas encore desservis."
           :error="errors.country"
           :disabled="disabled"
           required
