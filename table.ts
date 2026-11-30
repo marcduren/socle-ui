@@ -1,10 +1,12 @@
 /*
-  table.ts — types et tri des tableaux, utilisés avec SocleTableHead.
+  table.ts — types et tri des tableaux, utilisés avec SocleHeadRow et SocleTable.
 
   Le composant affiche les en-têtes et met à jour l'état du tri (v-model:sort) ;
   c'est l'appelant qui trie ses lignes, avec sortRows() ou sa propre fonction.
   Le `name` de chaque colonne fait le lien entre les deux.
 */
+
+import type { InjectionKey } from 'vue'
 
 /** Type des valeurs d'une colonne : détermine l'ordre de tri et l'alignement. */
 export type ColumnType = 'string' | 'date' | 'number'
@@ -39,6 +41,9 @@ export interface TableColumn<R = any> {
   /** Comparaison personnalisée, à la place de celle du type (ordre croissant). */
   compare?: (a: R, b: R) => number
 }
+
+/** Alignement horizontal d'une cellule. */
+export type CellAlign = 'left' | 'center' | 'right'
 
 export const DEFAULT_COLUMN_WIDTH = 160
 export const DEFAULT_COLUMN_MIN_WIDTH = 80
@@ -118,3 +123,15 @@ export function sortRows<R>(
 
   return keyed.map((k) => k.row)
 }
+
+/* ---------- Contexte partagé par SocleTable avec SocleRow et SocleCell ---------- */
+
+/** Ce que SocleTable transmet à ses lignes et cellules (provide / inject). Interne. */
+export interface TableContext {
+  /** Colonnes du tableau, dans l'ordre d'affichage. */
+  readonly columns: readonly TableColumn[]
+  /** Espacement réduit des cellules. */
+  readonly dense: boolean
+}
+
+export const TABLE_CONTEXT: InjectionKey<TableContext> = Symbol('socle-table')

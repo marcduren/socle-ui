@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { SocleTableHead, sortRows, type TableColumn, type TableSort } from 'socle-ui'
+import { SocleCell, SocleInput, SocleRow, SocleTable, sortRows, type TableColumn, type TableSort } from 'socle-ui'
 import { card } from '../shared'
 
 interface Order {
@@ -9,27 +9,46 @@ interface Order {
   client: string
   date: string
   amount: number | null
+  note: string
 }
 
 const orders: Order[] = [
-  { id: 1, ref: 'CMD-2026-0042', client: 'Boulangerie Martin', date: '2026-11-24', amount: 1250.5 },
-  { id: 2, ref: 'CMD-2026-0007', client: 'Élise Dupont', date: '2026-02-03', amount: 89.9 },
-  { id: 3, ref: 'CMD-2026-0118', client: 'atelier Zébulon', date: '2026-07-14', amount: 12000 },
-  { id: 4, ref: 'CMD-2026-0009', client: 'Café du Port', date: '2025-12-31', amount: null },
-  { id: 5, ref: 'CMD-2026-0100', client: 'Éditions Lumière', date: '2026-09-01', amount: 430 },
+  { id: 1, ref: 'CMD-2026-0042', client: 'Boulangerie Martin', date: '2026-11-24', amount: 1250.5, note: 'Livraison avant 7 h, entrée de service rue des Lilas' },
+  { id: 2, ref: 'CMD-2026-0007', client: 'Élise Dupont', date: '2026-02-03', amount: 89.9, note: '' },
+  { id: 3, ref: 'CMD-2026-0118', client: 'atelier Zébulon', date: '2026-07-14', amount: 12000, note: 'Paiement en trois fois' },
+  { id: 4, ref: 'CMD-2026-0009', client: 'Café du Port', date: '2025-12-31', amount: null, note: 'Devis en attente' },
+  { id: 5, ref: 'CMD-2026-0100', client: 'Éditions Lumière', date: '2026-09-01', amount: 430, note: '' },
 ]
 
 const columns: TableColumn<Order>[] = [
+  { name: 'select', label: 'Sélection', width: 48, minWidth: 48, resizable: false },
   { name: 'ref', label: 'Référence', type: 'string', sortable: true, width: 150 },
   { name: 'client', label: 'Client', type: 'string', sortable: true, width: 220, minWidth: 100 },
   { name: 'date', label: 'Date', type: 'date', sortable: true, width: 120 },
   { name: 'amount', label: 'Montant', type: 'number', sortable: true, width: 130 },
-  { name: 'note', label: 'Remarque', width: 200, resizable: false },
+  { name: 'note', label: 'Remarque', width: 220 },
 ]
 
 const sort = ref<TableSort | null>({ name: 'date', direction: 'desc' })
 const widths = ref<Record<string, number>>({})
-const sortedOrders = computed(() => sortRows(orders, columns, sort.value))
+const query = ref('')
+const striped = ref(false)
+const dense = ref(false)
+const wrapNotes = ref(false)
+const selected = ref(new Set<number>([3]))
+
+const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+const rows = computed(() => {
+  const q = normalize(query.value.trim())
+  const filtered = q ? orders.filter((o) => normalize(`${o.ref} ${o.client}`).includes(q)) : orders
+  return sortRows(filtered, columns, sort.value)
+})
+
+function toggle(id: number) {
+  const next = new Set(selected.value)
+  if (!next.delete(id)) next.add(id)
+  selected.value = next
+}
 
 const dateFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' })
 const amountFormat = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
@@ -41,29 +60,59 @@ const formatDate = (iso: string) => {
 
 <template>
   <section :class="card">
-    <div class="overflow-x-auto rounded-socle border border-socle-border-subtle">
-      <table class="border-collapse text-sm">
-        <thead class="border-b border-socle-border-subtle bg-socle-surface-muted">
-          <SocleTableHead
-            v-model:sort="sort"
-            v-model:widths="widths"
-            :columns="columns"
-            storage-key="socle-demo-table-widths"
-          />
-        </thead>
-        <tbody>
-          <tr v-for="o in sortedOrders" :key="o.id" class="border-b border-socle-border-subtle last:border-0">
-            <td class="truncate px-3 py-2 font-mono text-xs">{{ o.ref }}</td>
-            <td class="truncate px-3 py-2">{{ o.client }}</td>
-            <td class="truncate px-3 py-2">{{ formatDate(o.date) }}</td>
-            <td class="truncate px-3 py-2 text-right tabular-nums">
-              {{ o.amount === null ? '—' : amountFormat.format(o.amount) }}
-            </td>
-            <td class="truncate px-3 py-2 text-socle-text-subtle">Colonne non triable, largeur fixe</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-4">
+      <div class="w-64">
+        <SocleInput v-model="query" type="search" label="Filtrer" placeholder="Référence ou client" />
+      </div>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-socle-text-muted">
+        <label class="flex items-center gap-2">
+          <input v-model="striped" type="checkbox" class="size-4 accent-socle-accent" />
+          Lignes alternées
+        </label>
+        <label class="flex items-center gap-2">
+          <input v-model="dense" type="checkbox" class="size-4 accent-socle-accent" />
+          Resserré
+        </label>
+        <label class="flex items-center gap-2">
+          <input v-model="wrapNotes" type="checkbox" class="size-4 accent-socle-accent" />
+          Remarques sur plusieurs lignes
+        </label>
+      </div>
     </div>
+
+    <SocleTable
+      v-model:sort="sort"
+      v-model:widths="widths"
+      :columns="columns"
+      :striped="striped"
+      :dense="dense"
+      caption="Commandes"
+      storage-key="socle-demo-table-widths"
+    >
+      <template #header="{ column }">
+        <span v-if="column.name === 'select'" class="sr-only">{{ column.label }}</span>
+        <template v-else>{{ column.label }}</template>
+      </template>
+
+      <SocleRow v-for="o in rows" :key="o.id" :selected="selected.has(o.id)">
+        <SocleCell align="center">
+          <input
+            type="checkbox"
+            class="size-4 align-middle accent-socle-accent"
+            :checked="selected.has(o.id)"
+            :aria-label="`Sélectionner ${o.ref}`"
+            @change="toggle(o.id)"
+          />
+        </SocleCell>
+        <SocleCell header class="font-mono text-xs">{{ o.ref }}</SocleCell>
+        <SocleCell>{{ o.client }}</SocleCell>
+        <SocleCell>{{ formatDate(o.date) }}</SocleCell>
+        <SocleCell>{{ o.amount === null ? '—' : amountFormat.format(o.amount) }}</SocleCell>
+        <SocleCell :wrap="wrapNotes" class="text-socle-text-subtle">{{ o.note || '—' }}</SocleCell>
+      </SocleRow>
+
+      <template #empty>Aucune commande ne correspond à « {{ query }} ».</template>
+    </SocleTable>
 
     <div class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
       <div>

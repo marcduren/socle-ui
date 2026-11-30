@@ -12,7 +12,8 @@ Composants Vue 3 accessibles, bâtis sur les éléments natifs du navigateur : `
 | [`SocleDialog`](docs/SocleDialog.md) | Boîte de dialogue déplaçable, modale ou non |
 | [`SoclePopover`](docs/SoclePopover.md) | Panneau flottant ancré à un bouton (menu, aide, petit formulaire) |
 | [`SocleTabs`](docs/SocleTabs.md) | Onglets accessibles, trouvables par la recherche du navigateur |
-| [`SocleTableHead`](docs/SocleTableHead.md) | En-têtes de tableau : colonnes redimensionnables et triables |
+| [`SocleTable`, `SocleRow`, `SocleCell`](docs/SocleTable.md) | Tableau complet : en-têtes triables et redimensionnables, lignes, cellules alignées selon la colonne |
+| [`SocleHeadRow`](docs/SocleHeadRow.md) | Ligne d'en-têtes de tableau : colonnes redimensionnables et triables |
 | [`SocleField`](docs/SocleField.md) | Habillage commun d'un champ : label, aide, erreur |
 
 La documentation de chaque composant (props, v-model, slots, clavier) est dans son propre fichier, dans le dossier [`docs/`](docs/).
@@ -238,8 +239,11 @@ SocleDatePicker.vue
 SocleDialog.vue
 SoclePopover.vue      Panneau flottant ancré (popover + anchor positioning)
 SocleTabs.vue         Onglets (tablist / tabpanel)
-SocleTableHead.vue    En-têtes de tableau redimensionnables et triables
-table.ts              Types des colonnes et fonction de tri sortRows()
+SocleTable.vue        Tableau complet (conteneur, en-têtes, corps, état vide)
+SocleRow.vue          Ligne du corps d'un tableau
+SocleCell.vue         Cellule d'un tableau, alignée selon sa colonne
+SocleHeadRow.vue      Ligne d'en-têtes de tableau, redimensionnables et triables
+table.ts              Types des colonnes, fonction de tri sortRows(), contexte des tableaux
 tailwind.css          Point d'entrée Tailwind : @source des composants, tokens --socle-*, utilitaires socle-field-box et socle-button*
 socle.css             Styles globaux en CSS pur (animations, ancrage)
 classes.ts            fieldBoxClass(), déprécié (remplacé par socle-field-box)

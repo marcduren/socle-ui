@@ -62,7 +62,7 @@ const pages: Page[] = [
   },
   {
     path: 'tableau',
-    docs: ['SocleTableHead'],
+    docs: ['SocleTable', 'SocleHeadRow'],
     label: 'Tableau',
     intro: "Cliquez sur un en-tête pour trier ; faites glisser le bord droit d'un en-tête pour redimensionner la colonne (double-clic : largeur initiale). Au clavier : Tab jusqu'à la poignée, puis ← / →.",
     component: TablePage,

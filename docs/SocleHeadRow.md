@@ -1,13 +1,13 @@
 [← Retour au README](../README.md)
 
-# SocleTableHead
+# SocleHeadRow
 
-Ligne d'en-têtes d'un tableau, à placer entre `<thead>` et `</thead>`. Les colonnes se redimensionnent à la souris, au doigt ou au clavier, et se trient d'un clic sur leur en-tête. Le composant ne trie pas les lignes : il tient à jour l'état du tri, et l'appelant trie ses données, avec `sortRows()` ou sa propre fonction. Le `name` de chaque colonne fait le lien entre les deux.
+Ligne d'en-têtes d'un tableau, à placer entre `<thead>` et `</thead>`. Pour un tableau complet, prêt à l'emploi, voir [`SocleTable`](SocleTable.md), qui l'utilise. Les colonnes se redimensionnent à la souris, au doigt ou au clavier, et se trient d'un clic sur leur en-tête. Le composant ne trie pas les lignes : il tient à jour l'état du tri, et l'appelant trie ses données, avec `sortRows()` ou sa propre fonction. Le `name` de chaque colonne fait le lien entre les deux.
 
 ```vue
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { SocleTableHead, sortRows, type TableColumn, type TableSort } from 'socle-ui'
+import { SocleHeadRow, sortRows, type TableColumn, type TableSort } from 'socle-ui'
 
 const columns: TableColumn<Order>[] = [
   { name: 'ref', label: 'Référence', sortable: true, width: 150 },
@@ -26,7 +26,7 @@ const rows = computed(() => sortRows(orders.value, columns, sort.value))
   <div class="overflow-x-auto">
     <table>
       <thead>
-        <SocleTableHead v-model:sort="sort" v-model:widths="widths" :columns="columns" />
+        <SocleHeadRow v-model:sort="sort" v-model:widths="widths" :columns="columns" />
       </thead>
       <tbody>
         <tr v-for="o in rows" :key="o.id">
@@ -106,7 +106,7 @@ Une colonne peut fournir `value` pour trier sur une autre valeur que `row[name]`
 ## Mémoriser les largeurs
 
 ```vue
-<SocleTableHead v-model:sort="sort" :columns="columns" storage-key="commandes-largeurs" />
+<SocleHeadRow v-model:sort="sort" :columns="columns" storage-key="commandes-largeurs" />
 ```
 
 Avec `storageKey`, le composant relit les largeurs enregistrées sous cette clé dès sa création (le premier rendu a déjà les bonnes largeurs) et les enregistre à chaque changement : à la fin d'un glisser (pas à chaque mouvement), à chaque touche, au double-clic. Si toutes les colonnes reviennent à leur largeur initiale, la clé est supprimée.
