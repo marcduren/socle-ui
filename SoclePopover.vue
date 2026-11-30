@@ -54,7 +54,6 @@ function installAnchoredCss() {
 
 <script setup lang="ts">
 import { computed, onMounted, ref, useId, watch } from 'vue'
-import './socle.css'
 
 export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right'
 export type PopoverAlign = 'start' | 'center' | 'end'

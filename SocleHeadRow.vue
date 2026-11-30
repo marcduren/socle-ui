@@ -36,7 +36,6 @@ import {
   type TableColumn,
   type TableSort,
 } from './table'
-import './socle.css'
 
 interface Labels {
   /** Nom accessible de la poignée, suivi du libellé de la colonne. */
