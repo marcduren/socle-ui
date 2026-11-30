@@ -42,5 +42,5 @@ Boîte de dialogue basée sur l'élément natif `<dialog>`. On la déplace en fa
 - **Déplacement** : glisser le titre à la souris, au doigt ou au stylet. Un double-clic sur le titre recentre la boîte. La boîte reste toujours entièrement visible dans la fenêtre.
 - **Réouverture** : la boîte se rouvre toujours au centre.
 - **Défilement** : en mode modal, la page derrière ne défile pas tant que la boîte est ouverte.
-- **`Échap`** : ferme la boîte dans les deux modes.
+- **`Échap`** : ferme la boîte dans les deux modes. Si une liste, un calendrier ou un popover est ouvert dans la boîte, le premier `Échap` ferme celui-ci, le suivant ferme la boîte.
 - **Changement de mode** : modifier `modal` pendant que la boîte est ouverte la rouvre dans le nouveau mode, sans la recentrer.

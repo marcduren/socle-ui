@@ -60,7 +60,7 @@ Tailwind v4 ignore `node_modules` lors de la détection automatique des sources.
 
 `tailwind.css` déclare lui-même le `@source` des composants, avec un chemin relatif au paquet : rien à adapter selon l'emplacement de la feuille. Il définit aussi l'utilitaire `socle-field-box`, le cadre des champs : cet import est **obligatoire**. L'ancienne écriture, `@source "../node_modules/socle-ui";`, ne suffit plus : les champs s'afficheraient sans bordure.
 
-La feuille `socle.css` (animations, ancrage) est importée automatiquement par les composants qui en ont besoin. Rien à ajouter.
+La feuille `socle.css` (animations, ancrage) est importée par `tailwind.css`, dans la couche `components` : rien à ajouter.
 
 ## Démo
 
@@ -122,7 +122,7 @@ Ces styles sont globaux, d'où le préfixe `socle-` sur tous les sélecteurs : `
 
 Les animations sont désactivées quand l'utilisateur a demandé à réduire les animations (`prefers-reduced-motion`).
 
-`socle.css` est du CSS pur, chargé hors de la compilation Tailwind de l'application : n'y mettez ni `@apply` ni `@utility`, qui iraient dans `tailwind.css`.
+`socle.css` est du CSS pur : n'y mettez ni `@apply` ni `@utility`, qui iraient dans `tailwind.css`. Il est importé par `tailwind.css` avec `layer(components)` : il passe donc après `base` et avant `utilities`, et les utilitaires Tailwind de l'application (`max-w-*`, `p-*`, `w-*`…) posés sur un composant l'emportent sur lui. Ne l'importez pas vous-même : une copie hors couche reprendrait le dessus sur les utilitaires.
 
 ### `socle-field-box`
 
@@ -245,7 +245,7 @@ SocleCell.vue         Cellule d'un tableau, alignée selon sa colonne
 SocleHeadRow.vue      Ligne d'en-têtes de tableau, redimensionnables et triables
 table.ts              Types des colonnes, fonction de tri sortRows(), contexte des tableaux
 tailwind.css          Point d'entrée Tailwind : @source des composants, tokens --socle-*, utilitaires socle-field-box et socle-button*
-socle.css             Styles globaux en CSS pur (animations, ancrage)
+socle.css             Styles globaux en CSS pur (animations, ancrage), importé par tailwind.css dans la couche components
 classes.ts            fieldBoxClass(), déprécié (remplacé par socle-field-box)
 docs/                 Documentation : un fichier par composant
 assets/               Logo : seul (logo.svg), avec le nom (logo-wordmark.svg), icône d'application (logo-app.svg)

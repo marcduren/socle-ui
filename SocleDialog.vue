@@ -22,7 +22,6 @@
 -->
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
-import './socle.css'
 
 interface Labels {
   close: string
@@ -97,9 +96,13 @@ watch(
   { flush: 'post' },
 )
 
-/** En mode non modal, le navigateur ne ferme pas avec Échap : on le fait. */
+/** En mode non modal, le navigateur ne ferme pas avec Échap : on le fait.
+ *  Sauf si l'Échap a déjà servi à autre chose dans la boîte : un composant enfant l'a traité
+ *  (SocleSelect, SocleDatePicker, SoclePopover persistant : `preventDefault`), ou un popover
+ *  natif ouvert dans la boîte va se fermer (il le fait après la phase de bulle). */
 function onEscape(e: KeyboardEvent) {
-  if (props.modal) return
+  if (props.modal || e.defaultPrevented) return
+  if (dialog.value?.querySelector(':popover-open')) return
   e.preventDefault()
   open.value = false
 }

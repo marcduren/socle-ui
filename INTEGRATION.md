@@ -125,7 +125,7 @@ Dans la feuille CSS principale de l'application (par exemple `src/style.css`) :
   createApp(App).mount('#app')
   ```
 
-- **Inutile d'importer `socle.css`** : les composants qui en ont besoin l'importent eux-mêmes, et Vite ne l'inclut qu'une fois.
+- **Inutile d'importer `socle.css`** : `tailwind.css` l'importe dans la couche `components`, de sorte que vos utilitaires Tailwind passent devant.
 
 ## 5. Configurer TypeScript
 
@@ -228,7 +228,7 @@ Le détail des props, slots et événements de chaque composant est dans son fic
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
 | Composants affichés sans style (bordures, couleurs, espacements absents), ou champs seuls sans bordure | Tailwind n'analyse pas le paquet | Ajouter `@import "socle-ui/tailwind.css";` ([étape 4](#4-configurer-tailwind)) |
-| Liste, calendrier ou dialogue sans animation ni positionnement | `socle.css` non chargé, ou navigateur trop ancien | Importer les composants depuis `socle-ui` (pas de copie des fichiers), vérifier la prise en charge de l'Anchor Positioning |
+| Liste, calendrier ou dialogue sans animation ni positionnement | `@import "socle-ui/tailwind.css"` absent de la feuille de l'application (il charge `socle.css`), ou navigateur trop ancien | Vérifier l'import de `tailwind.css`, vérifier la prise en charge de l'Anchor Positioning |
 | `Failed to resolve import "vue"` ou avertissement sur plusieurs instances de Vue | Installation par lien symbolique | Ajouter `resolve.dedupe: ['vue']` ([étape 3](#3-configurer-vite)) |
 | `[plugin:vite:vue]` ou `Unknown file extension ".vue"` | Plugin Vue absent | Ajouter `@vitejs/plugin-vue` dans `vite.config.ts` |
 | `Cannot find module 'socle-ui/…'` dans l'éditeur ou `vue-tsc` | Résolution de modules inadaptée | `"moduleResolution": "Bundler"` ([étape 5](#5-configurer-typescript)) |

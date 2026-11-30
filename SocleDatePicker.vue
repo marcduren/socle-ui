@@ -27,7 +27,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import SocleField from './SocleField.vue'
-import './socle.css'
 
 interface Labels {
   previousMonth: string

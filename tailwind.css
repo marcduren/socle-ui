@@ -9,8 +9,12 @@
   y voient donc le thème de l'application (couleurs ou espacements redéfinis dans `@theme`).
   C'est ici qu'il faut mettre les utilitaires partagés.
   Ce qui ne s'exprime pas en utilitaires (animations, ::backdrop, ancrage) reste dans
-  socle.css, en CSS pur, importé par les composants eux-mêmes.
+  socle.css, en CSS pur, importé ci-dessous dans la couche `components` : les utilitaires
+  Tailwind de l'application (max-w-*, p-*, w-*…) l'emportent donc sur lui.
 */
+
+/* Doit précéder toute autre règle (sauf @layer et @charset). */
+@import "./socle.css" layer(components);
 
 /* Fait analyser les composants par Tailwind (le chemin est relatif à ce fichier). */
 @source "./*.{vue,ts}";

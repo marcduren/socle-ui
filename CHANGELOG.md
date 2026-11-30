@@ -4,6 +4,19 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [0.7.1] - 2026-11-30
+
+### Corrigé
+
+- `SocleDialog` non modal : Échap ne ferme plus la boîte en même temps que la liste d'un `SocleSelect`, le calendrier d'un `SocleDatePicker` ou un `SoclePopover` ouvert à l'intérieur. Le premier Échap ferme l'élément ouvert, le suivant ferme la boîte.
+
+## [0.7.0] - 2026-11-30
+
+### Modifié
+
+- `socle.css` est importé par `tailwind.css` dans la couche `components` (`@import "./socle.css" layer(components);`) et non plus par chaque composant. Les utilitaires Tailwind de l'application (`max-w-*`, `p-*`, `w-*`, `overflow-*`…) posés sur un `SoclePopover`, un calendrier ou un dialogue l'emportent désormais sur les styles Socle, ce qui n'était pas le cas quand ils étaient hors couche.
+- Les composants n'importent plus `socle.css` : l'import de `socle-ui/tailwind.css`, déjà obligatoire, suffit. Une application qui importait `socle-ui/socle.css` elle-même doit retirer cet import (une copie hors couche reprendrait le dessus sur les utilitaires).
+
 ## [0.6.0] - 2026-11-30
 
 ### Ajouté

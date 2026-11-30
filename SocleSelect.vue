@@ -25,7 +25,6 @@
 <script setup lang="ts" generic="T extends string | number">
 import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch, computed } from 'vue'
 import SocleField from './SocleField.vue'
-import './socle.css'
 
 export interface SelectOption<V> {
   value: V
