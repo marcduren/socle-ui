@@ -66,9 +66,6 @@
 
     /* Arrondi des boutons (socle-button*) : pas de valeur ici, voir --radius-socle-button.
        À définir pour s'écarter des autres éléments, ex. --socle-button-radius: 9999px (pilule). */
-
-    /* Taille du texte des tableaux (SocleTable, SocleHeadRow) : pas de valeur ici, voir
-       --text-socle-table. Défaut : text-sm. Ex. --socle-table-font-size: var(--text-xs). */
   }
 }
 
@@ -99,11 +96,6 @@
   /* Sans --socle-button-radius, suit --socle-radius (× 0,75) là où le bouton s'affiche :
      un repli plutôt qu'une valeur posée sur :root, qui figerait le calcul à la racine. */
   --radius-socle-button: var(--socle-button-radius, calc(var(--socle-radius) * 0.75));
-
-  /* Sans --socle-table-font-size, reprend text-sm. L'interligne est un rapport sans unité
-     (celui de text-sm) : il suit la taille choisie. */
-  --text-socle-table: var(--socle-table-font-size, var(--text-sm));
-  --text-socle-table--line-height: calc(1.25 / 0.875);
 }
 
 /*
