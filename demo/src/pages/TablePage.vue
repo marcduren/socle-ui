@@ -1,6 +1,17 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { SocleCell, SocleInput, SocleRow, SocleTable, sortRows, type TableColumn, type TableSort } from 'socle-ui'
+import {
+  SocleCell,
+  SocleInput,
+  SocleRow,
+  SocleSelect,
+  SocleTable,
+  filterRows,
+  sortRows,
+  sumColumn,
+  type TableColumn,
+  type TableSort,
+} from 'socle-ui'
 import { card } from '../shared'
 
 interface Order {
@@ -37,12 +48,23 @@ const dense = ref(false)
 const wrapNotes = ref(false)
 const selected = ref(new Set<number>([3]))
 
-const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-const rows = computed(() => {
-  const q = normalize(query.value.trim())
-  const filtered = q ? orders.filter((o) => normalize(`${o.ref} ${o.client}`).includes(q)) : orders
-  return sortRows(filtered, columns, sort.value)
-})
+/* Taille du texte : le token --socle-table-font-size, posé sur ce seul tableau. */
+const fontSizes = [
+  { value: 'xs', label: 'Petite (text-xs)' },
+  { value: 'sm', label: 'Normale (text-sm, défaut)' },
+  { value: 'base', label: 'Grande (text-base)' },
+]
+const fontSize = ref<string | null>('sm')
+const tableStyle = computed(() =>
+  fontSize.value && fontSize.value !== 'sm'
+    ? { '--socle-table-font-size': `var(--text-${fontSize.value})` }
+    : undefined,
+)
+
+/* Filtrer, puis trier ; le total suit la recherche. */
+const filtered = computed(() => filterRows(orders, columns, query.value, ['ref', 'client']))
+const rows = computed(() => sortRows(filtered.value, columns, sort.value))
+const total = computed(() => sumColumn(filtered.value, columns, 'amount'))
 
 function toggle(id: number) {
   const next = new Set(selected.value)
@@ -61,8 +83,19 @@ const formatDate = (iso: string) => {
 <template>
   <section :class="card">
     <div class="mb-4 flex flex-wrap items-end justify-between gap-4">
-      <div class="w-64">
-        <SocleInput v-model="query" type="search" label="Filtrer" placeholder="Référence ou client" />
+      <div class="flex flex-wrap items-end gap-4">
+        <div class="w-80">
+          <SocleInput
+            v-model="query"
+            type="search"
+            label="Filtrer"
+            placeholder="Référence ou client"
+            hint="filterRows() : casse et accents ignorés (« elise »)"
+          />
+        </div>
+        <div class="w-60">
+          <SocleSelect v-model="fontSize" label="Taille du texte" :options="fontSizes" hint="--socle-table-font-size" />
+        </div>
       </div>
       <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-socle-text-muted">
         <label class="flex items-center gap-2">
@@ -86,6 +119,7 @@ const formatDate = (iso: string) => {
       :columns="columns"
       :striped="striped"
       :dense="dense"
+      :style="tableStyle"
       caption="Commandes"
       storage-key="socle-demo-table-widths"
     >
@@ -113,6 +147,14 @@ const formatDate = (iso: string) => {
 
       <template #empty>Aucune commande ne correspond à « {{ query }} ».</template>
     </SocleTable>
+
+    <p class="mt-2 flex justify-between gap-4 text-sm text-socle-text-muted" aria-live="polite">
+      <span>{{ filtered.length }} commande{{ filtered.length > 1 ? 's' : '' }} sur {{ orders.length }}</span>
+      <span>
+        Total <span class="text-socle-text-subtle">(sumColumn)</span> :
+        <strong class="font-medium tabular-nums text-socle-text">{{ amountFormat.format(total) }}</strong>
+      </span>
+    </p>
 
     <div class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
       <div>

@@ -221,10 +221,11 @@ L'apparence des composants passe par des tokens sémantiques : des variables CSS
 | `--socle-color-backdrop` | `rgb(15 23 42 / 0.4)` | Fond derrière un dialogue modal |
 | `--socle-radius` | `0.5rem` | Arrondi des champs, listes et popovers |
 | `--socle-button-radius` | `--socle-radius` × 0,75 | Arrondi des boutons `socle-button*` (ex. `9999px` pour des boutons en pilule) |
+| `--socle-table-font-size` | `text-sm` | Taille du texte de `SocleTable` et `SocleHeadRow` (ex. `var(--text-xs)`) ; l'interligne suit |
 
 Les autres arrondis dérivent de `--socle-radius` : × 0,75 pour les petits éléments (options, boutons, onglets), sauf si `--socle-button-radius` est défini pour les boutons, × 1,5 pour les grandes boîtes (dialogue, calendrier). Un seul réglage suffit donc à rendre l'ensemble plus carré ou plus rond.
 
-Les tokens sont aussi exposés comme couleurs et arrondis Tailwind, pour habiller vos propres éléments dans le même style : `bg-socle-accent`, `text-socle-text-muted`, `border-socle-border`, `ring-socle-accent/50`, `rounded-socle`, `rounded-socle-sm`, `rounded-socle-lg`, `rounded-socle-button`… Ces utilitaires lisent la variable là où ils s'appliquent : une surcharge posée sur un élément vaut pour tout ce qu'il contient.
+Les tokens sont aussi exposés comme couleurs et arrondis Tailwind, pour habiller vos propres éléments dans le même style : `bg-socle-accent`, `text-socle-text-muted`, `border-socle-border`, `ring-socle-accent/50`, `rounded-socle`, `rounded-socle-sm`, `rounded-socle-lg`, `rounded-socle-button`, `text-socle-table`… Ces utilitaires lisent la variable là où ils s'appliquent : une surcharge posée sur un élément vaut pour tout ce qu'il contient.
 
 Vérifiez les contrastes quand vous changez une couleur : `--socle-color-accent-text` et `--socle-color-text-subtle` servent à du petit texte (ratio de 4,5:1 minimum sur `--socle-color-surface`), et `--socle-color-on-accent` doit rester lisible sur `--socle-color-accent`.
 
@@ -243,7 +244,7 @@ SocleTable.vue        Tableau complet (conteneur, en-têtes, corps, état vide)
 SocleRow.vue          Ligne du corps d'un tableau
 SocleCell.vue         Cellule d'un tableau, alignée selon sa colonne
 SocleHeadRow.vue      Ligne d'en-têtes de tableau, redimensionnables et triables
-table.ts              Types des colonnes, fonction de tri sortRows(), contexte des tableaux
+table.ts              Types des colonnes, fonctions sortRows(), filterRows(), sumColumn(), contexte des tableaux
 tailwind.css          Point d'entrée Tailwind : @source des composants, tokens --socle-*, utilitaires socle-field-box et socle-button*
 socle.css             Styles globaux en CSS pur (animations, ancrage), importé par tailwind.css dans la couche components
 classes.ts            fieldBoxClass(), déprécié (remplacé par socle-field-box)
