@@ -4,6 +4,17 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Retiré
+
+- Les tableaux quittent socle-ui pour un paquet à part, [socle-ui-table](https://github.com/marcduren/socle-ui-table), qui les reprend à l'identique (0.1.0) : `SocleTable`, `SocleHeadRow`, `SocleRow`, `SocleCell`, l'alias déprécié `SocleTableHead`, `sortRows()`, `filterRows()`, `sumColumn()`, les types `TableColumn`, `TableSort`, `SortDirection`, `ColumnType`, `CellAlign`, l'export `socle-ui/table`, la documentation (`docs/SocleTable.md`, `docs/SocleHeadRow.md`) et la page « Tableau » de la démo.
+- `tailwind.css` ne définit plus `text-socle-table` (token `--socle-table-font-size`), ni `socle.css` la classe `socle-table-resizing` : socle-ui-table les apporte avec son propre `tailwind.css`.
+
+### Migration
+
+Installer socle-ui-table, ajouter `@import "socle-ui-table/tailwind.css";` après `@import "socle-ui/tailwind.css";`, et importer les tableaux depuis `socle-ui-table` au lieu de `socle-ui` (`socle-ui/table` devient `socle-ui-table/table`). Le guide [INTEGRATION.md de socle-ui-table](https://github.com/marcduren/socle-ui-table/blob/master/INTEGRATION.md#7-migrer-depuis-les-tableaux-de-socle-ui) détaille chaque import.
+
 ## [0.8.0] - 2026-12-01
 
 ### Ajouté

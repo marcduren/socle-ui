@@ -9,7 +9,6 @@ import ButtonsPage from './pages/ButtonsPage.vue'
 import DialogsPage from './pages/DialogsPage.vue'
 import FormPage from './pages/FormPage.vue'
 import PopoversPage from './pages/PopoversPage.vue'
-import TablePage from './pages/TablePage.vue'
 import TabsPage from './pages/TabsPage.vue'
 import { SocleSelect } from 'socle-ui'
 import { accentOptions, appearance, motionOptions, radiusOptions, themeOptions } from './theme'
@@ -59,14 +58,6 @@ const pages: Page[] = [
     intro: "Flèches, Début / Fin pour changer d'onglet. Cherchez « Colissimo » avec Ctrl+F : l'onglet Livraison s'ouvre tout seul (hidden=\"until-found\").",
     component: TabsPage,
     icon: 'M3.5 16.5v-10h5v-3h8v13z M8.5 6.5h8',
-  },
-  {
-    path: 'tableau',
-    docs: ['SocleTable', 'SocleHeadRow'],
-    label: 'Tableau',
-    intro: "Cliquez sur un en-tête pour trier ; faites glisser le bord droit d'un en-tête pour redimensionner la colonne (double-clic : largeur initiale). Au clavier : Tab jusqu'à la poignée, puis ← / →.",
-    component: TablePage,
-    icon: 'M3.5 4.5h13v11h-13z M3.5 8.5h13 M8.5 8.5v7',
   },
   {
     path: 'dialogues',

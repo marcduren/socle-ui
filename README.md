@@ -12,9 +12,9 @@ Composants Vue 3 accessibles, bâtis sur les éléments natifs du navigateur : `
 | [`SocleDialog`](docs/SocleDialog.md) | Boîte de dialogue déplaçable, modale ou non |
 | [`SoclePopover`](docs/SoclePopover.md) | Panneau flottant ancré à un bouton (menu, aide, petit formulaire) |
 | [`SocleTabs`](docs/SocleTabs.md) | Onglets accessibles, trouvables par la recherche du navigateur |
-| [`SocleTable`, `SocleRow`, `SocleCell`](docs/SocleTable.md) | Tableau complet : en-têtes triables et redimensionnables, lignes, cellules alignées selon la colonne |
-| [`SocleHeadRow`](docs/SocleHeadRow.md) | Ligne d'en-têtes de tableau : colonnes redimensionnables et triables |
 | [`SocleField`](docs/SocleField.md) | Habillage commun d'un champ : label, aide, erreur |
+
+Les tableaux (`SocleTable`, `SocleRow`, `SocleCell`, `SocleHeadRow`, `sortRows()`, `filterRows()`, `sumColumn()`) sont désormais dans un paquet à part, [socle-ui-table](https://github.com/marcduren/socle-ui-table).
 
 La documentation de chaque composant (props, v-model, slots, clavier) est dans son propre fichier, dans le dossier [`docs/`](docs/).
 
@@ -64,7 +64,7 @@ La feuille `socle.css` (animations, ancrage) est importée par `tailwind.css`, d
 
 ## Démo
 
-Le dossier `demo/` contient une application Vite + Vue 3 + Tailwind CSS v4 qui utilise tous les composants, une page par famille avec une barre latérale de navigation (`demo/src/pages/`) : formulaire avec validation, affichage du `v-model` et des données envoyées, boutons (variantes, icônes, tailles, arrondi, désactivation), tableau triable aux colonnes redimensionnables, popovers (placements, menu, filtres persistants), onglets horizontaux et verticaux, boîtes de dialogue modale, non modale et de confirmation.
+Le dossier `demo/` contient une application Vite + Vue 3 + Tailwind CSS v4 qui utilise tous les composants, une page par famille avec une barre latérale de navigation (`demo/src/pages/`) : formulaire avec validation, affichage du `v-model` et des données envoyées, boutons (variantes, icônes, tailles, arrondi, désactivation), popovers (placements, menu, filtres persistants), onglets horizontaux et verticaux, boîtes de dialogue modale, non modale et de confirmation.
 
 Le bloc « Apparence » de la barre latérale montre les [tokens sémantiques](#personnalisation) à l'œuvre : thème clair ou sombre, couleur d'accent et arrondi se règlent en direct. Chaque réglage redéfinit des variables `--socle-*` dans `demo/src/style.css`, et la démo elle-même n'utilise que ces tokens (`bg-socle-surface`, `text-socle-text-muted`, `rounded-socle`…). Le réglage « Animations » simule en plus `prefers-reduced-motion: reduce`, pour voir les composants sans transition sans changer les réglages du système.
 
@@ -118,7 +118,7 @@ Point d'entrée Tailwind du paquet, à importer dans la feuille CSS de l'applica
 
 Contient ce qui ne s'exprime pas en utilitaires Tailwind : les animations d'ouverture et de fermeture, le `::backdrop` du dialogue et le CSS Anchor Positioning des popovers. Chaque composant qui en a besoin l'importe, et le bundler ne l'inclut qu'une fois.
 
-Ces styles sont globaux, d'où le préfixe `socle-` sur tous les sélecteurs : `.socle-dialog`, `.socle-select-trigger`, `.socle-select-listbox`, `.socle-datepicker-trigger`, `.socle-datepicker-popover`, `.socle-popover`, `.socle-popover-body`, `.socle-popover-arrow`, `.socle-table-resizing` (posée sur `<html>` pendant un redimensionnement de colonne), et la variable `--socle-anchor`.
+Ces styles sont globaux, d'où le préfixe `socle-` sur tous les sélecteurs : `.socle-dialog`, `.socle-select-trigger`, `.socle-select-listbox`, `.socle-datepicker-trigger`, `.socle-datepicker-popover`, `.socle-popover`, `.socle-popover-body`, `.socle-popover-arrow`, et la variable `--socle-anchor`.
 
 Les animations sont désactivées quand l'utilisateur a demandé à réduire les animations (`prefers-reduced-motion`).
 
@@ -221,11 +221,10 @@ L'apparence des composants passe par des tokens sémantiques : des variables CSS
 | `--socle-color-backdrop` | `rgb(15 23 42 / 0.4)` | Fond derrière un dialogue modal |
 | `--socle-radius` | `0.5rem` | Arrondi des champs, listes et popovers |
 | `--socle-button-radius` | `--socle-radius` × 0,75 | Arrondi des boutons `socle-button*` (ex. `9999px` pour des boutons en pilule) |
-| `--socle-table-font-size` | `text-sm` | Taille du texte de `SocleTable` et `SocleHeadRow` (ex. `var(--text-xs)`) ; l'interligne suit |
 
 Les autres arrondis dérivent de `--socle-radius` : × 0,75 pour les petits éléments (options, boutons, onglets), sauf si `--socle-button-radius` est défini pour les boutons, × 1,5 pour les grandes boîtes (dialogue, calendrier). Un seul réglage suffit donc à rendre l'ensemble plus carré ou plus rond.
 
-Les tokens sont aussi exposés comme couleurs et arrondis Tailwind, pour habiller vos propres éléments dans le même style : `bg-socle-accent`, `text-socle-text-muted`, `border-socle-border`, `ring-socle-accent/50`, `rounded-socle`, `rounded-socle-sm`, `rounded-socle-lg`, `rounded-socle-button`, `text-socle-table`… Ces utilitaires lisent la variable là où ils s'appliquent : une surcharge posée sur un élément vaut pour tout ce qu'il contient.
+Les tokens sont aussi exposés comme couleurs et arrondis Tailwind, pour habiller vos propres éléments dans le même style : `bg-socle-accent`, `text-socle-text-muted`, `border-socle-border`, `ring-socle-accent/50`, `rounded-socle`, `rounded-socle-sm`, `rounded-socle-lg`, `rounded-socle-button`… Ces utilitaires lisent la variable là où ils s'appliquent : une surcharge posée sur un élément vaut pour tout ce qu'il contient.
 
 Vérifiez les contrastes quand vous changez une couleur : `--socle-color-accent-text` et `--socle-color-text-subtle` servent à du petit texte (ratio de 4,5:1 minimum sur `--socle-color-surface`), et `--socle-color-on-accent` doit rester lisible sur `--socle-color-accent`.
 
@@ -240,11 +239,6 @@ SocleDatePicker.vue
 SocleDialog.vue
 SoclePopover.vue      Panneau flottant ancré (popover + anchor positioning)
 SocleTabs.vue         Onglets (tablist / tabpanel)
-SocleTable.vue        Tableau complet (conteneur, en-têtes, corps, état vide)
-SocleRow.vue          Ligne du corps d'un tableau
-SocleCell.vue         Cellule d'un tableau, alignée selon sa colonne
-SocleHeadRow.vue      Ligne d'en-têtes de tableau, redimensionnables et triables
-table.ts              Types des colonnes, fonctions sortRows(), filterRows(), sumColumn(), contexte des tableaux
 tailwind.css          Point d'entrée Tailwind : @source des composants, tokens --socle-*, utilitaires socle-field-box et socle-button*
 socle.css             Styles globaux en CSS pur (animations, ancrage), importé par tailwind.css dans la couche components
 classes.ts            fieldBoxClass(), déprécié (remplacé par socle-field-box)
