@@ -124,6 +124,63 @@ export function sortRows<R>(
   return keyed.map((k) => k.row)
 }
 
+/**
+ * Filtre les lignes selon un texte de recherche.
+ * Par défaut, cherche dans les colonnes indiquées (ou toutes les colonnes si omis).
+ */
+export function filterRows<R>(
+  rows: readonly R[],
+  columns: readonly TableColumn<R>[],
+  query: string,
+  columnNames?: readonly string[],
+  locale = 'fr-FR',
+): R[] {
+  const q = query.trim().toLocaleLowerCase(locale)
+  if (!q) return rows.slice()
+
+  const targets = columnNames?.length
+    ? columns.filter((c) => columnNames.includes(c.name))
+    : columns
+
+  const normalize = (v: unknown) =>
+    v == null
+      ? ''
+      : String(v)
+          .normalize('NFD')
+          .replace(/\p{Diacritic}/gu, '')
+          .toLocaleLowerCase(locale)
+
+  const needle = normalize(q)
+
+  return rows.filter((row) =>
+    targets.some((col) => {
+      const read = col.value ?? ((r: R) => (r as Record<string, unknown>)[col.name])
+      return normalize(read(row)).includes(needle)
+    }),
+  )
+}
+
+/**
+ * Calcule la somme numérique des valeurs d'une colonne sur les lignes fournies.
+ * Ignore les valeurs vides ou non numériques.
+ */
+export function sumColumn<R>(
+  rows: readonly R[],
+  columns: readonly TableColumn<R>[],
+  columnName: string,
+): number {
+  const column = columns.find((c) => c.name === columnName)
+  if (!column) return 0
+
+  const read = column.value ?? ((row: R) => (row as Record<string, unknown>)[column.name])
+
+  let total = 0
+  for (const row of rows) {
+    const n = toNumber(read(row))
+    if (!Number.isNaN(n)) total += n
+  }
+  return total
+}
 /* ---------- Contexte partagé par SocleTable avec SocleRow et SocleCell ---------- */
 
 /** Ce que SocleTable transmet à ses lignes et cellules (provide / inject). Interne. */

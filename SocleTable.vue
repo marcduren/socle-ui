@@ -19,6 +19,8 @@
   - caption : titre du tableau, lu par les lecteurs d'écran (visible avec caption-visible).
   - Aspect : striped (une ligne sur deux teintée), hover (survol des lignes, actif par défaut),
              dense (cellules resserrées).
+  - Taille du texte : token --socle-table-font-size (défaut text-sm), sur :root ou sur le tableau :
+      <SocleTable style="--socle-table-font-size: var(--text-xs)" … />
   - Slot empty : affiché sur toute la largeur quand le slot par défaut ne rend aucune ligne.
 -->
 <script setup lang="ts" generic="R">
@@ -97,7 +99,7 @@ const hasCaption = computed(() => !!props.caption || !!slots.caption)
 
 <template>
   <div class="overflow-x-auto rounded-socle border border-socle-border-subtle bg-socle-surface">
-    <table class="border-collapse text-sm text-socle-text">
+    <table class="border-collapse text-socle-table text-socle-text">
       <caption
         v-if="hasCaption"
         :class="
