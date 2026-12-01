@@ -11,6 +11,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 - `filterRows(rows, columns, query, columnNames?, locale?)`, exportée par `socle-ui` : filtre les lignes d'un tableau selon un texte de recherche. La recherche ignore la casse, les accents et les espaces en début et en fin. Elle porte sur les colonnes nommées dans `columnNames`, ou sur toutes les colonnes sans ce paramètre, et lit la valeur comme `sortRows()` (`column.value`, sinon `row[name]`). Une recherche vide renvoie toutes les lignes. La fonction renvoie un nouveau tableau.
 - `sumColumn(rows, columns, columnName)`, exportée par `socle-ui` : somme des valeurs d'une colonne, pour une ligne de total par exemple. Les nombres écrits en texte sont pris en compte (`"1 234,5"`), et les valeurs vides ou non numériques sont ignorées. Une colonne inconnue donne `0`. Voir [Recherche et total](docs/SocleTable.md#recherche-et-total--filterrows-sumcolumn).
 - Token `--socle-table-font-size` : taille du texte de `SocleTable` (cellules, en-têtes, titre) et de `SocleHeadRow`, par défaut `text-sm`. Il se pose sur `:root` ou sur un seul tableau (`style="--socle-table-font-size: var(--text-xs)"`) ; l'interligne suit la taille. Exposé à Tailwind comme `text-socle-table`.
+- Démo, page « Tableau » : le filtre utilise `filterRows()`, un total des montants filtrés (`sumColumn()`) s'affiche sous le tableau, et un choix « Taille du texte » règle `--socle-table-font-size` sur ce seul tableau.
 
 ## [0.7.1] - 2026-11-30
 
