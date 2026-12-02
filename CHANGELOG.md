@@ -4,6 +4,12 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Ajouté
+
+- `SocleSelect` : slot `prefix`, affiché dans le bouton avant le libellé, comme celui de `SocleInput`. Il reçoit `{ option }`, l'option choisie (ou `null`), pour afficher une icône qui suit la valeur.
+
 ## [0.9.0] - 2026-12-01
 
 ### Retiré

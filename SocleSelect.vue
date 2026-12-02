@@ -21,6 +21,8 @@
              :options="[{ label: 'Europe', options: [...] }, { label: 'Afrique', options: [...] }]"
   - required : astérisque sur le label + aria-required. La validation reste à faire côté appelant
                (un <input type="hidden"> n'est jamais validé par le navigateur).
+  - Slots    : `prefix` ({ option }) dans le bouton, avant le libellé (icône, drapeau de l'option choisie) ;
+               `option` ({ option, selected }) pour le rendu d'une option dans la liste.
 -->
 <script setup lang="ts" generic="T extends string | number">
 import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch, computed } from 'vue'
@@ -65,6 +67,8 @@ const props = withDefaults(
 const model = defineModel<T | null>({ default: null })
 
 defineSlots<{
+  /** Contenu décoratif dans le bouton, avant le libellé. `option` : l'option choisie, ou null. */
+  prefix?(props: { option: SelectOption<T> | null }): unknown
   option?(props: { option: SelectOption<T>; selected: boolean }): unknown
 }>()
 
@@ -321,7 +325,11 @@ watch(activeIndex, async (i) => {
       @keydown="onKeydown"
       @keyup.space.prevent
     >
-      <span class="truncate" :class="{ 'text-socle-placeholder': !selected }">
+      <!-- Dans un <button> : contenu décoratif seulement (pas de lien ni de bouton) -->
+      <span v-if="$slots.prefix" class="flex shrink-0 items-center text-socle-text-subtle">
+        <slot name="prefix" :option="selected" />
+      </span>
+      <span class="min-w-0 flex-1 truncate" :class="{ 'text-socle-placeholder': !selected }">
         {{ selected?.label ?? placeholder }}
       </span>
       <svg
