@@ -77,6 +77,7 @@ Les intitulés ne se sélectionnent pas : la navigation au clavier (flèches, `D
 
 | Slot | Props | Description |
 | --- | --- | --- |
+| `prefix` | `{ option }` | Contenu affiché dans le bouton, avant le libellé (icône…). `option` est l'option choisie, ou `null`. Le slot est dans un `<button>` : pas de lien ni de bouton à l'intérieur. |
 | `option` | `{ option, selected }` | Rendu personnalisé d'une option dans la liste. |
 
 ```vue
@@ -84,6 +85,14 @@ Les intitulés ne se sélectionnent pas : la navigation au clavier (flèches, `D
   <template #option="{ option }">
     <span class="truncate">{{ option.label }}</span>
     <span class="text-xs opacity-70">#{{ option.value }}</span>
+  </template>
+</SocleSelect>
+```
+
+```vue
+<SocleSelect v-model="priority" label="Priorité" :options="priorities">
+  <template #prefix="{ option }">
+    <FlagIcon :priority="option?.value" class="size-4" aria-hidden="true" />
   </template>
 </SocleSelect>
 ```

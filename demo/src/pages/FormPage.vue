@@ -125,6 +125,12 @@ const model = computed(() => JSON.stringify(form, null, 2))
           :options="priorities"
           :disabled="disabled"
         >
+          <template #prefix="{ option }">
+            <svg class="size-4" :class="option && option.value >= 3 ? 'text-amber-500' : ''" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 17.5v-14" />
+              <path d="M4.5 3.5h10l-2 3.5 2 3.5h-10" />
+            </svg>
+          </template>
           <template #option="{ option, selected }">
             <span class="truncate">{{ option.label }}</span>
             <span class="flex gap-0.5" :class="selected ? 'text-socle-on-accent' : 'text-amber-500'" aria-hidden="true">
