@@ -6,6 +6,7 @@ import { card, countries, form, maxBirthday } from '../shared'
 const modalOpen = ref(false)
 const panelOpen = ref(false)
 const confirmOpen = ref(false)
+const longOpen = ref(false)
 const lastAction = ref('')
 
 function confirm(answer: string) {
@@ -24,6 +25,7 @@ const model = computed(() => JSON.stringify({ name: form.name, country: form.cou
         {{ panelOpen ? 'Fermer' : 'Ouvrir' }} le panneau non modal
       </button>
       <button type="button" class="socle-button" @click="confirmOpen = true">Confirmation</button>
+      <button type="button" class="socle-button" @click="longOpen = true">Contenu long</button>
       <span v-if="lastAction" class="text-sm text-socle-text-muted">Dernière réponse : <strong>{{ lastAction }}</strong></span>
     </div>
 
@@ -70,6 +72,19 @@ const model = computed(() => JSON.stringify({ name: form.name, country: form.cou
     <template #footer>
       <button type="button" class="socle-button" @click="confirm('Annuler')">Annuler</button>
       <button type="button" class="socle-button-danger" @click="confirm('Supprimer')">Supprimer</button>
+    </template>
+  </SocleDialog>
+
+  <SocleDialog v-model="longOpen" title="Conditions générales" max-height="24rem">
+    <p class="text-sm text-socle-text-muted">
+      <code>max-height="24rem"</code> : au-delà, seul le contenu défile ; le titre et le pied restent visibles.
+    </p>
+    <p v-for="n in 12" :key="n" class="mt-3 text-sm">
+      Article {{ n }}. Le présent article précise les modalités d'utilisation du service et les engagements
+      réciproques des parties, dans les limites prévues par la réglementation en vigueur.
+    </p>
+    <template #footer>
+      <button type="button" class="socle-button-primary" @click="longOpen = false">J'ai lu</button>
     </template>
   </SocleDialog>
 </template>

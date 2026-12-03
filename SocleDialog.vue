@@ -40,9 +40,11 @@ const props = withDefaults(
     closeOnBackdrop?: boolean
     /** Largeur CSS de la boîte (plafonnée à la largeur de la fenêtre). */
     width?: string
+    /** Hauteur maximale CSS de la boîte (plafonnée à la hauteur de la fenêtre) ; au-delà, le contenu défile. */
+    maxHeight?: string
     labels?: Partial<Labels>
   }>(),
-  { modal: true, closeOnBackdrop: true, width: '28rem' },
+  { modal: true, closeOnBackdrop: true, width: '28rem', maxHeight: '40rem' },
 )
 
 const open = defineModel<boolean>({ default: false })
@@ -202,10 +204,11 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
     ref="dialog"
     :aria-labelledby="title || $slots.title ? titleId : undefined"
     :class="!modal && 'fixed inset-0 z-50'"
-    class="socle-dialog m-auto max-h-[min(40rem,calc(100dvh-2rem))] flex-col rounded-socle-lg border border-socle-border-subtle bg-socle-surface p-0 text-socle-text shadow-xl open:flex"
+    class="socle-dialog m-auto flex-col rounded-socle-lg border border-socle-border-subtle bg-socle-surface p-0 text-socle-text shadow-xl open:flex"
     :style="{
       width,
       maxWidth: 'calc(100vw - 2rem)',
+      maxHeight: `min(${maxHeight}, calc(100dvh - 2rem))`,
       translate: `${pos.x}px ${pos.y}px`,
     }"
     @close="onClose"

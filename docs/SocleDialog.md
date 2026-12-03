@@ -22,6 +22,7 @@ Boîte de dialogue basée sur l'élément natif `<dialog>`. On la déplace en fa
 | `modal` | `boolean` | `true` | `true` : fond assombri, reste de la page inerte, focus piégé dans la boîte. `false` : la page reste utilisable. |
 | `closeOnBackdrop` | `boolean` | `true` | En mode modal, un clic sur le fond assombri ferme la boîte. |
 | `width` | `string` | `'28rem'` | Largeur CSS de la boîte, plafonnée à la largeur de la fenêtre. |
+| `maxHeight` | `string` | `'40rem'` | Hauteur maximale CSS de la boîte, plafonnée à la hauteur de la fenêtre (moins 2rem). La boîte prend la hauteur de son contenu jusqu'à cette limite ; au-delà, seul le contenu défile, le titre et le pied restent visibles. |
 | `labels` | `Partial<{ close: string }>` | | Libellé du bouton de fermeture (défaut : « Fermer »). |
 
 ## v-model

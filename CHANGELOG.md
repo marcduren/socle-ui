@@ -9,6 +9,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 ### Ajouté
 
 - Utilitaire `socle-button-link` : bouton d'action discrète en apparence de lien (sans bordure ni fond, texte `--socle-color-accent-text`, souligné au survol). Même hauteur que les autres `socle-button*`, mêmes états de focus et de désactivation. Voir [`socle-button`](README.md#socle-button-socle-button-primary-socle-button-danger).
+- `SocleDialog` : prop `maxHeight` (chaîne CSS, par défaut `'40rem'`), hauteur maximale de la boîte, toujours plafonnée à la hauteur de la fenêtre moins 2rem. Au-delà, le contenu défile entre le titre et le pied. Le comportement par défaut ne change pas.
 
 ## [0.10.0] - 2026-12-02
 
