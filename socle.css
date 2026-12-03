@@ -6,6 +6,17 @@
   Importé par chaque composant (le bundler ne l'inclut qu'une fois).
 */
 
+/* ===================== SocleField ===================== */
+
+/*
+  Largeur par défaut des champs (SocleInput, SocleSelect, SocleDatePicker…).
+  Ici plutôt qu'un `w-full` dans le composant : dans la couche `components`, elle cède
+  à un utilitaire posé par l'application (<SocleDatePicker class="w-80">).
+*/
+.socle-field {
+  width: 100%;
+}
+
 /* ===================== SocleDialog ===================== */
 
 /*

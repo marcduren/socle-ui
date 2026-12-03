@@ -4,6 +4,12 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Corrigé
+
+- `SocleInput`, `SocleSelect`, `SocleDatePicker` : une classe de largeur posée sur le composant (`<SocleDatePicker class="w-80">`) est de nouveau respectée. Le `w-full` codé en dur sur le conteneur de `SocleField` l'emportait ; la largeur par défaut (100 %) passe dans `socle.css` (classe `socle-field`, couche `components`), sous les utilitaires de l'application.
+
 ## [0.11.0] - 2026-12-03
 
 ### Ajouté

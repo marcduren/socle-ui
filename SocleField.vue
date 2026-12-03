@@ -50,7 +50,7 @@ defineExpose({ root })
 </script>
 
 <template>
-  <div ref="root" class="w-full">
+  <div ref="root" class="socle-field">
     <label
       v-if="label"
       :id="labelId"
