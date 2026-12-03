@@ -4,6 +4,12 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Corrigé
+
+- `SocleInput`, `SocleSelect`, `SocleDatePicker` : une classe d'arrondi posée sur le composant (`<SocleInput class="rounded-full">`) s'applique au cadre du champ. Elle arrivait sur le conteneur extérieur (libellé, cadre, message), sans effet visible. Le conteneur porte désormais l'arrondi par défaut (`--socle-radius`, couche `components`) et le cadre `socle-field-box` en hérite.
+
 ## [0.11.1] - 2026-12-03
 
 ### Corrigé

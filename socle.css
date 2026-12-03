@@ -9,12 +9,15 @@
 /* ===================== SocleField ===================== */
 
 /*
-  Largeur par défaut des champs (SocleInput, SocleSelect, SocleDatePicker…).
-  Ici plutôt qu'un `w-full` dans le composant : dans la couche `components`, elle cède
-  à un utilitaire posé par l'application (<SocleDatePicker class="w-80">).
+  Largeur et arrondi par défaut des champs (SocleInput, SocleSelect, SocleDatePicker…).
+  Ici plutôt qu'en utilitaires dans le composant : dans la couche `components`, ils cèdent
+  à un utilitaire posé par l'application (<SocleDatePicker class="w-80">, <SocleInput class="rounded-full">).
+  L'arrondi est sans effet visible sur ce conteneur : le cadre (socle-field-box), son enfant
+  direct, en hérite (voir tailwind.css).
 */
 .socle-field {
   width: 100%;
+  border-radius: var(--socle-radius);
 }
 
 /* ===================== SocleDialog ===================== */

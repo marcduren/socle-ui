@@ -108,10 +108,18 @@
               l'élément focalisé (un <input>) ;
   - erreur  : aria-invalid="true" sur le cadre ou sur un enfant direct ;
   - désactivé (pas d'effet de survol) : le cadre ou un enfant direct est :disabled.
+  Dans un composant Socle, l'arrondi est celui du conteneur (.socle-field) : une classe
+  rounded-* posée sur le composant s'applique donc au cadre.
   Le focus l'emporte sur le survol ; l'erreur garde sa couleur au survol.
 */
 @utility socle-field-box {
   @apply rounded-socle border border-socle-border px-3 text-socle-text shadow-xs transition-colors;
+
+  /* Cadre d'un SocleInput / SocleSelect / SocleDatePicker : reprend l'arrondi du conteneur,
+     où l'application pose ses classes (<SocleInput class="rounded-full">). */
+  &:where(.socle-field > *) {
+    border-radius: inherit;
+  }
 
   @variant hover {
     /* Le focus est exclu ici : sans cela, cette règle (plus spécifique) l'emporterait. */
