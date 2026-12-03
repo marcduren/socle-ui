@@ -113,7 +113,7 @@ Dans la feuille CSS principale de l'application (par exemple `src/style.css`) :
 ```
 
 - `tailwind.css` contient le `@source` des composants, avec un chemin relatif au paquet : la ligne est la même quel que soit l'emplacement de la feuille CSS.
-- Il définit les utilitaires `socle-field-box` (le cadre des champs) et `socle-button`, `socle-button-primary`, `socle-button-danger` (les boutons). Il est compilé avec la feuille de l'application : ces utilitaires suivent donc le thème de l'application.
+- Il définit les utilitaires `socle-field-box` (le cadre des champs) et `socle-button`, `socle-button-primary`, `socle-button-danger`, `socle-button-link` (les boutons). Il est compilé avec la feuille de l'application : ces utilitaires suivent donc le thème de l'application.
 - **Cet import est obligatoire.** L'ancienne écriture, `@source "../node_modules/socle-ui";`, ne suffit plus : les classes des composants seraient générées, mais pas `socle-field-box`, et les champs s'afficheraient sans bordure.
 - Vérifiez que cette feuille est bien importée au démarrage, par exemple dans `src/main.ts` :
 

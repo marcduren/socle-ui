@@ -43,18 +43,21 @@ const note = 'mt-4 text-sm text-socle-text-muted'
         <button type="button" class="socle-button">Standard</button>
         <button type="button" class="socle-button-primary">Principal</button>
         <button type="button" class="socle-button-danger">Danger</button>
+        <button type="button" class="socle-button-link">Lien</button>
       </div>
       <div class="mt-3 flex flex-wrap items-center gap-3">
         <button type="button" class="socle-button" disabled>Standard</button>
         <button type="button" class="socle-button-primary" disabled>Principal</button>
         <button type="button" class="socle-button-danger" disabled>Danger</button>
+        <button type="button" class="socle-button-link" disabled>Lien</button>
       </div>
       <p :class="note">
         Deuxième ligne : <code>disabled</code>. Passez au clavier (Tab) pour voir l'anneau de focus, rouge sur le bouton danger.
       </p>
       <pre :class="[code, 'mt-4']">{{ `<button type="button" class="socle-button">Standard</button>
 <button type="submit" class="socle-button-primary">Principal</button>
-<button type="button" class="socle-button-danger">Danger</button>` }}</pre>
+<button type="button" class="socle-button-danger">Danger</button>
+<button type="button" class="socle-button-link">Lien</button>` }}</pre>
     </section>
 
     <!-- ===================== Icônes ===================== -->
@@ -159,13 +162,14 @@ const note = 'mt-4 text-sm text-socle-text-muted'
       <div class="rounded-socle border border-socle-border-subtle">
         <p class="p-4 text-sm text-socle-text-muted">Supprimer la commande CMD-2026-0042 ? Cette action est définitive.</p>
         <div class="flex flex-wrap justify-end gap-2 border-t border-socle-border-subtle bg-socle-surface-muted px-4 py-3">
+          <button type="button" class="socle-button-link mr-auto">Voir la commande</button>
           <button type="button" class="socle-button">Annuler</button>
           <button type="button" class="socle-button-danger">Supprimer</button>
         </div>
       </div>
       <p :class="note">
-        Les trois variantes ont la même hauteur (les boutons pleins ont une bordure de la couleur de leur fond) : elles
-        s'alignent côte à côte.
+        Les variantes ont la même hauteur (les boutons pleins ont une bordure de la couleur de leur fond, le lien une
+        bordure transparente) : elles s'alignent côte à côte.
       </p>
     </section>
   </div>

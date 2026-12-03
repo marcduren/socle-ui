@@ -4,6 +4,12 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Ajouté
+
+- Utilitaire `socle-button-link` : bouton d'action discrète en apparence de lien (sans bordure ni fond, texte `--socle-color-accent-text`, souligné au survol). Même hauteur que les autres `socle-button*`, mêmes états de focus et de désactivation. Voir [`socle-button`](README.md#socle-button-socle-button-primary-socle-button-danger).
+
 ## [0.10.0] - 2026-12-02
 
 ### Ajouté

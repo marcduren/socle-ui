@@ -112,7 +112,7 @@ Les textes internes sont en français par défaut. `SocleDialog` et `SocleDatePi
 
 ### `tailwind.css`
 
-Point d'entrée Tailwind du paquet, à importer dans la feuille CSS de l'application après `@import "tailwindcss";` (voir [Configuration de Tailwind](#configuration-de-tailwind)). Il déclare le `@source` des composants, les [tokens sémantiques](#personnalisation) les utilitaires [`socle-field-box`](#socle-field-box) et [`socle-button`](#socle-button-socle-button-primary-socle-button-danger). Comme il est compilé avec la feuille de l'application, c'est là que vont les styles calculés par Tailwind : `@utility`, `@apply` et `theme()` y utilisent le thème de l'application, y compris les valeurs redéfinies dans `@theme`.
+Point d'entrée Tailwind du paquet, à importer dans la feuille CSS de l'application après `@import "tailwindcss";` (voir [Configuration de Tailwind](#configuration-de-tailwind)). Il déclare le `@source` des composants, les [tokens sémantiques](#personnalisation) les utilitaires [`socle-field-box`](#socle-field-box) et [`socle-button*`](#socle-button-socle-button-primary-socle-button-danger). Comme il est compilé avec la feuille de l'application, c'est là que vont les styles calculés par Tailwind : `@utility`, `@apply` et `theme()` y utilisent le thème de l'application, y compris les valeurs redéfinies dans `@theme`.
 
 ### `socle.css`
 
@@ -156,6 +156,7 @@ Utilitaires définis dans `tailwind.css` : les boutons d'action, construits sur 
 <button type="button" class="socle-button">Annuler</button>
 <button type="submit" class="socle-button-primary">Enregistrer</button>
 <button type="button" class="socle-button-danger">Supprimer</button>
+<button type="button" class="socle-button-link">Voir le détail</button>
 ```
 
 | Classe | Usage | Apparence |
@@ -163,9 +164,11 @@ Utilitaires définis dans `tailwind.css` : les boutons d'action, construits sur 
 | `socle-button` | Action standard | Bordure, fond `--socle-color-surface`, texte `--socle-color-text-muted` ; fond `--socle-color-surface-hover` au survol. |
 | `socle-button-primary` | Action principale | Fond `--socle-color-accent`, texte `--socle-color-on-accent`. |
 | `socle-button-danger` | Action destructrice | Fond `--socle-color-danger`, texte `--socle-color-on-accent`. |
+| `socle-button-link` | Action discrète | Apparence de lien : sans bordure ni fond, texte `--socle-color-accent-text`, souligné au survol. |
 
-- Chaque classe est complète : elle s'utilise seule (`class="socle-button-primary"`, pas `class="socle-button socle-button-primary"`). Les trois ont la même hauteur et s'alignent côte à côte.
+- Chaque classe est complète : elle s'utilise seule (`class="socle-button-primary"`, pas `class="socle-button socle-button-primary"`). Toutes ont la même hauteur et s'alignent côte à côte. Pour placer `socle-button-link` dans une phrase, retirez son padding (`p-0`).
 - Focus clavier (`:focus-visible`) : anneau d'accent (de danger pour `socle-button-danger`), décalé sur les boutons pleins.
+- `socle-button-link` habille un `<button>` qui déclenche une action. Pour une navigation, utilisez un vrai lien `<a href>` : la classe s'y applique aussi.
 - Désactivé : `disabled`, ou `aria-disabled="true"` pour un bouton qui doit rester focalisable (ou un lien `<a>`). Opacité réduite, pas d'effet de survol, curseur `not-allowed`. Avec `aria-disabled`, bloquez vous-même le clic.
 - Le bouton est en `inline-flex` avec un `gap` : une icône se place directement à côté du texte.
 - Arrondi : `--socle-button-radius`, par défaut celui des petits éléments (`--socle-radius` × 0,75). Pour des boutons en pilule dans tout le projet : `:root { --socle-button-radius: 9999px; }`. Pour un seul bouton, `rounded-full` suffit.

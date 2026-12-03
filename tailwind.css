@@ -136,11 +136,13 @@
 }
 
 /*
-  socle-button, socle-button-primary, socle-button-danger — boutons d'action.
+  socle-button, socle-button-primary, socle-button-danger, socle-button-link — boutons d'action.
   Chaque classe est complète (à utiliser seule, pas en combinaison) :
   - socle-button          : bouton standard (bordure, fond de surface) ;
   - socle-button-primary  : action principale (fond d'accent) ;
-  - socle-button-danger   : action destructrice (fond de danger).
+  - socle-button-danger   : action destructrice (fond de danger) ;
+  - socle-button-link     : action discrète, en apparence de lien (texte d'accent, souligné
+                            au survol, sans bordure ni fond).
 
     <button type="button" class="socle-button">Annuler</button>
     <button type="submit" class="socle-button-primary">Enregistrer</button>
@@ -186,6 +188,22 @@
 
   &:not(:disabled, [aria-disabled="true"]):hover {
     @apply border-socle-danger/90 bg-socle-danger/90;
+  }
+
+  &:is(:disabled, [aria-disabled="true"]) {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
+
+/* Bordure transparente et même padding : même hauteur que les autres boutons, côte à côte.
+   Dans une phrase, retirer le padding (p-0) pour l'aligner sur le texte. */
+@utility socle-button-link {
+  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-socle-button px-3 py-1.5 text-sm font-medium whitespace-nowrap outline-none transition-colors select-none motion-reduce:transition-none;
+  @apply border border-transparent bg-transparent text-socle-accent-text underline-offset-4;
+  @apply focus-visible:ring-2 focus-visible:ring-socle-accent/50;
+
+  &:not(:disabled, [aria-disabled="true"]):hover {
+    @apply underline;
   }
 
   &:is(:disabled, [aria-disabled="true"]) {

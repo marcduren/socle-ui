@@ -39,7 +39,7 @@ const pages: Page[] = [
     path: 'boutons',
     docs: [{ label: 'socle-button', href: `${repoUrl}#socle-button-socle-button-primary-socle-button-danger` }],
     label: 'Boutons',
-    intro: 'Utilitaires socle-button, socle-button-primary et socle-button-danger : variantes, icônes, tailles, arrondi (--socle-button-radius) et désactivation.',
+    intro: 'Utilitaires socle-button, socle-button-primary, socle-button-danger et socle-button-link : variantes, icônes, tailles, arrondi (--socle-button-radius) et désactivation.',
     component: ButtonsPage,
     icon: 'M6.5 6.5h7a3.5 3.5 0 0 1 0 7h-7a3.5 3.5 0 0 1 0-7z M8 10h4',
   },
