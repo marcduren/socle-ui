@@ -4,11 +4,11 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
-## [Non publié]
+## [0.12.0] - 2026-12-04
 
 ### Ajouté
 
-- Export `version` (`import { version } from 'socle-ui'`) : la version du paquet sous forme de chaîne (`'0.11.2'`), pour l'afficher ou la journaliser.
+- Export `version` (`import { version } from 'socle-ui'`) : la version du paquet sous forme de chaîne (`'0.12.0'`), pour l'afficher ou la journaliser.
 
 ## [0.11.2] - 2026-12-03
 
