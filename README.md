@@ -49,6 +49,12 @@ Chaque composant peut aussi être importé seul :
 import SocleSelect from 'socle-ui/SocleSelect.vue'
 ```
 
+La version du paquet est exportée sous forme de chaîne, pour l'afficher ou la journaliser :
+
+```ts
+import { version } from 'socle-ui'  // '0.11.2'
+```
+
 ### Configuration de Tailwind
 
 Tailwind v4 ignore `node_modules` lors de la détection automatique des sources. Il faut donc lui faire analyser le paquet, sinon les classes utilisées par les composants ne sont pas générées. Dans la feuille CSS principale de l'application :
@@ -234,7 +240,7 @@ Vérifiez les contrastes quand vous changez une couleur : `--socle-color-accent-
 ## Organisation du projet
 
 ```
-index.ts              Point d'entrée : exporte tous les composants
+index.ts              Point d'entrée : exporte tous les composants et la version
 SocleField.vue        Habillage commun des champs
 SocleInput.vue
 SocleSelect.vue
@@ -255,4 +261,5 @@ demo/                 Application d'exemple (Vite + Vue 3 + Tailwind)
 - **Code** : chaque composant documente son usage dans un commentaire en tête de fichier.
 - **Langue** : les textes et les commentaires sont en français.
 - **Accessibilité** : rôles ARIA, navigation clavier complète et annonces des erreurs.
+- **Version** : à chaque publication, la constante `version` de `index.ts` change avec le champ `version` de `package.json`.
 - **Éléments natifs** : on s'appuie sur ce que le navigateur sait faire (`<dialog>`, `popover`, anchor positioning) plutôt que de le réimplémenter en JavaScript.
