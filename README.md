@@ -13,6 +13,7 @@ Composants Vue 3 accessibles, bâtis sur les éléments natifs du navigateur : `
 | [`SoclePopover`](docs/SoclePopover.md) | Panneau flottant ancré à un bouton (menu, aide, petit formulaire) |
 | [`SocleTabs`](docs/SocleTabs.md) | Onglets accessibles, trouvables par la recherche du navigateur |
 | [`SocleField`](docs/SocleField.md) | Habillage commun d'un champ : label, aide, erreur |
+| [`useFormValidation`](docs/useFormValidation.md) | Composable de validation d'un formulaire (règles par champ) |
 
 Les tableaux (`SocleTable`, `SocleRow`, `SocleCell`, `SocleHeadRow`, `sortRows()`, `filterRows()`, `sumColumn()`) sont désormais dans un paquet à part, [socle-ui-table](https://github.com/marcduren/socle-ui-table).
 
@@ -99,7 +100,7 @@ Elle importe `socle-ui` directement depuis les sources du dossier parent (alias 
 | `name` | `string` | Nom du champ pour les envois de formulaire classiques. |
 
 - **Largeur** : un champ occupe toute la largeur de son conteneur. Pour la limiter, passez une classe au composant : elle s'applique à son conteneur (`<SocleInput class="max-w-xs" … />`).
-- **Validation** : elle reste à faire côté appelant. Les composants affichent l'erreur, ils ne la calculent pas.
+- **Validation** : les composants affichent l'erreur, ils ne la calculent pas. Le composable [`useFormValidation`](docs/useFormValidation.md) la calcule à partir de règles par champ et fournit l'objet `errors` à passer aux props `error`.
 - **Annonce des erreurs** : le message est placé dans une zone `aria-live="polite"`, présente en permanence. Les lecteurs d'écran l'annoncent sans interrompre l'utilisateur.
 - **Formulaires classiques** : quand `name` est défini, `SocleSelect` et `SocleDatePicker` rendent un `<input type="hidden">` qui porte la valeur. Ce champ caché est désactivé avec le composant : comme pour un champ natif, sa valeur n'est alors pas envoyée. Le navigateur ne valide jamais un champ caché, d'où la validation côté appelant.
 - **Clic sur le label** : pour `SocleSelect` et `SocleDatePicker`, il donne le focus au bouton sans ouvrir la liste ou le calendrier, comme pour un `<select>` natif.
@@ -240,7 +241,7 @@ Vérifiez les contrastes quand vous changez une couleur : `--socle-color-accent-
 ## Organisation du projet
 
 ```
-index.ts              Point d'entrée : exporte tous les composants et la version
+index.ts              Point d'entrée : exporte les composants, le composable de validation et la version
 SocleField.vue        Habillage commun des champs
 SocleInput.vue
 SocleSelect.vue
@@ -248,6 +249,7 @@ SocleDatePicker.vue
 SocleDialog.vue
 SoclePopover.vue      Panneau flottant ancré (popover + anchor positioning)
 SocleTabs.vue         Onglets (tablist / tabpanel)
+useFormValidation.ts  Composable de validation de formulaire et règles courantes
 tailwind.css          Point d'entrée Tailwind : @source des composants, tokens --socle-*, utilitaires socle-field-box et socle-button*
 socle.css             Styles globaux en CSS pur (animations, ancrage), importé par tailwind.css dans la couche components
 classes.ts            fieldBoxClass(), déprécié (remplacé par socle-field-box)

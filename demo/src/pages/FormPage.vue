@@ -1,6 +1,14 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
-import { SocleDatePicker, SocleField, SocleInput, SocleSelect } from 'socle-ui'
+import { computed, ref } from 'vue'
+import {
+  SocleDatePicker,
+  SocleField,
+  SocleInput,
+  SocleSelect,
+  email,
+  required,
+  useFormValidation,
+} from 'socle-ui'
 import {
   card,
   countries,
@@ -10,32 +18,23 @@ import {
   maxDelivery,
   minDelivery,
   priorities,
-  type Form,
 } from '../shared'
 
-const errors = reactive<Partial<Record<keyof Form, string>>>({})
 const disabled = ref(false)
 const submitted = ref<Record<string, string> | null>(null)
 
-function clearErrors() {
-  for (const k of Object.keys(errors) as (keyof Form)[]) delete errors[k]
-}
-
-function validate() {
-  clearErrors()
-  if (!form.name) errors.name = 'Le nom est obligatoire.'
-  if (!form.email) errors.email = "L'e-mail est obligatoire."
-  else if (!/^\S+@\S+\.\S+$/.test(form.email)) errors.email = "Cette adresse e-mail n'est pas valide."
-  if (typeof form.quantity !== 'number' || form.quantity < 1) errors.quantity = 'Indiquez une quantité d’au moins 1.'
-  if (!form.country) errors.country = 'Choisissez un pays.'
-  if (!form.delivery) errors.delivery = 'Choisissez une date de livraison.'
-  return Object.keys(errors).length === 0
-}
+const { errors, validate, clearErrors, focusFirstError } = useFormValidation(form, {
+  name: [required('Le nom est obligatoire.')],
+  email: [required("L'e-mail est obligatoire."), email()],
+  quantity: [(v) => (typeof v === 'number' && v >= 1) || 'Indiquez une quantité d’au moins 1.'],
+  country: [required('Choisissez un pays.')],
+  delivery: [required('Choisissez une date de livraison.')],
+})
 
 /** Envoi « classique » : on montre ce que le navigateur enverrait (champs cachés compris). */
 function onSubmit(e: SubmitEvent) {
   submitted.value = null
-  if (!validate()) return
+  if (!validate()) return focusFirstError(e.target as HTMLFormElement)
   const data = new FormData(e.target as HTMLFormElement)
   submitted.value = Object.fromEntries([...data.entries()].map(([k, v]) => [k, String(v)]))
 }

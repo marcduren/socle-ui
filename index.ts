@@ -5,6 +5,16 @@ export { default as SocleInput } from './SocleInput.vue'
 export { default as SoclePopover } from './SoclePopover.vue'
 export { default as SocleSelect } from './SocleSelect.vue'
 export { default as SocleTabs } from './SocleTabs.vue'
+export {
+  email,
+  max,
+  maxLength,
+  min,
+  minLength,
+  pattern,
+  required,
+  useFormValidation,
+} from './useFormValidation'
 /**
  * Version de socle-ui, identique au champ `version` de package.json.
  * À mettre à jour avec lui à chaque publication.
@@ -14,3 +24,9 @@ export const version = '0.12.0'
 export type { PopoverAlign, PopoverPlacement } from './SoclePopover.vue'
 export type { SelectGroup, SelectItem, SelectOption } from './SocleSelect.vue'
 export type { TabItem, TabsActivation, TabsOrientation } from './SocleTabs.vue'
+export type {
+  FormValidationOptions,
+  ValidationErrors,
+  ValidationRule,
+  ValidationRules,
+} from './useFormValidation'

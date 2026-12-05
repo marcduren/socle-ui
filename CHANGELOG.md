@@ -4,6 +4,13 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Ajouté
+
+- Composable `useFormValidation(values, rules, options?)`, exporté par `socle-ui` : valide un formulaire à partir de règles par champ et renvoie `errors` (objet réactif à passer aux props `error`), `validate()`, `validateField()`, `clearErrors()` et `focusFirstError()`. Un champ déjà validé est revalidé quand sa valeur change, pour que l'erreur disparaisse dès qu'elle est corrigée. Règles fournies : `required`, `email`, `pattern`, `minLength`, `maxLength`, `min`, `max`, avec des messages par défaut en français. Types `ValidationRule`, `ValidationRules`, `ValidationErrors`, `FormValidationOptions`. Voir [useFormValidation](docs/useFormValidation.md).
+- Démo, page « Formulaire » : la validation passe par `useFormValidation`, et le focus va au premier champ en erreur après un envoi refusé.
+
 ## [0.12.0] - 2026-12-04
 
 ### Ajouté
