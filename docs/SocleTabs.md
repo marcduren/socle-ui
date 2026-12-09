@@ -42,6 +42,19 @@ interface TabItem<V> {
 
 `class` et `style` s'appliquent au conteneur du composant.
 
+## Personnalisation
+
+| Variable | Défaut | Rôle |
+| --- | --- | --- |
+| `--socle-tabs-bg` | `--socle-color-surface-muted` | Fond du bandeau des onglets. Les panneaux n'ont pas de fond : ils prennent celui de la page. |
+| `--socle-tabs-active-bg` | `--socle-color-surface` | Fond de l'onglet sélectionné. |
+
+```vue
+<SocleTabs v-model="tab" :tabs="tabs" style="--socle-tabs-bg: transparent" />
+```
+
+Le bandeau a une marge intérieure à gauche et en haut (et en bas en vertical) ; pas à droite : la liste peut défiler.
+
 ## v-model
 
 - **Valeur** : `T | null`, la `value` de l'onglet sélectionné. Le composant est générique : le type est déduit des onglets.

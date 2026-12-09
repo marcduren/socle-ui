@@ -66,6 +66,10 @@
 
     /* Arrondi des boutons (socle-button*) : pas de valeur ici, voir --radius-socle-button.
        À définir pour s'écarter des autres éléments, ex. --socle-button-radius: 9999px (pilule). */
+
+    /* Fonds de SocleTabs : pas de valeur ici, voir --color-socle-tabs-*.
+       --socle-tabs-bg : bandeau des onglets (défaut : --socle-color-surface-muted) ;
+       --socle-tabs-active-bg : onglet sélectionné (défaut : --socle-color-surface). */
   }
 }
 
@@ -96,6 +100,10 @@
   /* Sans --socle-button-radius, suit --socle-radius (× 0,75) là où le bouton s'affiche :
      un repli plutôt qu'une valeur posée sur :root, qui figerait le calcul à la racine. */
   --radius-socle-button: var(--socle-button-radius, calc(var(--socle-radius) * 0.75));
+
+  /* Fonds de SocleTabs : sans variable dédiée, suivent les surfaces là où le composant s'affiche. */
+  --color-socle-tabs-bg: var(--socle-tabs-bg, var(--socle-color-surface-muted));
+  --color-socle-tabs-active-bg: var(--socle-tabs-active-bg, var(--socle-color-surface));
 }
 
 /*

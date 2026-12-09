@@ -4,6 +4,16 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Ajouté
+
+- `SocleTabs` : variables `--socle-tabs-bg` (fond du bandeau des onglets, par défaut `--socle-color-surface-muted`) et `--socle-tabs-active-bg` (fond de l'onglet sélectionné, par défaut `--socle-color-surface`), exposées à Tailwind (`bg-socle-tabs-bg`, `bg-socle-tabs-active-bg`). Les panneaux n'ont pas de fond.
+
+### Modifié
+
+- `SocleTabs` : le bandeau des onglets a un fond et une marge intérieure à gauche et en haut (et en bas en vertical) ; l'onglet sélectionné a son propre fond. L'indicateur de l'onglet sélectionné passe de 2 à 3 px.
+
 ## [0.13.0] - 2026-12-05
 
 ### Ajouté

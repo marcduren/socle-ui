@@ -231,6 +231,8 @@ L'apparence des composants passe par des tokens sémantiques : des variables CSS
 | `--socle-color-backdrop` | `rgb(15 23 42 / 0.4)` | Fond derrière un dialogue modal |
 | `--socle-radius` | `0.5rem` | Arrondi des champs, listes et popovers |
 | `--socle-button-radius` | `--socle-radius` × 0,75 | Arrondi des boutons `socle-button*` (ex. `9999px` pour des boutons en pilule) |
+| `--socle-tabs-bg` | `--socle-color-surface-muted` | Fond du bandeau des onglets (`SocleTabs`) ; les panneaux n'ont pas de fond |
+| `--socle-tabs-active-bg` | `--socle-color-surface` | Fond de l'onglet sélectionné (`SocleTabs`) |
 
 Les autres arrondis dérivent de `--socle-radius` : × 0,75 pour les petits éléments (options, boutons, onglets), sauf si `--socle-button-radius` est défini pour les boutons, × 1,5 pour les grandes boîtes (dialogue, calendrier). Un seul réglage suffit donc à rendre l'ensemble plus carré ou plus rond.
 

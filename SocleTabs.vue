@@ -23,6 +23,8 @@
   - activation : `auto` (l'onglet est sélectionné dès qu'il reçoit le focus) ou `manual`
                  (les flèches déplacent le focus, Entrée / Espace sélectionnent).
   - lazy       : un panneau n'est rendu qu'à sa première sélection (puis conservé).
+  - Fonds : --socle-tabs-bg (bandeau, défaut --socle-color-surface-muted) et --socle-tabs-active-bg
+            (onglet sélectionné, défaut --socle-color-surface). Les panneaux n'ont pas de fond.
 
 -->
 <script setup lang="ts" generic="T extends string | number">
@@ -158,9 +160,9 @@ const vertical = computed(() => props.orientation === 'vertical')
 
 function tabClass(i: number) {
   return [
-    vertical.value ? '-me-px rounded-s-socle-sm border-e-2 text-start' : 'rounded-t-socle-sm border-b-2',
+    vertical.value ? '-me-px rounded-s-socle-sm border-e-3 text-start' : 'rounded-t-socle-sm border-b-3',
     i === selectedIndex.value
-      ? 'border-socle-accent text-socle-accent-text'
+      ? 'border-socle-accent bg-socle-tabs-active-bg text-socle-accent-text'
       : 'border-transparent text-socle-text-muted enabled:hover:border-socle-border enabled:hover:text-socle-text',
   ]
 }
@@ -175,8 +177,8 @@ function tabClass(i: number) {
       :aria-orientation="vertical ? 'vertical' : undefined"
       :class="
         vertical
-          ? 'flex shrink-0 flex-col border-e border-socle-border-subtle'
-          : 'flex overflow-x-auto shadow-[inset_0_-1px_0_var(--socle-color-border-subtle)]'
+          ? 'flex shrink-0 flex-col border-e border-socle-border-subtle bg-socle-tabs-bg py-2 ps-2'
+          : 'flex overflow-x-auto bg-socle-tabs-bg pt-2 ps-2 shadow-[inset_0_-1px_0_var(--socle-color-border-subtle)]'
       "
     >
       <button
