@@ -81,6 +81,27 @@ Une valeur `tab` ou `default` entrerait en conflit avec ces slots : évitez-les.
 </SocleTabs>
 ```
 
+Le slot `tab` s'applique à tous les onglets. Pour n'en personnaliser que certains, testez `tab.value` et rendez simplement le libellé pour les autres :
+
+```vue
+<SocleTabs v-model="tab" :tabs="tabs" aria-label="Commande">
+  <template #tab="{ tab, selected }">
+    <span v-if="tab.value === 'delivery'" class="flex items-center gap-2">
+      {{ tab.label }}
+      <span
+        class="rounded-full px-1.5 text-xs"
+        :class="selected ? 'bg-socle-accent text-socle-on-accent' : 'bg-socle-border-subtle'"
+      >
+        {{ parcels }}<span class="sr-only"> colis</span>
+      </span>
+    </span>
+    <template v-else>{{ tab.label }}</template>
+  </template>
+</SocleTabs>
+```
+
+Le contenu du slot fait partie du nom accessible de l'onglet : une icône décorative porte `aria-hidden="true"`, et un compteur gagne à être complété par un texte `sr-only` (« 2 colis » plutôt que « 2 »).
+
 ## Clavier
 
 Un seul onglet est dans l'ordre de tabulation : l'onglet sélectionné. `Tab` passe ensuite au panneau.

@@ -10,6 +10,7 @@ const tabs: TabItem<string>[] = [
   { value: 'archive', label: 'Archives', disabled: true },
 ]
 const tab = ref<string | null>(null)
+const parcels = 2
 
 const settingsTabs: TabItem<string>[] = [
   { value: 'profile', label: 'Profil' },
@@ -24,6 +25,26 @@ const settingsTab = ref<string | null>('notifications')
     <section :class="card">
       <h2 id="tabs-order" class="mb-4 font-medium text-socle-text-muted">Horizontal, activation automatique</h2>
       <SocleTabs v-model="tab" :tabs="tabs" aria-labelledby="tabs-order">
+        <!-- Rendu personnalisé de certains onglets seulement : les autres gardent leur libellé. -->
+        <template #tab="{ tab: t, selected }">
+          <span v-if="t.value === 'delivery'" class="flex items-center gap-2">
+            {{ t.label }}
+            <span
+              class="min-w-5 rounded-full px-1.5 text-xs leading-5 tabular-nums"
+              :class="selected ? 'bg-socle-accent text-socle-on-accent' : 'bg-socle-border-subtle text-socle-text-muted'"
+            >
+              {{ parcels }}<span class="sr-only"> colis</span>
+            </span>
+          </span>
+          <span v-else-if="t.value === 'archive'" class="flex items-center gap-1.5">
+            <svg class="size-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4.5" y="9" width="11" height="8" rx="1.5" />
+              <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+            </svg>
+            {{ t.label }}
+          </span>
+          <template v-else>{{ t.label }}</template>
+        </template>
         <template #general>
           <div class="grid gap-4">
             <SocleInput v-model.trim="form.name" label="Nom" hint="Changez d'onglet : la saisie est conservée." />
