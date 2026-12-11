@@ -23,17 +23,21 @@
   - activation : `auto` (l'onglet est sélectionné dès qu'il reçoit le focus) ou `manual`
                  (les flèches déplacent le focus, Entrée / Espace sélectionnent).
   - lazy       : un panneau n'est rendu qu'à sa première sélection (puis conservé).
+  - class d'un onglet (TabItem.class) : posée sur son bouton, par ex. pour y redéfinir l'accent
+            ([--socle-color-accent:…] [--socle-color-accent-text:…]) et colorer cet onglet seul.
   - Fonds : --socle-tabs-bg (bandeau, défaut --socle-color-surface-muted) et --socle-tabs-active-bg
             (onglet sélectionné, défaut --socle-color-surface). Les panneaux n'ont pas de fond.
 
 -->
 <script setup lang="ts" generic="T extends string | number">
-import { computed, reactive, useId, watch } from 'vue'
+import { computed, reactive, useId, watch, type HTMLAttributes } from 'vue'
 
 export interface TabItem<V> {
   value: V
   label: string
   disabled?: boolean
+  /** Classes du bouton de l'onglet (ex. redéfinir --socle-color-accent pour le colorer). */
+  class?: HTMLAttributes['class']
 }
 
 export type TabsOrientation = 'horizontal' | 'vertical'
@@ -192,7 +196,7 @@ function tabClass(i: number) {
         :tabindex="i === selectedIndex ? 0 : -1"
         :disabled="t.disabled"
         class="cursor-pointer whitespace-nowrap px-3 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-socle-accent/40 disabled:cursor-not-allowed disabled:opacity-40"
-        :class="tabClass(i)"
+        :class="[tabClass(i), t.class]"
         @click="select(i)"
         @keydown="onKeydown($event, i)"
       >

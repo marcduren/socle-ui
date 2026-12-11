@@ -5,9 +5,10 @@ import { card, countries, form } from '../shared'
 
 const tabs: TabItem<string>[] = [
   { value: 'general', label: 'Général' },
-  { value: 'delivery', label: 'Livraison' },
-  { value: 'billing', label: 'Facturation' },
-  { value: 'archive', label: 'Archives', disabled: true },
+  // class : posée sur le bouton de l'onglet ; demo-accent-* y redéfinit l'accent (voir style.css).
+  { value: 'delivery', label: 'Livraison', class: 'demo-accent-amber' },
+  { value: 'billing', label: 'Facturation', class: 'demo-accent-indigo' },
+  { value: 'archive', label: 'Archives', disabled: true, class: 'demo-accent-rose' },
 ]
 const tab = ref<string | null>(null)
 const parcels = 2
@@ -24,7 +25,7 @@ const settingsTab = ref<string | null>('notifications')
   <div class="grid gap-6 xl:grid-cols-2">
     <section :class="card">
       <h2 id="tabs-order" class="mb-4 font-medium text-socle-text-muted">Horizontal, activation automatique</h2>
-      <SocleTabs v-model="tab" :tabs="tabs" aria-labelledby="tabs-order">
+      <SocleTabs v-model="tab" :tabs="tabs" aria-labelledby="tabs-order" class="demo-tinted-tabs">
         <!-- Rendu personnalisé de certains onglets seulement : les autres gardent leur libellé. -->
         <template #tab="{ tab: t, selected }">
           <span v-if="t.value === 'delivery'" class="flex items-center gap-2">

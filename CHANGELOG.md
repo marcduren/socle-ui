@@ -4,6 +4,13 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Ajouté
+
+- `SocleTabs` : champ facultatif `class` de `TabItem`, posé sur le bouton de l'onglet. Il permet notamment de colorer un onglet seul en y redéfinissant `--socle-color-accent` et `--socle-color-accent-text`. Voir [SocleTabs](docs/SocleTabs.md#couleur-dun-onglet).
+- Démo, page « Onglets » : les onglets Livraison, Facturation et Archives ont chacun leur couleur, en thème clair comme en thème sombre ; l'onglet sélectionné a un fond teinté de sa couleur.
+
 ## [0.14.0] - 2026-12-09
 
 ### Ajouté

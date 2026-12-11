@@ -37,10 +37,11 @@ interface TabItem<V> {
   value: V          // string | number
   label: string
   disabled?: boolean
+  class?: HTMLAttributes['class']  // classes du bouton de cet onglet
 }
 ```
 
-`class` et `style` s'appliquent au conteneur du composant.
+`class` et `style` posés sur `<SocleTabs>` s'appliquent au conteneur du composant ; le champ `class` d'un onglet s'applique à son bouton.
 
 ## Personnalisation
 
@@ -52,6 +53,23 @@ interface TabItem<V> {
 ```vue
 <SocleTabs v-model="tab" :tabs="tabs" style="--socle-tabs-bg: transparent" />
 ```
+
+### Couleur d'un onglet
+
+Les classes du champ `class` d'un onglet sont posées sur son bouton. Pour colorer un onglet seul, redéfinissez-y l'accent : l'indicateur et le texte de l'onglet sélectionné (et tout ce qui utilise l'accent dans le slot `tab`) suivent cette couleur.
+
+```ts
+const tabs: TabItem<string>[] = [
+  { value: 'general', label: 'Général' },
+  {
+    value: 'delivery',
+    label: 'Livraison',
+    class: '[--socle-color-accent:var(--color-amber-700)] [--socle-color-accent-text:var(--color-amber-800)]',
+  },
+]
+```
+
+Si votre thème sombre utilise une autre nuance d'accent, redéfinissez-la aussi pour cet onglet (par exemple avec une classe CSS de votre application). Ne posez pas d'utilitaire qui entre en conflit avec ceux du composant (`border-*`, `bg-*`, `text-*`) : l'ordre des règles CSS Tailwind déciderait du résultat. Redéfinir des variables évite ce conflit.
 
 Le bandeau a une marge intérieure à gauche et en haut (et en bas en vertical) ; pas à droite : la liste peut défiler.
 

@@ -11,22 +11,26 @@
 */
 
 /* ---------- Accent : trois nuances par teinte, choisies ensuite selon le thème ---------- */
-:root {
+:root,
+.demo-accent-teal {
   --demo-accent-400: var(--color-teal-400);
   --demo-accent-600: var(--color-teal-600);
   --demo-accent-700: var(--color-teal-700);
 }
-[data-accent="indigo"] {
+[data-accent="indigo"],
+.demo-accent-indigo {
   --demo-accent-400: var(--color-indigo-400);
   --demo-accent-600: var(--color-indigo-600);
   --demo-accent-700: var(--color-indigo-700);
 }
-[data-accent="rose"] {
+[data-accent="rose"],
+.demo-accent-rose {
   --demo-accent-400: var(--color-rose-400);
   --demo-accent-600: var(--color-rose-600);
   --demo-accent-700: var(--color-rose-700);
 }
-[data-accent="amber"] {
+[data-accent="amber"],
+.demo-accent-amber {
   /* L'ambre 600 est trop clair pour du texte blanc : on prend une nuance plus foncée. */
   --demo-accent-400: var(--color-amber-400);
   --demo-accent-600: var(--color-amber-700);
@@ -37,6 +41,22 @@
 :root {
   --socle-color-accent: var(--demo-accent-600);
   --socle-color-accent-text: var(--demo-accent-700);
+}
+
+/* Accent local : une classe demo-accent-* sur un élément (ex. un onglet de SocleTabs, via
+   TabItem.class) redéclare l'accent pour qu'il lise les nuances de cette teinte. */
+[class*="demo-accent-"] {
+  --socle-color-accent: var(--demo-accent-600);
+  --socle-color-accent-text: var(--demo-accent-700);
+}
+[data-theme="dark"] [class*="demo-accent-"] {
+  --socle-color-accent-text: var(--demo-accent-400);
+}
+
+/* Onglets teintés : le fond de l'onglet sélectionné mélange son accent à la surface. Déclaré sur
+   chaque bouton d'onglet, il lit l'accent de cet onglet (redéfini ou non par demo-accent-*). */
+.demo-tinted-tabs [role="tab"] {
+  --socle-tabs-active-bg: color-mix(in oklab, var(--socle-color-accent) 14%, var(--socle-color-surface));
 }
 
 /* ---------- Thème sombre ---------- */
