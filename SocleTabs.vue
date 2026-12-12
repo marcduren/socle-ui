@@ -181,8 +181,8 @@ function tabClass(i: number) {
       :aria-orientation="vertical ? 'vertical' : undefined"
       :class="
         vertical
-          ? 'flex shrink-0 flex-col border-e border-socle-border-subtle bg-socle-tabs-bg py-2 ps-2'
-          : 'flex overflow-x-auto bg-socle-tabs-bg pt-2 ps-2 shadow-[inset_0_-1px_0_var(--socle-color-border-subtle)]'
+          ? 'flex shrink-0 flex-col gap-1 border-e border-socle-border-subtle bg-socle-tabs-bg py-2 ps-2'
+          : 'flex gap-1 overflow-x-auto bg-socle-tabs-bg pt-2 ps-2 shadow-[inset_0_-1px_0_var(--socle-color-border-subtle)]'
       "
     >
       <button
