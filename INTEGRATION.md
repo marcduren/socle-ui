@@ -79,7 +79,7 @@ Puis dans l'application :
 npm install ../chemin/vers/socle-ui-0.4.2.tgz
 ```
 
-L'archive ne contient que les fichiers listés dans le champ `files` du `package.json` : composants, `index.ts`, `classes.ts`, `tailwind.css` et `socle.css`.
+L'archive ne contient que les fichiers listés dans le champ `files` du `package.json` : composants, `index.ts`, `useFormValidation.ts`, `tailwind.css` et `socle.css`.
 
 ## 3. Configurer Vite
 
@@ -141,7 +141,7 @@ Dans `tsconfig.json` (ou `tsconfig.app.json` selon le modèle Vite) :
 }
 ```
 
-- `"moduleResolution": "Bundler"` est nécessaire pour que TypeScript lise le champ `exports` du paquet (`socle-ui`, `socle-ui/SocleSelect.vue`, `socle-ui/classes`). C'est déjà le réglage par défaut des modèles Vite.
+- `"moduleResolution": "Bundler"` est nécessaire pour que TypeScript lise le champ `exports` du paquet (`socle-ui`, `socle-ui/SocleSelect.vue`, `socle-ui/useFormValidation`). C'est déjà le réglage par défaut des modèles Vite.
 - Les fichiers `.vue` doivent être déclarés, ce que fait déjà `vue-tsc`. Si l'éditeur signale `Cannot find module 'socle-ui/SocleSelect.vue'`, vérifiez que l'extension Vue (Vue - Official) est active.
 - Socle contient des sources `.ts` et non des fichiers de déclaration `.d.ts`. `vue-tsc` vérifie donc aussi le code de Socle, avec les options du projet : `skipLibCheck` ne s'applique pas à ces fichiers. Le code passe la vérification de la démo, qui est en `strict` avec `noUncheckedIndexedAccess`, ce qui couvre la plupart des configurations.
 
@@ -195,8 +195,6 @@ Pour habiller un contrôle maison comme les champs Socle, utilisez l'utilitaire 
   <input class="flex-1 py-2 outline-none" :aria-invalid="error ? true : undefined" />
 </div>
 ```
-
-`fieldBoxClass()` (`socle-ui/classes`) est déprécié : il renvoie `'socle-field-box'` et ignore ses options. Voir [`socle-field-box`](README.md#socle-field-box) dans le README.
 
 ### Couleurs et arrondis
 

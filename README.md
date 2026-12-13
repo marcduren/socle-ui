@@ -15,7 +15,12 @@ Composants Vue 3 accessibles, bâtis sur les éléments natifs du navigateur : `
 | [`SocleField`](docs/SocleField.md) | Habillage commun d'un champ : label, aide, erreur |
 | [`useFormValidation`](docs/useFormValidation.md) | Composable de validation d'un formulaire (règles par champ) |
 
-Les tableaux (`SocleTable`, `SocleRow`, `SocleCell`, `SocleHeadRow`, `sortRows()`, `filterRows()`, `sumColumn()`) sont désormais dans un paquet à part, [socle-ui-table](https://github.com/marcduren/socle-ui-table).
+Deux paquets complémentaires, construits sur socle-ui (mêmes tokens `--socle-*`, mêmes principes), s'installent à côté :
+
+| Paquet | Contenu |
+| --- | --- |
+| [socle-ui-table](https://github.com/marcduren/socle-ui-table) | Tableaux : `SocleTable`, `SocleHeadRow`, `SocleRow`, `SocleCell`, `sortRows()`, `filterRows()`, `sumColumn()` |
+| [socle-ui-extra](https://github.com/marcduren/socle-ui-extra) | Infobulle (`SocleTooltip`) et notifications (`SocleToaster`) |
 
 La documentation de chaque composant (props, v-model, slots, clavier) est dans son propre fichier, dans le dossier [`docs/`](docs/).
 
@@ -153,8 +158,6 @@ Les états se lisent dans le DOM, sans option à passer :
 
 Le focus l'emporte sur le survol. La mise en page (flex, padding vertical, fond, opacité d'un champ désactivé) reste à la charge du composant.
 
-`fieldBoxClass()` (`socle-ui/classes`) est déprécié : il renvoie simplement `'socle-field-box'` et ignore ses options. Il sera retiré dans une prochaine version.
-
 ### `socle-button`, `socle-button-primary`, `socle-button-danger`
 
 Utilitaires définis dans `tailwind.css` : les boutons d'action, construits sur les [tokens sémantiques](#personnalisation).
@@ -254,7 +257,6 @@ SocleTabs.vue         Onglets (tablist / tabpanel)
 useFormValidation.ts  Composable de validation de formulaire et règles courantes
 tailwind.css          Point d'entrée Tailwind : @source des composants, tokens --socle-*, utilitaires socle-field-box et socle-button*
 socle.css             Styles globaux en CSS pur (animations, ancrage), importé par tailwind.css dans la couche components
-classes.ts            fieldBoxClass(), déprécié (remplacé par socle-field-box)
 docs/                 Documentation : un fichier par composant
 assets/               Logo : seul (logo.svg), avec le nom (logo-wordmark.svg), icône d'application (logo-app.svg)
 demo/                 Application d'exemple (Vite + Vue 3 + Tailwind)

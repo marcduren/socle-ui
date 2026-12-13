@@ -34,8 +34,7 @@ La démo importe `socle-ui` depuis le dossier parent (alias dans `demo/vite.conf
 - **Surcharge par l'appelant** : une classe posée sur un composant (`w-80`, `rounded-full`…) doit l'emporter. Les valeurs par défaut vont donc dans la couche `components` (via `socle.css`), jamais en utilitaire codé en dur sur l'élément racine (cf. corrections 0.11.1 et 0.11.2 du CHANGELOG).
 - **Apparence uniquement via les tokens sémantiques** `--socle-*` (pas de couleur Tailwind en dur dans les composants). Nouveau token → le déclarer dans `tailwind.css`, l'ajouter au tableau « Personnalisation » du README. Accent par défaut teal, logo en bleu : choix assumé.
 - **Accessibilité** : rôles ARIA, navigation clavier complète, annonce des erreurs. Textes internes en français, remplaçables par une prop `labels` (`SocleDialog`, `SocleDatePicker`).
-- `classes.ts` (`fieldBoxClass()`) est déprécié, conservé pour compatibilité.
-- Les tableaux ont été déplacés dans un paquet séparé, `socle-ui-table` : ne pas les réintroduire ici.
+- **Projets complémentaires**, dépôts frères dans `../` : `socle-ui-table` (tableaux, sortis de socle-ui en 0.9.0) et `socle-ui-extra` (`SocleTooltip`, `SocleToaster`). Ils dépendent des tokens et utilitaires de socle-ui : un changement de token ou d'utilitaire peut les casser. Ne pas réintroduire leurs composants ici.
 
 ## Commits et versions
 

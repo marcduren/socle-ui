@@ -4,6 +4,12 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Supprimé
+
+- `fieldBoxClass()`, le type `FocusMode` et l'export `socle-ui/classes` (fichier `classes.ts`), dépréciés depuis l'arrivée de l'utilitaire `socle-field-box`. Remplacer `:class="fieldBoxClass(…)"` par `class="socle-field-box"`, avec `aria-invalid="true"` pour l'erreur et `disabled` pour la désactivation, sur le cadre ou un enfant direct. Voir [`socle-field-box`](README.md#socle-field-box).
+
 ## [0.15.1] - 2026-12-12
 
 ### Modifié
