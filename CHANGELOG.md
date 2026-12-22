@@ -4,6 +4,12 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Corrigé
+
+- `useFormValidation` : `focusFirstError()` ne donnait le focus à rien quand le premier élément `aria-invalid="true"` était un cadre non focalisable (`role="group"`), comme celui de `SocleTimeInput` (socle-ui-extra). Le focus va maintenant au premier contrôle focalisable de ce cadre.
+
 ## [0.16.0] - 2026-12-13
 
 ### Supprimé

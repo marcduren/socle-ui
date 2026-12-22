@@ -45,6 +45,9 @@ export interface FormValidationOptions {
   revalidate?: boolean
 }
 
+/** Contrôles à essayer dans un cadre en erreur qui n'est pas lui-même focalisable. */
+const CONTROLS = 'input, select, textarea, button, [tabindex]'
+
 export function useFormValidation<T extends object>(
   values: MaybeRefOrGetter<T>,
   rules: ValidationRules<T>,
@@ -93,10 +96,18 @@ export function useFormValidation<T extends object>(
   /**
    * Donne le focus au premier champ en erreur (`aria-invalid="true"`) dans `container`,
    * après la mise à jour du DOM. Les lecteurs d'écran annoncent alors le champ et son message.
+   * Si l'élément en erreur est un cadre non focalisable (`role="group"`…), le focus va au premier
+   * contrôle focalisable qu'il contient.
    */
   async function focusFirstError(container: ParentNode | null | undefined = document) {
     await nextTick()
-    container?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+    for (const field of container?.querySelectorAll<HTMLElement>('[aria-invalid="true"]') ?? []) {
+      for (const el of [field, ...field.querySelectorAll<HTMLElement>(CONTROLS)]) {
+        // Le navigateur sait seul si l'élément est focalisable (désactivé, masqué…) : on essaie, puis on vérifie.
+        el.focus()
+        if ((el.getRootNode() as Document | ShadowRoot).activeElement === el) return
+      }
+    }
   }
 
   if (revalidate) {

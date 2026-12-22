@@ -52,7 +52,7 @@ function onSubmit(e: SubmitEvent) {
 | `validate()` | Valide tous les champs, met à jour `errors` et renvoie `true` si le formulaire est valide. |
 | `validateField(champ)` | Valide un seul champ (au `blur`, par exemple) et renvoie `true` s'il est valide. |
 | `clearErrors(champ?)` | Efface l'erreur d'un champ, ou toutes les erreurs sans argument. La revalidation de ces champs s'arrête jusqu'à la prochaine validation. |
-| `focusFirstError(conteneur?)` | Donne le focus au premier élément `aria-invalid="true"` du conteneur (le formulaire), ou du document, après la mise à jour du DOM. Asynchrone. |
+| `focusFirstError(conteneur?)` | Donne le focus au premier élément `aria-invalid="true"` du conteneur (le formulaire), ou du document, après la mise à jour du DOM. Si cet élément est un cadre non focalisable (`role="group"`, comme `SocleTimeInput` de socle-ui-extra), le focus va au premier contrôle focalisable qu'il contient. Asynchrone. |
 
 ## Règles
 
