@@ -58,7 +58,7 @@ import SocleSelect from 'socle-ui/SocleSelect.vue'
 La version du paquet est exportée sous forme de chaîne, pour l'afficher ou la journaliser :
 
 ```ts
-import { version } from 'socle-ui'  // '0.16.1'
+import { version } from 'socle-ui'  // '0.16.2'
 ```
 
 ### Configuration de Tailwind
