@@ -133,6 +133,7 @@ const weekdays = computed(() => {
 /* ---------- Identifiants ---------- */
 const uid = useId()
 const triggerId = `${uid}-trigger`
+const valueId = `${uid}-value`
 const popoverId = `${uid}-popover`
 const monthId = `${uid}-month`
 // Un nom d'ancre unique par instance (dashed-ident) pour pouvoir en afficher plusieurs.
@@ -237,7 +238,7 @@ const todayDisabled = computed(() => isDisabled(startOfDay(new Date())))
 
 /* ---------- Classes (exclusives : pas de conflit d'ordre CSS Tailwind) ---------- */
 const navBtn =
-  'flex size-8 shrink-0 items-center justify-center rounded-socle-sm text-socle-text-muted outline-none hover:bg-socle-surface-hover focus-visible:ring-2 focus-visible:ring-socle-accent/50 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent'
+  'flex size-8 shrink-0 items-center justify-center rounded-socle-sm text-socle-text-muted outline-none hover:bg-socle-surface-hover focus-visible:ring-2 focus-visible:ring-socle-accent/50 aria-disabled:cursor-not-allowed aria-disabled:opacity-30 aria-disabled:hover:bg-transparent'
 
 function yearClasses(y: YearCell) {
   return [
@@ -342,11 +343,20 @@ function toggleView() {
   view.value === 'days' ? showYears() : showDays()
 }
 
+/* Boutons de navigation : à la limite `min` / `max`, ils passent en aria-disabled et non en disabled.
+   Un bouton désactivé perd le focus, et le clavier (Échap…) n'agirait plus sur le calendrier. */
+function shiftYear(n: 1 | -1) {
+  if (n < 0 ? prevYearDisabled.value : nextYearDisabled.value) return
+  setCursor(addMonths(cursor.value, n * 12), false)
+}
+
 function prev() {
+  if (prevDisabled.value) return
   view.value === 'days' ? setCursor(addMonths(cursor.value, -1), false) : setYearCursor(yearCursor.value - 12, false)
 }
 
 function next() {
+  if (nextDisabled.value) return
   view.value === 'days' ? setCursor(addMonths(cursor.value, 1), false) : setYearCursor(yearCursor.value + 12, false)
 }
 
@@ -459,7 +469,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
     @label-click="onLabelClick"
   >
 
-    <!-- Le bouton est l'ancre -->
+    <!-- Le bouton est l'ancre. aria-labelledby : le <label for> remplacerait le contenu du bouton
+         dans son nom accessible, et la date choisie ne serait pas annoncée. -->
     <button
       :id="triggerId"
       ref="trigger"
@@ -467,6 +478,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
       aria-haspopup="dialog"
       :aria-expanded="open"
       :aria-controls="popoverId"
+      :aria-labelledby="label && triggerText ? `${labelId} ${valueId}` : undefined"
       :aria-label="label ? undefined : [ariaLabel ?? L.calendar, triggerText].filter(Boolean).join(', ')"
       :aria-invalid="error ? true : undefined"
       :aria-required="required || undefined"
@@ -476,7 +488,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
       @click="toggle"
       @keydown="onTriggerKeydown"
     >
-      <span class="truncate" :class="{ 'text-socle-placeholder': !triggerText }">
+      <span :id="valueId" class="truncate" :class="{ 'text-socle-placeholder': !triggerText }">
         {{ triggerText || placeholder }}
       </span>
       <svg
@@ -512,9 +524,9 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
             v-if="view === 'days'"
             type="button"
             :aria-label="L.previousYear"
-            :disabled="prevYearDisabled"
+            :aria-disabled="prevYearDisabled || undefined"
             :class="navBtn"
-            @click="setCursor(addMonths(cursor, -12), false)"
+            @click="shiftYear(-1)"
           >
             <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m10 5-5 5 5 5M15.5 5l-5 5 5 5" />
@@ -523,7 +535,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
           <button
             type="button"
             :aria-label="view === 'days' ? L.previousMonth : L.previousYears"
-            :disabled="prevDisabled"
+            :aria-disabled="prevDisabled || undefined"
             :class="navBtn"
             @click="prev"
           >
@@ -549,7 +561,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
           <button
             type="button"
             :aria-label="view === 'days' ? L.nextMonth : L.nextYears"
-            :disabled="nextDisabled"
+            :aria-disabled="nextDisabled || undefined"
             :class="navBtn"
             @click="next"
           >
@@ -561,9 +573,9 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
             v-if="view === 'days'"
             type="button"
             :aria-label="L.nextYear"
-            :disabled="nextYearDisabled"
+            :aria-disabled="nextYearDisabled || undefined"
             :class="navBtn"
-            @click="setCursor(addMonths(cursor, 12), false)"
+            @click="shiftYear(1)"
           >
             <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m10 5 5 5-5 5M4.5 5l5 5-5 5" />

@@ -98,7 +98,11 @@ const onInput = (e: Event) => {
   if (!modifiers.lazy && !composing) emitValue(e.target as HTMLInputElement)
 }
 const onChange = (e: Event) => {
-  if (modifiers.lazy) emitValue(e.target as HTMLInputElement)
+  const el = e.target as HTMLInputElement
+  if (modifiers.lazy) emitValue(el)
+  // Comme le v-model natif : le texte affiché (et envoyé par un formulaire classique) est nettoyé
+  // une fois la saisie terminée, pas pendant la frappe.
+  if (modifiers.trim) el.value = el.value.trim()
 }
 const onCompositionStart = () => {
   composing = true

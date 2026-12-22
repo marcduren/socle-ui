@@ -31,7 +31,7 @@ En plus des [props communes](../README.md#champs-de-formulaire) :
 ## v-model
 
 - **Valeur** : `string | number | null`.
-- **Modificateurs** : `.trim`, `.number` et `.lazy` sont pris en charge, comme sur un `<input>` natif. La frappe n'est pas perturbée : saisir « 1.0 » avec `.number` ne réécrit pas le champ en « 1 ».
+- **Modificateurs** : `.trim`, `.number` et `.lazy` sont pris en charge, comme sur un `<input>` natif. La frappe n'est pas perturbée : saisir « 1.0 » avec `.number` ne réécrit pas le champ en « 1 ». Avec `.trim`, les espaces superflus sont retirés du champ à la fin de la saisie (`change`).
 
 ## Attributs transmis
 

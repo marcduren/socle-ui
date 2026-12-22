@@ -49,7 +49,7 @@ Le bouton déclencheur est le vôtre : liez-lui `props` avec `v-bind`. Ces props
 
 | Slot | Props | Description |
 | --- | --- | --- |
-| `trigger` | `{ props, open }` | Bouton déclencheur. `props` est à lier avec `v-bind` ; `open` indique si le panneau est ouvert. |
+| `trigger` | `{ props, open }` | Bouton déclencheur. `props` (`popovertarget`, `style`, `onKeydown`) est à lier en entier avec `v-bind` ; `open` indique si le panneau est ouvert. |
 | *(défaut)* | | Contenu du panneau, avec défilement s'il dépasse. |
 
 ## Fonctionnement

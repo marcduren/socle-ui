@@ -184,22 +184,28 @@ function typeahead(char: string) {
   clearTimeout(bufferTimer)
   bufferTimer = setTimeout(() => (buffer = ''), 500)
 
-  const n = flat.value.length
-  if (n === 0) return
   // Point de départ : option active si la liste est ouverte, sinon option sélectionnée.
   // Sans point de départ, on cherche dès la première option ; sinon un premier caractère
-  // passe à l'option suivante (taper « b » plusieurs fois parcourt les options en « b »).
+  // passe à l'option suivante.
   const base = open.value ? activeIndex.value : selectedIndex.value
-  const start = base < 0 ? 0 : base + (buffer.length === 1 ? 1 : 0)
+  let i = findByPrefix(buffer, base < 0 ? 0 : base + (buffer.length === 1 ? 1 : 0))
+  // Même lettre retapée (« bb ») sans option qui commence ainsi : on passe à la suivante en « b ».
+  const first = buffer.charAt(0)
+  if (i < 0 && buffer === first.repeat(buffer.length)) i = findByPrefix(first, base + 1)
+  if (i < 0) return
+  if (!open.value) show()
+  activeIndex.value = i
+}
+
+/** Première option non désactivée dont le libellé commence par `prefix`, en bouclant depuis `start` ; ou -1. */
+function findByPrefix(prefix: string, start: number): number {
+  const n = flat.value.length
   for (let k = 0; k < n; k++) {
     const i = (start + k) % n
     const o = flat.value[i]!
-    if (!o.disabled && o.option.label.toLowerCase().startsWith(buffer)) {
-      if (!open.value) show()
-      activeIndex.value = i
-      return
-    }
+    if (!o.disabled && o.option.label.toLowerCase().startsWith(prefix)) return i
   }
+  return -1
 }
 
 /* ---------- Événements ---------- */

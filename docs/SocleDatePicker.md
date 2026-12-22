@@ -42,7 +42,7 @@ En plus des [props communes](../README.md#champs-de-formulaire) :
 - **Navigation** : les boutons `‹` `›` changent de mois, `«` `»` d'année.
 - **Choix de l'année** : un clic sur le titre du mois ouvre une grille de 12 années, pratique pour une date de naissance ou une échéance lointaine.
 - **Raccourcis** : le pied du calendrier propose « Aujourd'hui » et « Effacer ».
-- **Bornes** : les dates hors de `min` / `max` sont désactivées et ne peuvent pas être atteintes au clavier.
+- **Bornes** : les dates hors de `min` / `max` sont désactivées et ne peuvent pas être atteintes au clavier. Un bouton de navigation arrivé à une borne est inactif (`aria-disabled`) mais garde le focus.
 
 ## Libellés
 

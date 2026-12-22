@@ -79,7 +79,11 @@ const open = defineModel<boolean>({ default: false })
 
 defineSlots<{
   trigger?(props: {
-    props: { popovertarget: string; style: Record<string, string> }
+    props: {
+      popovertarget: string
+      style: Record<string, string>
+      onKeydown: (e: KeyboardEvent) => void
+    }
     open: boolean
   }): unknown
   default?(): unknown
@@ -91,10 +95,12 @@ const popoverId = `${uid}-popover`
 // Un nom d'ancre unique par instance (dashed-ident) pour pouvoir en afficher plusieurs.
 const anchorName = `--popover-${uid.replace(/[^a-zA-Z0-9_-]/g, '')}`
 
-/** À lier sur le bouton : le navigateur gère seul le clic, Échap, le focus et aria-expanded. */
+/** À lier sur le bouton : le navigateur gère seul le clic, Échap, le focus et aria-expanded.
+ *  `onKeydown` ne sert qu'au mode persistant, où Échap est à notre charge (voir onEscape). */
 const triggerProps = computed(() => ({
   popovertarget: popoverId,
   style: { 'anchor-name': anchorName },
+  onKeydown: onTriggerKeydown,
 }))
 
 /* ---------- Ouverture / fermeture ---------- */
@@ -126,13 +132,18 @@ function onToggle(e: Event) {
 }
 
 /** En mode persistant (popover="manual"), le navigateur ne gère pas Échap : on le fait,
- *  et on rend le focus au bouton comme le ferait un popover « auto ». */
+ *  et on rend le focus au bouton comme le ferait un popover « auto ».
+ *  Écouté sur le panneau et sur le bouton, qui garde le focus après l'ouverture. */
 function onEscape(e: KeyboardEvent) {
-  if (!props.persistent || e.defaultPrevented) return
+  if (!props.persistent || e.defaultPrevented || !isOpen()) return
   e.preventDefault()
   const focusInside = popover.value?.contains(document.activeElement)
   hide()
   if (focusInside) triggerEl()?.focus()
+}
+
+function onTriggerKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') onEscape(e)
 }
 
 // flush: 'post' → le popover est bien dans le DOM quand on réagit.

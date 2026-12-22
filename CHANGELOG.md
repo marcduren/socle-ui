@@ -4,6 +4,16 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Corrigé
+
+- `SocleDatePicker` : avec un `label`, la date choisie n'était pas annoncée par les lecteurs d'écran (le nom du bouton se réduisait au libellé). Elle fait maintenant partie du nom accessible du bouton.
+- `SocleDatePicker` : quand un bouton de navigation (mois, année) se désactivait à la limite `min` ou `max`, le focus était perdu et `Échap` ne fermait plus le calendrier. Le bouton garde maintenant le focus (`aria-disabled` au lieu de `disabled`).
+- `SoclePopover` : en mode `persistent`, `Échap` ne fermait pas le panneau quand le focus était sur le bouton déclencheur, ce qui est le cas juste après l'ouverture. Les `props` du slot `trigger` contiennent désormais aussi `onKeydown`.
+- `SocleSelect` : retaper rapidement la même lettre passe bien à l'option suivante qui commence par cette lettre, sans attendre 500 ms entre deux frappes.
+- `SocleInput` : avec `.trim`, les espaces de début et de fin sont retirés du texte affiché à la fin de la saisie, comme avec le `v-model` natif. Un envoi de formulaire classique les transmettait.
+
 ## [0.16.1] - 2026-12-22
 
 ### Corrigé
