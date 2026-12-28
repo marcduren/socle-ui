@@ -20,7 +20,7 @@ export {
  * Version de socle-ui, identique au champ `version` de package.json.
  * À mettre à jour avec lui à chaque publication.
  */
-export const version = '0.16.2'
+export const version = '0.17.0'
 
 export type { PopoverAlign, PopoverPlacement } from './SoclePopover.vue'
 export type { SelectGroup, SelectItem, SelectOption } from './SocleSelect.vue'
