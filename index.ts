@@ -4,6 +4,7 @@ export { default as SocleField } from './SocleField.vue'
 export { default as SocleInput } from './SocleInput.vue'
 export { default as SoclePopover } from './SoclePopover.vue'
 export { default as SocleSelect } from './SocleSelect.vue'
+export { default as SocleTab } from './SocleTab.vue'
 export { default as SocleTabs } from './SocleTabs.vue'
 export {
   email,
@@ -23,7 +24,7 @@ export const version = '0.16.2'
 
 export type { PopoverAlign, PopoverPlacement } from './SoclePopover.vue'
 export type { SelectGroup, SelectItem, SelectOption } from './SocleSelect.vue'
-export type { TabItem, TabsActivation, TabsOrientation } from './SocleTabs.vue'
+export type { TabsActivation, TabsOrientation } from './SocleTabs.vue'
 export type {
   FormValidationOptions,
   ValidationErrors,

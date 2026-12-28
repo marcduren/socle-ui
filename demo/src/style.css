@@ -43,8 +43,8 @@
   --socle-color-accent-text: var(--demo-accent-700);
 }
 
-/* Accent local : une classe demo-accent-* sur un élément (ex. un onglet de SocleTabs, via
-   TabItem.class) redéclare l'accent pour qu'il lise les nuances de cette teinte. */
+/* Accent local : une classe demo-accent-* sur un élément (ex. un SocleTab, qui la
+   pose sur son bouton) redéclare l'accent pour qu'il lise les nuances de cette teinte. */
 [class*="demo-accent-"] {
   --socle-color-accent: var(--demo-accent-600);
   --socle-color-accent-text: var(--demo-accent-700);

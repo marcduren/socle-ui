@@ -11,7 +11,7 @@ Composants Vue 3 accessibles, bâtis sur les éléments natifs du navigateur : `
 | [`SocleDatePicker`](docs/SocleDatePicker.md) | Sélecteur de date avec calendrier |
 | [`SocleDialog`](docs/SocleDialog.md) | Boîte de dialogue déplaçable, modale ou non |
 | [`SoclePopover`](docs/SoclePopover.md) | Panneau flottant ancré à un bouton (menu, aide, petit formulaire) |
-| [`SocleTabs`](docs/SocleTabs.md) | Onglets accessibles, trouvables par la recherche du navigateur |
+| [`SocleTabs`, `SocleTab`](docs/SocleTabs.md) | Onglets accessibles, trouvables par la recherche du navigateur |
 | [`SocleField`](docs/SocleField.md) | Habillage commun d'un champ : label, aide, erreur |
 | [`useFormValidation`](docs/useFormValidation.md) | Composable de validation d'un formulaire (règles par champ) |
 
@@ -254,6 +254,7 @@ SocleDatePicker.vue
 SocleDialog.vue
 SoclePopover.vue      Panneau flottant ancré (popover + anchor positioning)
 SocleTabs.vue         Onglets (tablist / tabpanel)
+SocleTab.vue          Un onglet de SocleTabs : libellé et contenu du panneau
 useFormValidation.ts  Composable de validation de formulaire et règles courantes
 tailwind.css          Point d'entrée Tailwind : @source des composants, tokens --socle-*, utilitaires socle-field-box et socle-button*
 socle.css             Styles globaux en CSS pur (animations, ancrage), importé par tailwind.css dans la couche components

@@ -4,6 +4,24 @@ Les changements notables de socle-ui sont consignés ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique le [versionnage sémantique](https://semver.org/lang/fr/). Avant la 1.0.0, un changement incompatible fait passer la version mineure (0.1 → 0.2).
 
+## [Non publié]
+
+### Ajouté
+
+- `SocleTab` : un onglet de `SocleTabs`, écrit comme une balise. Props `value`, `label` et `disabled` ; slot par défaut pour le contenu du panneau, slot `label` pour personnaliser le libellé ; `class` et les autres attributs sont posés sur le bouton de l'onglet.
+
+### Modifié
+
+- **Incompatible** : `SocleTabs` reçoit ses onglets sous forme de balises `SocleTab` dans son slot, et non plus par la prop `tabs`. Voir [Migration](docs/SocleTabs.md#migration-depuis-la-prop-tabs).
+
+### Supprimé
+
+- `SocleTabs` : prop `tabs`, slot `tab`, slots nommés d'après la valeur d'un onglet, et type `TabItem`.
+
+### Corrigé
+
+- `SocleTabs` : un v-model passant du premier onglet à une valeur inconnue n'était pas remis sur l'onglet affiché.
+
 ## [0.16.2] - 2026-12-22
 
 ### Corrigé
