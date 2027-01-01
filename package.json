@@ -19,10 +19,12 @@
     "./*.vue": "./*.vue",
     "./socle.css": "./socle.css",
     "./tailwind.css": "./tailwind.css",
+    "./useDialog": "./useDialog.ts",
     "./useFormValidation": "./useFormValidation.ts"
   },
   "files": [
     "index.ts",
+    "useDialog.ts",
     "useFormValidation.ts",
     "*.vue",
     "socle.css",

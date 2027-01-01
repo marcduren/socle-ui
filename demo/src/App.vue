@@ -61,7 +61,7 @@ const pages: Page[] = [
   },
   {
     path: 'dialogues',
-    docs: ['SocleDialog'],
+    docs: ['SocleDialog', 'useDialog'],
     label: 'Boîtes de dialogue',
     intro: 'Faites glisser le titre pour déplacer la boîte ; double-cliquez dessus pour la recentrer.',
     component: DialogsPage,

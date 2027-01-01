@@ -28,6 +28,7 @@ Boîte de dialogue basée sur l'élément natif `<dialog>`. On la déplace en fa
 ## v-model
 
 - **Valeur** : `boolean`, la boîte est ouverte ou fermée.
+- **Attendre une réponse** : pour une confirmation ou une saisie, le composable [`useDialog`](useDialog.md) fournit la valeur du v-model et une promesse résolue à la fermeture.
 - **Synchronisation** : le v-model repasse à `false` quel que soit le mode de fermeture : bouton ✕, `Échap`, clic sur le fond, `<form method="dialog">`.
 
 ## Slots

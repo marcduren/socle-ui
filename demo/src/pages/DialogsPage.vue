@@ -1,17 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { SocleDatePicker, SocleDialog, SocleInput, SocleSelect } from 'socle-ui'
+import { SocleDatePicker, SocleDialog, SocleInput, SocleSelect, useDialog } from 'socle-ui'
 import { card, countries, form, maxBirthday } from '../shared'
 
 const modalOpen = ref(false)
 const panelOpen = ref(false)
-const confirmOpen = ref(false)
 const longOpen = ref(false)
+const deletion = useDialog<boolean, string>()
 const lastAction = ref('')
 
-function confirm(answer: string) {
-  lastAction.value = answer
-  confirmOpen.value = false
+async function remove(order: string) {
+  lastAction.value = (await deletion.open(order)) ? `${order} supprimée` : 'suppression annulée'
 }
 
 const model = computed(() => JSON.stringify({ name: form.name, country: form.country, birthday: form.birthday }, null, 2))
@@ -24,7 +23,7 @@ const model = computed(() => JSON.stringify({ name: form.name, country: form.cou
       <button type="button" class="socle-button" @click="panelOpen = !panelOpen">
         {{ panelOpen ? 'Fermer' : 'Ouvrir' }} le panneau non modal
       </button>
-      <button type="button" class="socle-button" @click="confirmOpen = true">Confirmation</button>
+      <button type="button" class="socle-button" @click="remove('CMD-1042')">Confirmation</button>
       <button type="button" class="socle-button" @click="longOpen = true">Contenu long</button>
       <span v-if="lastAction" class="text-sm text-socle-text-muted">Dernière réponse : <strong>{{ lastAction }}</strong></span>
     </div>
@@ -67,11 +66,11 @@ const model = computed(() => JSON.stringify({ name: form.name, country: form.cou
     <pre class="mt-3 overflow-x-auto rounded-socle bg-socle-surface-hover p-2 text-xs">{{ model }}</pre>
   </SocleDialog>
 
-  <SocleDialog v-model="confirmOpen" title="Supprimer la commande ?" :close-on-backdrop="false" width="24rem">
-    <p class="text-sm text-socle-text-muted">Cette action est définitive. Un clic sur le fond ne ferme pas cette boîte.</p>
+  <SocleDialog v-model="deletion.isOpen" title="Supprimer la commande ?" :close-on-backdrop="false" width="24rem">
+    <p class="text-sm text-socle-text-muted">La commande {{ deletion.data }} sera supprimée définitivement. Un clic sur le fond ne ferme pas cette boîte.</p>
     <template #footer>
-      <button type="button" class="socle-button" @click="confirm('Annuler')">Annuler</button>
-      <button type="button" class="socle-button-danger" @click="confirm('Supprimer')">Supprimer</button>
+      <button type="button" class="socle-button" @click="deletion.close()">Annuler</button>
+      <button type="button" class="socle-button-danger" @click="deletion.close(true)">Supprimer</button>
     </template>
   </SocleDialog>
 

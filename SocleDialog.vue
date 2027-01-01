@@ -12,7 +12,7 @@
     </template>
   </SocleDialog>
 
-  - v-model     : ouvre / ferme la boîte.
+  - v-model     : ouvre / ferme la boîte. Pour attendre une réponse (confirmation…), voir useDialog.ts.
   - modal       : true (défaut) → showModal() avec fond assombri ; false → show(), la page reste utilisable.
   - Déplacement : glisser le titre (souris, tactile, stylet). Double-clic sur le titre = recentrer.
                   La boîte reste toujours entièrement dans la fenêtre.

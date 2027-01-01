@@ -79,7 +79,7 @@ Puis dans l'application :
 npm install ../chemin/vers/socle-ui-0.4.2.tgz
 ```
 
-L'archive ne contient que les fichiers listés dans le champ `files` du `package.json` : composants, `index.ts`, `useFormValidation.ts`, `tailwind.css` et `socle.css`.
+L'archive ne contient que les fichiers listés dans le champ `files` du `package.json` : composants, `index.ts`, `useDialog.ts`, `useFormValidation.ts`, `tailwind.css` et `socle.css`.
 
 ## 3. Configurer Vite
 

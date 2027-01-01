@@ -13,6 +13,7 @@ Composants Vue 3 accessibles, bâtis sur les éléments natifs du navigateur : `
 | [`SoclePopover`](docs/SoclePopover.md) | Panneau flottant ancré à un bouton (menu, aide, petit formulaire) |
 | [`SocleTabs`, `SocleTab`](docs/SocleTabs.md) | Onglets accessibles, trouvables par la recherche du navigateur |
 | [`SocleField`](docs/SocleField.md) | Habillage commun d'un champ : label, aide, erreur |
+| [`useDialog`](docs/useDialog.md) | Composable qui ouvre une boîte de dialogue et attend sa réponse |
 | [`useFormValidation`](docs/useFormValidation.md) | Composable de validation d'un formulaire (règles par champ) |
 
 Deux paquets complémentaires, construits sur socle-ui (mêmes tokens `--socle-*`, mêmes principes), s'installent à côté :
@@ -246,7 +247,7 @@ Vérifiez les contrastes quand vous changez une couleur : `--socle-color-accent-
 ## Organisation du projet
 
 ```
-index.ts              Point d'entrée : exporte les composants, le composable de validation et la version
+index.ts              Point d'entrée : exporte les composants, les composables et la version
 SocleField.vue        Habillage commun des champs
 SocleInput.vue
 SocleSelect.vue
@@ -255,10 +256,11 @@ SocleDialog.vue
 SoclePopover.vue      Panneau flottant ancré (popover + anchor positioning)
 SocleTabs.vue         Onglets (tablist / tabpanel)
 SocleTab.vue          Un onglet de SocleTabs : libellé et contenu du panneau
+useDialog.ts          Composable : ouvre une SocleDialog et attend sa réponse
 useFormValidation.ts  Composable de validation de formulaire et règles courantes
 tailwind.css          Point d'entrée Tailwind : @source des composants, tokens --socle-*, utilitaires socle-field-box et socle-button*
 socle.css             Styles globaux en CSS pur (animations, ancrage), importé par tailwind.css dans la couche components
-docs/                 Documentation : un fichier par composant
+docs/                 Documentation : un fichier par composant ou composable
 assets/               Logo : seul (logo.svg), avec le nom (logo-wordmark.svg), icône d'application (logo-app.svg)
 demo/                 Application d'exemple (Vite + Vue 3 + Tailwind)
 ```
