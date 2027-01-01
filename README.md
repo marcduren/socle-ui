@@ -9,6 +9,7 @@ Composants Vue 3 accessibles, bâtis sur les éléments natifs du navigateur : `
 | [`SocleInput`](docs/SocleInput.md) | Champ de saisie texte (avec préfixe / suffixe) |
 | [`SocleSelect`](docs/SocleSelect.md) | Liste déroulante personnalisée (combobox) |
 | [`SocleDatePicker`](docs/SocleDatePicker.md) | Sélecteur de date avec calendrier |
+| [`SocleCheckbox`](docs/SocleCheckbox.md) | Case à cocher, seule ou en groupe |
 | [`SocleDialog`](docs/SocleDialog.md) | Boîte de dialogue déplaçable, modale ou non |
 | [`SoclePopover`](docs/SoclePopover.md) | Panneau flottant ancré à un bouton (menu, aide, petit formulaire) |
 | [`SocleTabs`, `SocleTab`](docs/SocleTabs.md) | Onglets accessibles, trouvables par la recherche du navigateur |
@@ -94,18 +95,18 @@ Elle importe `socle-ui` directement depuis les sources du dossier parent (alias 
 
 ### Champs de formulaire
 
-`SocleInput`, `SocleSelect` et `SocleDatePicker` partagent les mêmes props d'habillage, fournies par `SocleField` :
+`SocleInput`, `SocleSelect`, `SocleDatePicker` et `SocleCheckbox` partagent les mêmes props d'habillage :
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `label` | `string` | Libellé affiché au-dessus du champ et relié au contrôle. |
+| `label` | `string` | Libellé affiché au-dessus du champ (à côté de la case pour `SocleCheckbox`) et relié au contrôle. |
 | `hint` | `string` | Texte d'aide sous le champ, masqué quand une erreur est affichée. |
 | `error` | `string` | Message d'erreur : colore le champ en rouge, affiche le message et pose `aria-invalid`. |
-| `required` | `boolean` | Astérisque sur le label et `aria-required`. |
+| `required` | `boolean` | Astérisque sur le label et champ annoncé comme obligatoire. |
 | `disabled` | `boolean` | Désactive le champ. |
 | `name` | `string` | Nom du champ pour les envois de formulaire classiques. |
 
-- **Largeur** : un champ occupe toute la largeur de son conteneur. Pour la limiter, passez une classe au composant : elle s'applique à son conteneur (`<SocleInput class="max-w-xs" … />`).
+- **Largeur** : un champ occupe toute la largeur de son conteneur. Pour la limiter, passez une classe au composant : elle s'applique à son conteneur (`<SocleInput class="max-w-xs" … />`). `SocleCheckbox` fait exception : plusieurs cases s'alignent dans un conteneur flex.
 - **Validation** : les composants affichent l'erreur, ils ne la calculent pas. Le composable [`useFormValidation`](docs/useFormValidation.md) la calcule à partir de règles par champ et fournit l'objet `errors` à passer aux props `error`.
 - **Annonce des erreurs** : le message est placé dans une zone `aria-live="polite"`, présente en permanence. Les lecteurs d'écran l'annoncent sans interrompre l'utilisateur.
 - **Formulaires classiques** : quand `name` est défini, `SocleSelect` et `SocleDatePicker` rendent un `<input type="hidden">` qui porte la valeur. Ce champ caché est désactivé avec le composant : comme pour un champ natif, sa valeur n'est alors pas envoyée. Le navigateur ne valide jamais un champ caché, d'où la validation côté appelant.
@@ -131,7 +132,7 @@ Point d'entrée Tailwind du paquet, à importer dans la feuille CSS de l'applica
 
 Contient ce qui ne s'exprime pas en utilitaires Tailwind : les animations d'ouverture et de fermeture, le `::backdrop` du dialogue et le CSS Anchor Positioning des popovers. Chaque composant qui en a besoin l'importe, et le bundler ne l'inclut qu'une fois.
 
-Ces styles sont globaux, d'où le préfixe `socle-` sur tous les sélecteurs : `.socle-dialog`, `.socle-select-trigger`, `.socle-select-listbox`, `.socle-datepicker-trigger`, `.socle-datepicker-popover`, `.socle-popover`, `.socle-popover-body`, `.socle-popover-arrow`, et la variable `--socle-anchor`.
+Ces styles sont globaux, d'où le préfixe `socle-` sur tous les sélecteurs : `.socle-field`, `.socle-checkbox`, `.socle-dialog`, `.socle-select-trigger`, `.socle-select-listbox`, `.socle-datepicker-trigger`, `.socle-datepicker-popover`, `.socle-popover`, `.socle-popover-body`, `.socle-popover-arrow`, et la variable `--socle-anchor`.
 
 Les animations sont désactivées quand l'utilisateur a demandé à réduire les animations (`prefers-reduced-motion`).
 
@@ -252,6 +253,7 @@ SocleField.vue        Habillage commun des champs
 SocleInput.vue
 SocleSelect.vue
 SocleDatePicker.vue
+SocleCheckbox.vue
 SocleDialog.vue
 SoclePopover.vue      Panneau flottant ancré (popover + anchor positioning)
 SocleTabs.vue         Onglets (tablist / tabpanel)

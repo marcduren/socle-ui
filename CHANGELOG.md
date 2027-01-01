@@ -8,6 +8,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ### Ajouté
 
+- `SocleCheckbox` : case à cocher native avec libellé, aide et erreur. v-model booléen, ou tableau pour un groupe de cases ; prop `indeterminate` pour l'état mixte. Voir [SocleCheckbox](docs/SocleCheckbox.md).
+- Démo, page « Formulaire » : conditions à accepter et groupe de cases « Notifications ».
 - `useDialog` : composable qui ouvre une `SocleDialog` et attend sa réponse (`await dialog.open(données)`, `dialog.close(réponse)`). Une fermeture sans réponse (✕, `Échap`, clic sur le fond) donne `undefined`. Voir [useDialog](docs/useDialog.md).
 - Démo, page « Boîtes de dialogue » : la confirmation utilise `useDialog`.
 

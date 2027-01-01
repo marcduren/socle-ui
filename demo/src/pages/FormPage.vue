@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import {
+  SocleCheckbox,
   SocleDatePicker,
   SocleField,
   SocleInput,
@@ -11,6 +12,7 @@ import {
 } from 'socle-ui'
 import {
   card,
+  channels,
   countries,
   emptyForm,
   form,
@@ -29,6 +31,7 @@ const { errors, validate, clearErrors, focusFirstError } = useFormValidation(for
   quantity: [(v) => (typeof v === 'number' && v >= 1) || 'Indiquez une quantité d’au moins 1.'],
   country: [required('Choisissez un pays.')],
   delivery: [required('Choisissez une date de livraison.')],
+  terms: [required('Acceptez les conditions pour continuer.')],
 })
 
 /** Envoi « classique » : on montre ce que le navigateur enverrait (champs cachés compris). */
@@ -36,7 +39,7 @@ function onSubmit(e: SubmitEvent) {
   submitted.value = null
   if (!validate()) return focusFirstError(e.target as HTMLFormElement)
   const data = new FormData(e.target as HTMLFormElement)
-  submitted.value = Object.fromEntries([...data.entries()].map(([k, v]) => [k, String(v)]))
+  submitted.value = Object.fromEntries([...new Set(data.keys())].map((k) => [k, data.getAll(k).join(', ')]))
 }
 
 function reset() {
@@ -51,10 +54,7 @@ const model = computed(() => JSON.stringify(form, null, 2))
 <template>
   <section :class="card">
     <div class="mb-6 flex justify-end">
-      <label class="flex items-center gap-2 text-sm text-socle-text-muted">
-        <input v-model="disabled" type="checkbox" class="size-4 accent-socle-accent" />
-        Tout désactiver
-      </label>
+      <SocleCheckbox v-model="disabled" label="Tout désactiver" />
     </div>
 
     <div class="grid gap-8 xl:grid-cols-[1fr_18rem]">
@@ -176,6 +176,40 @@ const model = computed(() => JSON.stringify(form, null, 2))
             class="socle-field-box block w-full bg-socle-surface py-2 outline-none disabled:cursor-not-allowed disabled:opacity-50"
           />
         </SocleField>
+
+        <fieldset class="sm:col-span-2">
+          <legend class="mb-1.5 text-sm font-medium text-socle-text-muted">Notifications</legend>
+          <div class="flex flex-wrap gap-x-6 gap-y-2">
+            <SocleCheckbox
+              :model-value="form.channels.length === channels.length"
+              :indeterminate="form.channels.length > 0 && form.channels.length < channels.length"
+              label="Toutes"
+              :disabled="disabled"
+              @update:model-value="(v) => (form.channels = v ? [...channels] : [])"
+            />
+            <SocleCheckbox
+              v-for="c in channels"
+              :key="c"
+              v-model="form.channels"
+              :value="c"
+              :label="c"
+              name="channels"
+              :disabled="disabled"
+            />
+          </div>
+        </fieldset>
+
+        <SocleCheckbox
+          v-model="form.terms"
+          label="J'accepte les conditions générales"
+          name="terms"
+          value="oui"
+          hint="Obligatoire pour envoyer la commande."
+          :error="errors.terms"
+          :disabled="disabled"
+          class="sm:col-span-2"
+          required
+        />
 
         <div class="flex gap-2 sm:col-span-2">
           <button type="submit" class="socle-button-primary">Envoyer</button>

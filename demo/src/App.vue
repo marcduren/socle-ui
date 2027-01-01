@@ -29,9 +29,9 @@ const repoUrl = 'https://github.com/marcduren/socle-ui'
 const pages: Page[] = [
   {
     path: 'formulaire',
-    docs: ['SocleInput', 'SocleSelect', 'SocleDatePicker', 'SocleField'],
+    docs: ['SocleInput', 'SocleSelect', 'SocleDatePicker', 'SocleCheckbox', 'SocleField'],
     label: 'Formulaire',
-    intro: 'SocleInput, SocleSelect, SocleDatePicker et SocleField : validation, affichage du v-model et des données envoyées.',
+    intro: 'SocleInput, SocleSelect, SocleDatePicker, SocleCheckbox et SocleField : validation, affichage du v-model et des données envoyées.',
     component: FormPage,
     icon: 'M4.5 3.5h11v13h-11z M7 7h6 M7 10h6 M7 13h3.5',
   },

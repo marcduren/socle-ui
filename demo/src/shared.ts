@@ -34,6 +34,9 @@ export const priorities: SelectOption<number>[] = [
   { value: 3, label: 'Haute' },
 ]
 
+/** Canaux de notification : groupe de cases à cocher. */
+export const channels = ['E-mail', 'SMS', 'Courrier']
+
 /* ---------- Dates ---------- */
 const pad = (n: number) => String(n).padStart(2, '0')
 export const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -53,6 +56,8 @@ export const emptyForm = () => ({
   delivery: null as string | null,
   birthday: null as string | null,
   comment: '',
+  channels: ['E-mail'] as string[],
+  terms: false,
 })
 
 export type Form = ReturnType<typeof emptyForm>

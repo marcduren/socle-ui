@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { SoclePopover, SocleSelect, type PopoverAlign, type PopoverPlacement } from 'socle-ui'
+import { SocleCheckbox, SoclePopover, SocleSelect, type PopoverAlign, type PopoverPlacement } from 'socle-ui'
 import { card, countries } from '../shared'
 
 const placements: PopoverPlacement[] = ['top', 'right', 'bottom', 'left']
@@ -50,10 +50,7 @@ const lastAction = ref('')
           </template>
           <div class="grid gap-3">
             <SocleSelect v-model="filters.country" label="Pays" :options="countries" />
-            <label class="flex items-center gap-2 text-socle-text-muted">
-              <input v-model="filters.onlyLate" type="checkbox" class="size-4 accent-socle-accent" />
-              En retard uniquement
-            </label>
+            <SocleCheckbox v-model="filters.onlyLate" label="En retard uniquement" />
             <div class="flex justify-end">
               <button type="button" class="socle-button-primary" @click="filtersOpen = false">Appliquer</button>
             </div>
